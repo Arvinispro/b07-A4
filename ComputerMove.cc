@@ -212,9 +212,9 @@ struct treeNode{
 
     void formTree(const Validate &validate, bool turn, std::vector<std::vector<char>> game, int depth, treeNode *parent){
         //find all or some legal moves
-        if(depth==0 || validate.isCheckmate(game)) return;
+        if(depth==0 || validate.isCheckmate4(turn, game)) return;
 
-        for(const auto &move:validate.legalMoves(turn)){
+        for(const auto &move:validate.legalMoves4(turn, game)){
             
             //create a config copy
             auto game_copy = game;

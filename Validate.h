@@ -26,6 +26,7 @@ class Validate : public Subject, public Observer {
   bool whiteCastleKing = true, whiteCastleQueen = true;
   bool blackCastleKing = true, blackCastleQueen = true;
   Point enPassantTarget{0, 'a'};
+  Point enPassantTarget4{0, 'a'};
 
   bool isLegalFor(Point from, Point to, bool white, char promotion) const;
   bool hasAnyLegalMove(bool white) const;
@@ -51,6 +52,13 @@ public:
   std::vector<Point> legalTargets(Point from) const;
   std::vector<LegalMove> legalMoves(bool white) const;
   void resetRuleState(bool standardGame = true);
+
+  //for bot4
+  bool Validate::isCheckmate4(bool white, Grid &game) const;
+  bool Validate::inCheck4(bool white, const Grid &game) const;
+  bool Validate::isLegalFor4(Grid &game, Point from, Point to, bool white, char promote) const;
+  bool Validate::hasAnyLegalMove4(bool white, Grid &game) const;
+  vector<LegalMove> Validate::legalMoves4(bool white, Grid &game) const;
 };
 
 #endif

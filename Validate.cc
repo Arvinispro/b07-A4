@@ -312,6 +312,7 @@ bool Validate::isCheckmate(bool white) const {
   return inCheck(white) && !hasAnyLegalMove(white);
 }
 
+
 bool Validate::isStalemate(bool white) const {
   if (!board) return false;
   Point king{};
@@ -378,4 +379,5 @@ vector<LegalMove> Validate::legalMoves(bool white) const {
   }
   return moves;
 }
+
 Board Validate::getBoard(){return *board;}
