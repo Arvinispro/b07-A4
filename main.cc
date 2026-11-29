@@ -15,6 +15,19 @@
 
 
 using namespace std;
+
+bool squareToken(const string &token) {
+  return token.size() == 2 && token[0] >= 'a' && token[0] <= 'h' &&
+         token[1] >= '1' && token[1] <= '8';
+}
+
+// A new move, resign, setup or quit command can follow an incomplete human move.
+bool nextIsCommand() {
+  cin >> ws;
+  int first = cin.peek();
+  return first == 'm' || first == 'r' || first == 's' || first == 'q';
+}
+
 vector<Point> humanMove(string &dummy){
   // validate inputs
   Point piece{'z', 0}, position{'z', 0};
@@ -58,10 +71,34 @@ optional<char> promotion(string &dummy){
   }
   return promote;
 }
+// Zero denotes a human player. Computer levels use the command syntax [1] to [4].
+optional<int> readPlayerLevel(const string &player) {
+  if (player == "human") return 0;
+  if (player != "computer") {
+    cerr << "Please input either 'human' or 'computer [level]'" << endl;
+    return nullopt;
+  }
+
+  string level;
+  if (!(cin >> level)) return nullopt;
+  if (level.size() == 3 && level.front() == '[' && level.back() == ']' &&
+      level[1] >= '1' && level[1] <= '4') {
+    return level[1] - '0';
+  }
+  cerr << "please input 'computer [level]', level can be 1, 2, 3, or 4" << endl;
+  return nullopt;
+}
+
+unique_ptr<Subject> makePlayer(int level, System &sys, const Validate &validate) {
+  if (level == 0) return make_unique<Player>(&sys);
+  return make_unique<Computer>(&sys, validate, level);
+}
+
 int main(){ // input check
-  string command, player, level, dummy;
+  string command, player, dummy;
   optional<char> promote;
   vector<Point> move;
+  bool ignoreBotCoordinates = false;
   Validate validate;
   System sys{&validate};
   Board board{&validate};
@@ -71,96 +108,40 @@ int main(){ // input check
   while (true) {
     cout << "game, move, setup, resign: " << endl;
     cin >> command;
+    if (ignoreBotCoordinates) {
+      // A bot accepts a bare move and ignores optional from/to squares.
+      for (int i = 0; i < 2 && squareToken(command) && cin; ++i) cin >> command;
+      ignoreBotCoordinates = false;
+    }
 
     // Terminate the program if enter 'quit' or reach EOF.
     if ( cin.fail() || command == "quit" || cin.eof()) break; //delete everything
 
     if(command == "game"){
-      while(!gameReady){
-        // the user will keep input their choice for players until they are valid
-        cin >> player;
-        if(cin.eof()) break;
-        if(cin.fail()){
-          // cerr << "White Black: " << endl;
-          cin.clear();
-          continue;
-        }
-
-        if(player == "human"){
-          whiteP = make_unique<Player>(&sys);
-        }
-        else if( player == "computer"){
-          whiteComp = true;
-          cin >> level;
-          if(cin.eof()) break;
-          if(level == "[1]"){
-            whiteP = make_unique<Computer>(&sys, 1);
-          }
-          else if(level == "[2]"){
-            whiteP = make_unique<Computer>(&sys, 2);
-          }
-          else if(level == "[3]"){
-            whiteP = make_unique<Computer>(&sys, 3);
-          }
-          else{
-            cerr << "please input 'computer [level]', level can be 1, 2, or 3" << endl;
-            cerr << "White Black: " << endl;
-            whiteComp = false;
-            getline(cin, dummy);
-            continue;
-          }
-        }
-        else{
-          cerr << "Please input either 'human' or 'computer [level]" << endl;
+      if (gameReady) continue;
+      while (cin >> player && !cin.eof()) {
+        // After a bad pair, accept either a fresh game command or just two players.
+        if (player == "game") continue;
+        if (player == "quit") return 0;
+        optional<int> white = readPlayerLevel(player);
+        optional<int> black;
+        if (white && cin >> player && !cin.eof()) black = readPlayerLevel(player);
+        if (!cin || cin.eof()) break;
+        if (!white || !black) {
           cerr << "White Black: " << endl;
           getline(cin, dummy);
           continue;
         }
-        cin >> player;
-        if(cin.eof()) break;
-        if(cin.fail()){
-          cerr << "White Black: " << endl;
-          cin.clear();
-          continue;
-        }
-
-        if(player == "human"){
-          blackP = make_unique<Player>(&sys); 
-        }
-        else if( player == "computer"){
-          blackComp=true;
-          cin >> level;
-          if(cin.eof()) break;
-
-          if(level == "[1]"){
-            blackP = make_unique<Computer>(&sys, 1); 
-          }
-          else if(level == "[2]"){
-            blackP = make_unique<Computer>(&sys, 2); 
-
-          }
-          else if(level == "[3]"){
-            blackP = make_unique<Computer>(&sys, 3); 
-          }
-          else{
-            cerr << "please input 'computer [level]', level can be 1, 2, or 3" << endl;
-            cerr << "White Black: " << endl;
-            blackComp=false;
-            getline(cin, dummy);
-            continue;
-          }
-        }
-        else{
-          cerr << "Please input either 'human' or 'computer [level]" << endl;
-          cerr << "White Black: " << endl;
-          getline(cin, dummy);
-          continue;
-        }
-        validate.setPlayers(whiteP.get(), blackP.get()); //returns the raw address for validate. 
+        whiteP = makePlayer(*white, sys, validate);
+        blackP = makePlayer(*black, sys, validate);
+        whiteComp = *white != 0;
+        blackComp = *black != 0;
+        validate.setPlayers(whiteP.get(), blackP.get());
         sys.gameStart();
         board.display();
+        break;
       }
-    } 
+    }
 
     else if (command == "setup"){
       while(true){
@@ -238,65 +219,37 @@ int main(){ // input check
     else if (command == "move"){ //will keep going until a move is valid
       if(!gameReady) continue;
 
-      string pawns = "pP";
-      if(whiteTurn){
-        if(whiteComp) sys.notifyWhite(vector<Point>{}); //bot should disregard the inputs
-        else{
-          //human
-          try{
-            Point piece{'z', 0}, position{'z', 0};
-            cin >> piece >> position;
-            move = vector<Point>{piece, position};
-          }
-          catch(invalid_argument &){
-            move = humanMove(dummy);
-          }
-          
-          if(move.size() == 0){
-            cerr << "Input is not complete" << endl;
-            continue;
-          }
-          //promotion
-          char piece = game[8-move.at(0).row][move.at(0).col-'a'];
-          bool check = !(pawns.find(piece) == string::npos);
-          if(check && (move.at(1).row ==1 || move.at(1).row==8)){
-            promote = promotion(dummy);
-            if(!promote) continue; //returned nullopt
-            sys.notifyWhite(move, promote);
-            continue;
-          }
-          sys.notifyWhite(move);
-        }
+      if (whiteTurn ? whiteComp : blackComp) {
+        if (whiteTurn) sys.notifyWhite({});
+        else sys.notifyBlack({});
+        ignoreBotCoordinates = true;
+        continue;
       }
-      else{ //black turn
-        if(blackComp) sys.notifyBlack(vector<Point>{});
-        else{
-          //human
-          try{
-            Point piece{'z', 0}, position{'z', 0};
-            cin >> piece >> position;
-            move = vector<Point>{piece, position};
-          }
-          catch(invalid_argument &){
-            move = humanMove(dummy);
-          }
-          if(move.size() == 0){
-            cerr << "Input is not complete" << endl;
-            continue;
-          }
-          //promotion
-          char piece = game[8-move.at(0).row ][move.at(0).col-'a'];
-          bool check = !(pawns.find(piece) == string::npos);
-          if(check && (move.at(1).row ==1 || move.at(1).row==8)){
-            promote = promotion(dummy);
-            if(!promote) continue; //returned nullopt
-            sys.notifyBlack(move, promote);
-            continue;
-          }
-          sys.notifyBlack(move);
-        }
+
+      if (nextIsCommand()) continue;
+      try {
+        Point from{}, to{};
+        cin >> from >> to;
+        move = {from, to};
+      } catch (const invalid_argument &) {
+        move = humanMove(dummy);
       }
-      // board.display();
+      if (move.empty()) {
+        cerr << "Input is not complete" << endl;
+        continue;
+      }
+
+      char piece = board.at(move[0]);
+      bool promotes = (piece == 'P' || piece == 'p') && (move[1].row == 1 || move[1].row == 8);
+      if (promotes) {
+        promote = promotion(dummy);
+        if (!promote) continue;
+        if (whiteTurn) sys.notifyWhite(move, promote);
+        else sys.notifyBlack(move, promote);
+      } else {
+        if (whiteTurn) sys.notifyWhite(move);
+        else sys.notifyBlack(move);
+      }
     }
     
     

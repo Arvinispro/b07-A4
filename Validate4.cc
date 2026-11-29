@@ -1,80 +1,16 @@
 #include "Validate.h"
-#include "Board.h"
 #include "Moves.h"
 
 #include <cctype>
 #include <cstdlib>
+
 using namespace std;
 
 namespace {
-using Grid = vector<vector<char>>;
-
-char at(const Grid &board, Point p) {
-  if (!Moves::onBoard(p)) return '\0';
-  return board[8 - p.row][p.col - 'a'];
-}
-
-void put(Grid &board, Point p, char c) {
-  board[8 - p.row][p.col - 'a'] = c;
-}
+bool same(Point a, Point b) { return a.row == b.row && a.col == b.col; }
 
 char emptyAt(Point p) {
   return ((8 - p.row) + (p.col - 'a')) % 2 == 0 ? ' ' : '_';
-}
-
-bool same(Point a, Point b) { return a.row == b.row && a.col == b.col; }
-
-bool opponent(char a, char b) {
-  return Moves::isPiece(a) && Moves::isPiece(b) &&
-         Moves::isWhite(a) != Moves::isWhite(b);
-}
-
-bool clearPath(const Grid &board, Point from, Point to) {
-  int dx = (to.col > from.col) - (to.col < from.col);
-  int dy = (to.row > from.row) - (to.row < from.row);
-  Point current{from.row + dy, static_cast<char>(from.col + dx)};
-  while (!same(current, to)) {
-    if (!Moves::onBoard(current) || Moves::isPiece(at(board, current))) return false;
-    current.row += dy;
-    current.col = static_cast<char>(current.col + dx);
-  }
-  return true;
-}
-
-bool needsClearPath(char piece) {
-  char type = static_cast<char>(tolower(piece));
-  return type == 'b' || type == 'r' || type == 'q';
-}
-
-bool attacked(const Grid &board, Point target, bool byWhite) {
-  for (int row = 1; row <= 8; ++row) {
-    for (char col = 'a'; col <= 'h'; ++col) {
-      Point from{row, col};
-      char piece = at(board, from);
-      if (!Moves::isPiece(piece) || Moves::isWhite(piece) != byWhite) continue;
-      if (!Moves::attacks(piece, from, target)) continue;
-      if (!needsClearPath(piece) || clearPath(board, from, target)) return true;
-    }
-  }
-  return false;
-}
-
-bool locateKing(const Grid &board, bool white, Point &location) {
-  char king = white ? 'K' : 'k';
-  for (int row = 1; row <= 8; ++row) {
-    for (char col = 'a'; col <= 'h'; ++col) {
-      if (at(board, {row, col}) == king) {
-        location = {row, col};
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
-bool kingInCheck(const Grid &board, bool white) {
-  Point king{};
-  return locateKing(board, white, king) && attacked(board, king, !white);
 }
 
 bool validPromotion(char promotion) {
@@ -82,310 +18,169 @@ bool validPromotion(char promotion) {
   return p == 'q' || p == 'r' || p == 'b' || p == 'n';
 }
 
-// Check whether the king would be in check after the move.
-void simulate(Grid &board, Point from, Point to, char promotion) {
-  char piece = at(board, from);
-  char dest = at(board, to);
-  char type = static_cast<char>(tolower(piece));
-  if (type == 'p' && from.col != to.col && !Moves::isPiece(dest)) {
-    Point victim{from.row, to.col};
-    put(board, victim, emptyAt(victim));
-  }
-  if (type == 'k' && abs(to.col - from.col) == 2) {
-    Point rookFrom{from.row, to.col > from.col ? 'h' : 'a'};
-    Point rookTo{from.row, to.col > from.col ? 'f' : 'd'};
-    char rook = at(board, rookFrom);
-    put(board, rookFrom, emptyAt(rookFrom));
-    put(board, rookTo, rook);
-  }
-  put(board, from, emptyAt(from));
-  if (promotion != 'z') {
-    piece = Moves::isWhite(piece) ? toupper(promotion) : tolower(promotion);
-  }
-  put(board, to, piece);
-}
-}
-
-Validate::Validate() : Subject({}) {}
-
-Validate::~Validate() {
-  // if (p1) p1->detach(this);
-  // if (p2 && p2 != p1) p2->detach(this);
-  //no need for any of these because players are destructed already.
-}
-
-void Validate::setBoard(Board *b) { board = b; }
-
-void Validate::setPlayers(Subject *white, Subject *black) {
-  // if (p1) p1->detach(this); 
-  // if (p2 && p2 != p1) p2->detach(this);
-  //players die before setPlayers()
-  p1 = white;
-  p2 = black;
-  if (p1) p1->attach(this);
-  if (p2 && p2 != p1) p2->attach(this);
-}
-
-moveNode Validate::getState() {
-    return state;
-}
-void Validate::notify() {
-  validate();
-}
-
-void Validate::validate() {
-    Subject *player = whiteTurn ? p1 : p2;
-    if (!player) return;
-    moveNode request = player->getState();
-    if (request.move.size() != 2) return;
-    char promotion = request.promote.value_or('z');
-    tryMove(
-        request.move[0],
-        request.move[1],
-        promotion
-    );
-}
-
-void Validate::resetRuleState(bool standardGame) {
-  if (standardGame) {
-    whiteCastleKing = whiteCastleQueen = true;
-    blackCastleKing = blackCastleQueen = true;
-  } else if (board) {
-    whiteCastleKing = board->at({1, 'e'}) == 'K' && board->at({1, 'h'}) == 'R';
-    whiteCastleQueen = board->at({1, 'e'}) == 'K' && board->at({1, 'a'}) == 'R';
-    blackCastleKing = board->at({8, 'e'}) == 'k' && board->at({8, 'h'}) == 'r';
-    blackCastleQueen = board->at({8, 'e'}) == 'k' && board->at({8, 'a'}) == 'r';
-  } else {
-    whiteCastleKing = whiteCastleQueen = false;
-    blackCastleKing = blackCastleQueen = false;
-  }
-  enPassantTarget = Point{0, 'a'};
-  enPassantTarget4 = Point{0, 'a'};
-  state.move.clear();
-  state.promote.reset();
-}
-
-bool Validate::isLegalFor4(Grid &game, Point from, Point to, bool white, char promote) const {
-  if (!Moves::onBoard(from) || !Moves::onBoard(to)) return false;
-  char pieceType = _at(from, game);
-  char destination = _at(to, game); 
-  if (!Moves::isPiece(pieceType) || Moves::isWhite(pieceType) != white) return false;
-  if (Moves::isPiece(destination) && !opponent(pieceType, destination)) return false;
-  if (destination == 'K' || destination == 'k') return false;
-
-  char type = tolower(pieceType);
-  bool enPassant = false;
-  if (type == 'p' && from.col != to.col && !Moves::isPiece(destination) &&
-      enPassantTarget4.row != 0 && same(to, enPassantTarget4)) {
-    char victim = _at({from.row, to.col}, game);
-    enPassant = victim == (white ? 'p' : 'P');
-  }
-  bool capture = Moves::isPiece(destination) || enPassant;
-  if (!Moves::isPatternLegal(pieceType, from, to, capture)) return false;
-
-  if (type == 'p') {
-    if (from.col != to.col && !capture) return false;
-    if (from.col == to.col) {
-      if (Moves::isPiece(destination)) return false;
-      if (abs(to.row - from.row) == 2) {
-        Point between{(from.row + to.row) / 2, from.col};
-        if (Moves::isPiece(board->at(between))) return false;
-      }
-    }
-    bool finalRank = to.row == (white ? 8 : 1);
-    if (finalRank && !validPromotion(promote)) return false; 
-    if (!finalRank && promote != 'z') return false;
-  } else if (promote != 'z') {
-    return false;
-  }
-
-  bool castling = type == 'k' && abs(to.col - from.col) == 2;
-  if (castling) {
-    bool kingSide = to.col == 'g';
-    bool queenSide = to.col == 'c';
-    if (!kingSide && !queenSide) return false;
-    bool right = white ? (kingSide ? whiteCastleKing : whiteCastleQueen)
-                       : (kingSide ? blackCastleKing : blackCastleQueen);
-    if (!right || kingInCheck(game, white)) return false; //here
-    char rook = white ? 'R' : 'r';
-    char rookFile = kingSide ? 'h' : 'a';
-    if (_at({from.row, rookFile}, game) != rook) return false;
-    int step = kingSide ? 1 : -1;
-    for (char f = from.col + step; f != rookFile; f += step) {
-      if (Moves::isPiece(_at({from.row, f}, game))) return false;
-    }
-    Point between{from.row, static_cast<char>(from.col + step)};
-    if (attacked(game, between, !white)) return false;
-    if (attacked(game, to, !white)) return false;
-  }
-
-  if (needsClearPath(pieceType) && !clearPath(game, from, to)) return false;
-
-  Point king{};
-  if (!locateKing(game, white, king)) return false;
-  Grid after = game;
-  simulate(after, from, to, promote);
-  return !kingInCheck(after, white);
-}
-
-bool Validate::isLegal(Point from, Point to, char promotion) const {
-  return isLegalFor(from, to, whiteTurn, promotion);
-}
-
-bool Validate::tryMove(Point from, Point to, char promotion) {
-    state.move.clear();
-    state.promote.reset();
-
-    if (!isLegal(from, to, promotion)) {
-        notifyObservers();
-        return false;
-}
-
-  char moving = board->at(from);
-  char captured = board->at(to);
-  bool white = Moves::isWhite(moving);
-  char type = tolower(moving);
-
-  if (type == 'k') {
-    if (white) whiteCastleKing = whiteCastleQueen = false;
-    else blackCastleKing = blackCastleQueen = false;
-  }
-  if (type == 'r') {
-    if (from.row == 1 && from.col == 'a') whiteCastleQueen = false;
-    if (from.row == 1 && from.col == 'h') whiteCastleKing = false;
-    if (from.row == 8 && from.col == 'a') blackCastleQueen = false;
-    if (from.row == 8 && from.col == 'h') blackCastleKing = false;
-  }
-  if (captured == 'R') {
-    if (to.row == 1 && to.col == 'a') whiteCastleQueen = false;
-    if (to.row == 1 && to.col == 'h') whiteCastleKing = false;
-  }
-  if (captured == 'r') {
-    if (to.row == 8 && to.col == 'a') blackCastleQueen = false;
-    if (to.row == 8 && to.col == 'h') blackCastleKing = false;
-  }
-
-  enPassantTarget = Point{0, 'a'};
-  if (type == 'p' && abs(to.row - from.row) == 2) {
-    enPassantTarget = Point{(from.row + to.row) / 2, from.col};
-  }
-
-  board->applyUnchecked(from, to, promotion);
-  state = moveNode{
-    {from, to},
-    promotion == 'z'
-        ? std::nullopt
-        : std::optional<char>{promotion}
+constexpr int knightSteps[][2] = {
+  {2, 1}, {2, -1}, {-2, 1}, {-2, -1},
+  {1, 2}, {1, -2}, {-1, 2}, {-1, -2}
 };
-  whiteTurn = !whiteTurn;
-  notifyObservers();
+constexpr int directions[][2] = {
+  {1, 0}, {-1, 0}, {0, 1}, {0, -1},
+  {1, 1}, {1, -1}, {-1, 1}, {-1, -1}
+};
+Point step(Point p, int dr, int dc) {
+  return {p.row + dr, static_cast<char>(p.col + dc)};
+}
+}
+
+char ChessPosition::at(Point p) const {
+  if (!Moves::onBoard(p)) return '\0';
+  return squares[p.row - 1][p.col - 'a'];
+}
+
+void ChessPosition::put(Point p, char piece) {
+  squares[p.row - 1][p.col - 'a'] = piece;
+  if (piece == 'K') whiteKing = p;
+  if (piece == 'k') blackKing = p;
+}
+
+bool ChessPosition::clearPath(Point from, Point to) const {
+  int dc = (to.col > from.col) - (to.col < from.col);
+  int dr = (to.row > from.row) - (to.row < from.row);
+  for (Point p = step(from, dr, dc); !same(p, to); p = step(p, dr, dc)) {
+    if (Moves::isPiece(at(p))) return false;
+  }
   return true;
 }
 
-bool Validate::inCheck4(bool white, const Grid &game) const {
-  return  kingInCheck(game, white);
-}
-
-bool _onBoard(Point p) {
-  return p.row >= 1 && p.row <= 8 && p.col >= 'a' && p.col <= 'h';
-}
-char _at(Point p, Grid &game){
-  if (!onBoard(p)) return '\0';
-  return game[8 - p.row][p.col - 'a'];
-}
-
-bool Validate::hasAnyLegalMove4(bool white, Grid &game) const {
-  // if (!board) return false;
-  for (int row = 1; row <= 8; ++row) {
-    for (char col = 'a'; col <= 'h'; ++col) {
-      Point from{row, col};
-      char pieceType = _at(from);
-      if (!Moves::isPiece(pieceType) || Moves::isWhite(pieceType) != white) continue;
-      for (int r = 1; r <= 8; ++r) {
-        for (char c = 'a'; c <= 'h'; ++c) {
-          char promote = (tolower(pieceType) == 'p' &&
-                          r == (white ? 8 : 1)) ? 'Q' : 'z';
-          if (isLegalFor4(game, from, {r, c}, white, promote)) return true;
-        }
-      }
+bool ChessPosition::attacked(Point target, bool byWhite) const {
+  char knight = byWhite ? 'N' : 'n';
+  for (const auto &[dr, dc] : knightSteps) {
+    if (at(step(target, dr, dc)) == knight) return true;
+  }
+  // Every other attacker must be the first occupied square along a straight or diagonal ray.
+  for (const auto &[dr, dc] : directions) {
+    for (Point p = step(target, dr, dc); Moves::onBoard(p); p = step(p, dr, dc)) {
+      char piece = at(p);
+      if (!Moves::isPiece(piece)) continue;
+      if (Moves::isWhite(piece) == byWhite && Moves::attacks(piece, p, target)) return true;
+      break;
     }
   }
   return false;
 }
 
-bool Validate::isCheckmate4(bool white, Grid &game) const {
-  Point king{};
-  if (!locateKing(game, white, king)) return false;
-  return inCheck4(white, game) && !hasAnyLegalMove4(white, game);
+bool ChessPosition::inCheck(bool white) const {
+  Point king = white ? whiteKing : blackKing;
+  return Moves::onBoard(king) && attacked(king, !white);
 }
 
+bool ChessPosition::isLegal(const LegalMove &move, bool white) const {
+  const Point from = move.from, to = move.to;
+  if (!Moves::onBoard(from) || !Moves::onBoard(to)) return false;
+  char moving = at(from), captured = at(to);
+  if (!Moves::isPiece(moving) || Moves::isWhite(moving) != white) return false;
+  if (Moves::isPiece(captured) && (Moves::isWhite(captured) == white ||
+                                   captured == 'K' || captured == 'k')) return false;
 
-bool Validate::isStalemate(bool white) const {
-  if (!board) return false;
-  Point king{};
-  if (!locateKing(board->position(), white, king)) return false;
-  return !inCheck(white) && !hasAnyLegalMove(white);
+  char type = static_cast<char>(tolower(moving));
+  bool enPassant = type == 'p' && from.col != to.col && !Moves::isPiece(captured) &&
+                   same(to, rules.enPassantTarget) && at({from.row, to.col}) == (white ? 'p' : 'P');
+  if (!Moves::isPatternLegal(moving, from, to, Moves::isPiece(captured) || enPassant)) return false;
+
+  if (type == 'p' && abs(to.row - from.row) == 2 &&
+      Moves::isPiece(at({(from.row + to.row) / 2, from.col}))) return false;
+  bool promotion = type == 'p' && to.row == (white ? 8 : 1);
+  if (promotion ? !validPromotion(move.promotion) : move.promotion != 'z') return false;
+
+  if (type == 'k' && abs(to.col - from.col) == 2) {
+    bool kingSide = to.col == 'g';
+    const CastlingRights &rights = white ? rules.white : rules.black;
+    if (!(kingSide ? rights.kingSide : rights.queenSide)) return false;
+    Point rook{from.row, kingSide ? 'h' : 'a'};
+    if (at(rook) != (white ? 'R' : 'r') || !clearPath(from, rook)) return false;
+    if (inCheck(white) || attacked(step(from, 0, kingSide ? 1 : -1), !white)) return false;
+  }
+  if ((type == 'b' || type == 'r' || type == 'q') && !clearPath(from, to)) return false;
+  if (!Moves::onBoard(white ? whiteKing : blackKing)) return false;
+  return !after(move).inCheck(white);
 }
 
-bool Validate::validSetup() const {
-  if (!board) return false;
-  int whiteKings = 0, blackKings = 0;
-  for (int row = 1; row <= 8; ++row) {
-    for (char col = 'a'; col <= 'h'; ++col) {
-      char pieceType = board->at({row, col});
-      if (pieceType == 'K') ++whiteKings;
-      if (pieceType == 'k') ++blackKings;
-      if ((row == 1 || row == 8) && (pieceType == 'P' || pieceType == 'p'))
-        return false;
+void ChessPosition::applyUnchecked(const LegalMove &move) {
+  Point from = move.from, to = move.to;
+  char moving = at(from), captured = at(to);
+  bool white = Moves::isWhite(moving);
+  char type = static_cast<char>(tolower(moving));
+
+  auto revokeRookRight = [this](Point square, char piece) {
+    if (piece != 'R' && piece != 'r') return;
+    if (square.row != (piece == 'R' ? 1 : 8)) return;
+    CastlingRights &rights = piece == 'R' ? rules.white : rules.black;
+    if (square.col == 'a') rights.queenSide = false;
+    if (square.col == 'h') rights.kingSide = false;
+  };
+  revokeRookRight(from, moving);
+  revokeRookRight(to, captured);
+  if (type == 'k') {
+    (white ? rules.white : rules.black) = {false, false};
+    if (abs(to.col - from.col) == 2) {
+      bool kingSide = to.col > from.col;
+      Point rookFrom{from.row, kingSide ? 'h' : 'a'};
+      Point rookTo{from.row, kingSide ? 'f' : 'd'};
+      put(rookTo, at(rookFrom));
+      put(rookFrom, emptyAt(rookFrom));
     }
   }
-  return whiteKings == 1 && blackKings == 1 &&
-         !inCheck(true) && !inCheck(false);
-}
 
-vector<Point> Validate::legalTargets(Point from) const {
-  vector<Point> targets;
-  if (!board || !Moves::onBoard(from)) return targets;
-  char pieceType = board->at(from);
-  if (!Moves::isPiece(pieceType)) return targets;
-  bool white = Moves::isWhite(pieceType);
-  for (int row = 1; row <= 8; ++row) {
-    for (char col = 'a'; col <= 'h'; ++col) {
-      char promote = (tolower(pieceType) == 'p' &&
-                      row == (white ? 8 : 1)) ? 'Q' : 'z';
-      if (isLegalFor(from, {row, col}, white, promote)) targets.push_back({row, col});
+  rules.enPassantTarget = {0, 'a'};
+  if (type == 'p') {
+    if (from.col != to.col && !Moves::isPiece(captured)) {
+      Point victim{from.row, to.col};
+      put(victim, emptyAt(victim));
     }
+    if (abs(to.row - from.row) == 2) rules.enPassantTarget = {(from.row + to.row) / 2, from.col};
   }
-  return targets;
+
+  put(from, emptyAt(from));
+  if (move.promotion != 'z') moving = white ? toupper(move.promotion) : tolower(move.promotion);
+  put(to, moving);
 }
 
-vector<LegalMove> Validate::legalMoves4(bool white, Grid &game) const {
-  vector<LegalMove> moves;
-  // if (!board) return moves;
+ChessPosition ChessPosition::after(const LegalMove &legalMove) const {
+  ChessPosition next = *this;
+  next.applyUnchecked(legalMove);
+  return next;
+}
 
+bool ChessPosition::collectLegalMoves(bool white, vector<LegalMove> *out) const {
   for (int row = 1; row <= 8; ++row) {
     for (char col = 'a'; col <= 'h'; ++col) {
       Point from{row, col};
-      char piece = _at(from, game);
+      char piece = at(from);
       if (!Moves::isPiece(piece) || Moves::isWhite(piece) != white) continue;
-
       for (int r = 1; r <= 8; ++r) {
         for (char c = 'a'; c <= 'h'; ++c) {
           Point to{r, c};
-          if (tolower(piece) == 'p' && r == (white ? 8 : 1)) {
-            for (char promotion : {'Q', 'R', 'B', 'N'}) {
-              if (isLegalFor4(game, from, to, white, promotion))
-                moves.push_back({from, to, promotion});
-            }
-          } else if (isLegalFor4(game, from, to, white, 'z')) {
-            moves.push_back({from, to, 'z'});
+          bool promotion = (piece == 'P' || piece == 'p') && r == (white ? 8 : 1);
+          LegalMove move{from, to, promotion ? 'Q' : 'z'};
+          if (!isLegal(move, white)) continue;
+          if (!out) return true;
+          out->push_back(move);
+          // All four promotions occupy the same square and give the moving king the same protection.
+          if (promotion) {
+            for (char choice : {'R', 'B', 'N'}) out->push_back({from, to, choice});
           }
         }
       }
     }
   }
+  return out && !out->empty();
+}
+
+vector<LegalMove> ChessPosition::legalMoves(bool white) const {
+  vector<LegalMove> moves;
+  collectLegalMoves(white, &moves);
   return moves;
 }
 
-Board Validate::getBoard(){return *board;}
-
+bool ChessPosition::hasAnyLegalMove(bool white) const {
+  return collectLegalMoves(white, nullptr);
+}

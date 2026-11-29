@@ -6,9 +6,9 @@
 
 namespace chess {
 
-// Returns no move if this side has no legal moves.
-LegalMove chooseComputerMove(const Board &board, const Validate &validate,
-                                           bool white, int level, std::mt19937 &random);
+// Throws if the level is invalid or the side has no legal moves.
+LegalMove chooseComputerMove(const Validate &validate, bool white, int level,
+                             std::mt19937 &random);
 
 }
 

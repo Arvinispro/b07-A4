@@ -1,8 +1,8 @@
 #!/bin/bash
-# Usage: ./runsuite.sh <folder_with_in_and_out_files> <executable>
+# Usage: ./run.sh <folder_with_in_and_out_files> <executable>
 # Runs <executable> on each .in file, redirecting stdin from the .in file
 # and stdout to a matching .actual file, then compares .actual against the
-# corresponding stored .out file, reporting pass/fail per test.
+# corresponding stored .out file. Without a reference, only normal exit is checked.
 # If a matching <testname>.args file exists, its contents are passed as
 # command-line arguments to the executable.
 
@@ -35,6 +35,7 @@ if [ "${#in_files[@]}" -eq 0 ]; then
 fi
 
 pass_count=0
+smoke_count=0
 fail_count=0
 
 for in_file in "${in_files[@]}"; do
@@ -43,17 +44,21 @@ for in_file in "${in_files[@]}"; do
     actual_file="$folder/${testname}.actual"
     args_file="$folder/${testname}.args"
 
-    if [ ! -f "$out_file" ]; then
-        echo "Warning: expected output file '$out_file' not found, skipping '$testname'." >&2
-        continue
-    fi
-
     args=()
     if [ -f "$args_file" ]; then
         read -r -a args < "$args_file"
     fi
 
-    "$executable" "${args[@]}" < "$in_file" > "$actual_file" 2>&1
+    if ! "$executable" "${args[@]}" < "$in_file" > "$actual_file" 2>&1; then
+        echo "${testname} failed (program exited abnormally)."
+        fail_count=$((fail_count + 1))
+        continue
+    fi
+    if [ ! -f "$out_file" ]; then
+        echo "${testname} ran successfully (no expected output)."
+        smoke_count=$((smoke_count + 1))
+        continue
+    fi
 
     if diff -q "$out_file" "$actual_file" > /dev/null 2>&1; then
         echo "${testname} passed!"
@@ -66,4 +71,5 @@ for in_file in "${in_files[@]}"; do
 done
 
 echo ""
-echo "Summary: ${pass_count} passed, ${fail_count} failed."
+echo "Summary: ${pass_count} exact matches, ${smoke_count} ran without expected output, ${fail_count} failed."
+[ "$fail_count" -eq 0 ]

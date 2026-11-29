@@ -1,26 +1,22 @@
 #ifndef COMPUTER_H
 #define COMPUTER_H
 #include "Subject.h"
-#include "Observer.h"
-#include "Validate.h" //ComputerMove requires validate and board
 #include "Moves.h"
-#include "Util.h"
 #include <random>
 
-class Computer: public Subject, public Observer, public Moves{
-  Subject *sys; //subject
-  Validate validate;
-  int level;
-  moveNode move; //these are passed to validater
+class Validate;
 
-  //there might be more functions for levels of computer
-  public:
-    Computer(Subject *sys, int level); // set validate in the obse
+class Computer : public Subject, public Observer, public Moves {
+    Subject *sys;
+    const Validate &validate;
+    int level;
+    std::mt19937 random{std::random_device{}()};
+    moveNode move;
+
+public:
+    Computer(Subject *sys, const Validate &validate, int level);
     ~Computer() override;
-    void notify() override; // be called by system to make move
-    moveNode getState(); // query the move made by bot
-    
-    
-    
+    void notify() override;
+    moveNode getState() override;
 };
 #endif

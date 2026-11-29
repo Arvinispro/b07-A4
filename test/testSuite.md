@@ -2,13 +2,9 @@
 
 ## Expected outputs (.out files)
 
-Each `.in` file has a `.out` file next to it, except the nine skipped files below. The `.out` is stdout and stderr merged in program order (as if run with `2>&1`), so it includes the prompts and the messages `main.cc` sends to `cerr`.
+The original suite contains 72 input files and 63 reference outputs. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
 
-How they were produced: the current source, run on every `.in`, with one scratch fix for a bug that stops the intended behaviour (the files in your folder were not changed):
-- **`resetRuleState`** is never called when a game starts, so castling rights and the en passant square carry over from the previous game. The scratch copy calls `validate->resetRuleState(false)` in `System::gameStart`.
-- The earlier promotion-letter bug (`Validate::validate`) and the mirrored row lookup in `main.cc` are already fixed in the source, so they need no scratch fix.
-
-Every move the program accepted or rejected was also checked against python-chess (1,788 attempts, no differences). Running every file twice gave identical output.
+The reference outputs were originally generated with castling and en passant state reset in `System::gameStart()`. That fix is present in this version. The original fixture author also reported checking 1,788 move attempts against python-chess.
 
 What the outputs contain (from the current print statements):
 - The prompt `game, move, setup, resign: ` is printed (with a newline) before every top-level command, and once more at the end of input.
@@ -19,9 +15,9 @@ What the outputs contain (from the current print statements):
 - A draw adds no points (the scores are ints), so the 0.5-per-draw figures in Test 3 are the intended scores, not what is printed.
 - `done` is also rejected with `Stalemate` when either colour has no legal move and is not in check.
 
-Computer moves are skipped. A bot picks its move at random (level 1) or at random among its preferred moves (levels 2 and 3), so the board printed after a bot move cannot be fixed in advance. Any file that makes a bot move has no `.out`:
+The nine bot fixtures have no stored reference output. A bot picks its move at random (level 1) or at random among its preferred moves (levels 2 and 3), so the board printed after a bot move cannot be fixed in advance. Any file that makes a bot move has no `.out`:
 
-| File | Why it is skipped |
+| File | What varies |
 |---|---|
 | test0_1 | every bot pairing and level, with bots moving |
 | test0_9 | games from a setup with bots moving |
@@ -192,7 +188,7 @@ Each failed `game` line is followed by a valid `game` line that starts, to show 
 | Kind | Cases |
 |---|---|
 | No level | `game computer` (then a throwaway `x` line), `game computer human`, `game human computer` (with `x`), `computer [1] computer` (with `x`) |
-| Out of range | `[0]`, `[4]`, `[10]`, `[-1]` |
+| Out of range | `[0]`, `[10]`, `[-1]`. The original input also includes `[4]`, now a supported level. |
 | Missing brackets | `2`, `[1`, `3]` |
 | Wrong content | `[a]`, `[]`, `high`, `one` |
 | Level given to a human | `game human [1] human` |
@@ -649,7 +645,7 @@ Bot replies are forced by the position, or every human follow-up is legal agains
 
 ### Test 2.17: Bot level behaviour
 
-Levels follow the course spec: level 2 prefers captures and checks; level 3 also prefers avoiding capture. Each block has a preferred set with one or two moves, and the human follow-up is legal after all of them.
+Levels 2 and 3 choose an immediate checkmate whenever one exists. Otherwise level 2 gives captures and checks equal priority. Level 3 first minimizes the number of its own pieces the opponent can capture, then prefers captures and checks among those moves. Each block has a preferred set with one or two moves, and the human follow-up is legal after all of them.
 
 | Lines | Level / colour | Case | Expected bot reply |
 |---|---|---|---|

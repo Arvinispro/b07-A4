@@ -139,9 +139,7 @@ void System::notify(){// get notified by validator to check game status, if game
 //(ie. if someone wins after the latest move, game is over)
 void System::gameStart(){ //start the game, make gameReady = true
   if(validateGame()){
-    //initialize game, some initializations have been done in main.cc
-    
-    // should we start the game when the config is stalemate?
+    validate->resetRuleState(false);
     gameReady = true;
   }
   

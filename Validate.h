@@ -1,15 +1,13 @@
 #ifndef VALIDATE_H
 #define VALIDATE_H
 
+#include "Board.h"
 #include "Observer.h"
 #include "Subject.h"
 #include "Util.h"
-#include <vector>
-#include "Board.h"
 
-using namespace std;
-using Grid = vector<vector<char>>;
-class Board;
+#include <array>
+#include <vector>
 
 struct LegalMove {
   Point from;
@@ -17,32 +15,56 @@ struct LegalMove {
   char promotion = 'z';
 };
 
+// An independent board and its move history. The caller supplies the side to move.
+class ChessPosition {
+public:
+  char at(Point square) const;
+  bool inCheck(bool white) const;
+  bool isLegal(const LegalMove &move, bool white) const;
+  bool hasAnyLegalMove(bool white) const;
+  std::vector<LegalMove> legalMoves(bool white) const;
+  ChessPosition after(const LegalMove &legalMove) const;
+
+private:
+  friend class Validate;
+
+  struct CastlingRights {
+    bool kingSide = true;
+    bool queenSide = true;
+  };
+  struct RuleState {
+    CastlingRights white, black;
+    Point enPassantTarget{0, 'a'};
+  };
+
+  std::array<std::array<char, 8>, 8> squares{};
+  Point whiteKing{}, blackKing{};
+  RuleState rules;
+
+  void put(Point square, char piece);
+  bool attacked(Point target, bool byWhite) const;
+  bool clearPath(Point from, Point to) const;
+  bool collectLegalMoves(bool white, std::vector<LegalMove> *out) const;
+  void applyUnchecked(const LegalMove &move);
+};
+
 class Validate : public Subject, public Observer {
   Subject *p1 = nullptr;
   Subject *p2 = nullptr;
   Board *board = nullptr;
   moveNode state;
-
-
-  bool whiteCastleKing = true, whiteCastleQueen = true;
-  bool blackCastleKing = true, blackCastleQueen = true;
-  Point enPassantTarget{0, 'a'};
-  Point enPassantTarget4{0, 'a'};
-
-  bool isLegalFor(Point from, Point to, bool white, char promotion) const;
-  bool hasAnyLegalMove(bool white) const;
+  ChessPosition::RuleState rules;
 
 public:
   Validate();
   ~Validate() override;
   void notify() override;
-  moveNode getState() override; //store two validated moves, one for board for display, 
-            //one for system tracking game status (ie. did player win after this move?)
-  void validate(); //validate the move recieved from player/bot by seeing if that is legal externally
-                  //ie. is the king under check? is the destination occupied by other piece?
-  void setPlayers(Subject *p1, Subject *p2); //set subjects of validater
+  moveNode getState() override;
+  void validate();
+  void setPlayers(Subject *p1, Subject *p2);
   void setBoard(Board *b);
-  Board getBoard();
+  const Board &getBoard() const;
+  ChessPosition position() const;
 
   bool tryMove(Point from, Point to, char promotion = 'z');
   bool isLegal(Point from, Point to, char promotion = 'z') const;
@@ -53,13 +75,6 @@ public:
   std::vector<Point> legalTargets(Point from) const;
   std::vector<LegalMove> legalMoves(bool white) const;
   void resetRuleState(bool standardGame = true);
-
-  //for bot4
-  bool Validate::isCheckmate4(bool white, Grid &game) const;
-  bool Validate::inCheck4(bool white, const Grid &game) const;
-  bool Validate::isLegalFor4(Grid &game, Point from, Point to, bool white, char promote) const;
-  bool Validate::hasAnyLegalMove4(bool white, Grid &game) const;
-  vector<LegalMove> Validate::legalMoves4(bool white, Grid &game) const;
 };
 
 #endif
