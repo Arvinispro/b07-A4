@@ -7,7 +7,8 @@
 #include <vector>
 #include "Board.h"
 
-
+using namespace std;
+using Grid = vector<vector<char>>;
 class Board;
 
 struct LegalMove {
