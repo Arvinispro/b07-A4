@@ -402,7 +402,7 @@ Rules shared by every test 2 file:
 | 2.12 | Mate and stalemate reached by special moves | test2_12.in | 12 blocks, 525 lines | `test2_12.out` |
 | 2.13 | Setups where a side has no (or only one) legal move | test2_13.in | 10 blocks, 437 lines | `test2_13.out` |
 | 2.14 | Degenerate moves (same square, adjacent kings, pins) | test2_14.in | 284 lines | `test2_14.out` |
-| 2.15 | Other draw rules (material, repetition, fifty-move) | test2_15.in | 434 lines | `test2_15.out` |
+| 2.15 | Other draw rules (material, threefold repetition, fifty-move) | test2_15.in | 1073 lines | `test2_15.out` |
 | 2.16 | Bots where the reply is forced | test2_16.in | 16 blocks, 665 lines | skipped: bot moves are random |
 | 2.17 | Bot level 2 and 3 behaviour | test2_17.in | 16 blocks, 706 lines | skipped: bot moves are random |
 
@@ -613,19 +613,39 @@ Every block is built with `setup`. A letter always follows the move on the same 
 
 ### Test 2.15: Other draw rules
 
-These rules may not be implemented, so every game continues past the draw point and ends with `resign`. The test is there to observe the behaviour.
+Lines 1 to 251 (insufficient material) are observation only: the program ignores that rule, and the expected output shows the games running on to `resign`. Lines 252 to 1073 are expected to end in a draw. Seven games should end with `Draw` and the program does not do this yet, so `test2_15` fails until the rules are added (seven `Draw` / `Summary` blocks are missing from its output today).
 
-| Lines | What | Where the condition is reached |
+The expected output assumes these rules:
+- **Automatic draw.** There is no claim command. The draw is announced right after the move that causes it, in the same way as a stalemate: `Draw`, `Summary`, the score line, then the standard board. A draw adds no points.
+- **Threefold repetition.** A position is the placement of the pieces, the side to move, the castling rights and the en passant square. The same position occurring a third time ends the game. The position at the start of the game counts as the first occurrence. Positions from earlier games do not count.
+- **Fifty-move rule.** 100 half-moves (50 by each side) with no pawn move and no capture end the game. The count restarts after a pawn move or a capture.
+- **Checkmate and stalemate come first.** If the move gives checkmate or stalemate, that result is printed, not a draw.
+- After the draw the game is over: the following `move` lines find no game (`command not found` for each of their tokens), and a new `game` starts from the standard board.
+
+| Lines | What | Draw expected? |
 |---|---|---|
-| 1 to 41 | K vs k only | already insufficient at `done` |
-| 42 to 83 | K+B vs k, reached by `Rxd8+` and `Kxd8` | after line 80 |
-| 84 to 125 | K+N vs k, same pattern | after line 122 |
-| 126 to 166 | K+B vs k+b, both bishops on dark squares | after line 163 |
-| 167 to 210 | Opposite-coloured bishops (not a draw by this rule) | game continues |
-| 211 to 251 | K+N+N vs k (not a forced draw) | never |
-| 252 to 269 | Threefold repetition from the start (knight shuffles) | third occurrence by line 260 |
-| 270 to 293 | Repetition reached by different move orders | third occurrence at line 290 |
-| 294 to 434 | Fifty-move rule, K+N vs k+n, no repeated position | halfmove clock reaches 100 after line 429 |
+| 1 to 41 | K vs k only | no (not implemented, observed only) |
+| 42 to 83 | K+B vs k, reached by `Rxd8+` and `Kxd8` | no |
+| 84 to 125 | K+N vs k, same pattern | no |
+| 126 to 166 | K+B vs k+b, both bishops on dark squares | no |
+| 167 to 210 | Opposite-coloured bishops (not a draw by this rule) | no |
+| 211 to 251 | K+N+N vs k (not a forced draw) | no |
+| 252 to 262 | Threefold repetition of the start position: knight shuffles, draw on the 8th move; two more `move` lines after the draw find no game | yes, on the 8th move |
+| 263 to 274 | A new game after the draw: the earlier positions are not counted (the same shuffle only repeats twice, then a pawn move) | no (counts restart) |
+| 275 to 287 | The same position reached three times by different routes (via g1/g8, then via b1/b8): draw on the third arrival | yes, on the 16th move |
+| 288 to 350 | Rook walks a2-a3-a4 while the Black king walks e8-d8: boards repeat with the other side to move (no draw) until the true third occurrence at the 24th move | yes, on the 24th move |
+| 351 to 398 | The same placement with and without the castling right: the 8th move repeats the start placement for the third time but the right is gone, so the draw comes on the 9th move | yes, on the 9th move |
+| 399 to 539 | Fifty-move rule: K+N vs k+n, 100 quiet moves with no position repeated, draw on the 100th; one more `move` line after the draw finds no game | yes, on the 100th move |
+| 540 to 831 | A pawn move resets the count, for White (move 99) and for Black (move 150): the draw only comes at move 250 | yes, on move 250 |
+| 832 to 1072 | A knight captures a knight on move 99: the count restarts, so the draw only comes on move 199 | yes, on move 199 |
+| 1073 | `resign` with no game running | no |
+
+Why these cases:
+- **Different routes** (lines 275 to 287): the draw must count the position itself, not the order of moves.
+- **Other side to move** (lines 288 to 350): the same placement of pieces recurs several times with the other side to move before any real repetition. A program that ignores the side to move draws too early. The true third occurrence is the 24th move.
+- **Castling rights** (lines 351 to 398): the start placement occurs for the third time on the 8th move, but the castling right is gone then, so it is a different position. A program that ignores castling rights draws one move early. The correct draw is on the 9th move.
+- **Resets** (lines 540 to 1072): the pawn moves and the capture each push the draw back by 100 moves. A program that never resets the count would draw at move 100.
+- **No accidental repetition** (lines 399 to 539 and 540 to 1072): the long games use a self-avoiding walk, so no position occurs twice. The only possible reason for a draw is the fifty-move rule.
 
 ### Test 2.16: Bots where the reply is forced
 
