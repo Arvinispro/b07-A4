@@ -86,7 +86,7 @@ auto System::resetGame(){
   gameReady = false, whiteTurn = true;
   whiteComp=false, blackComp=false;
   validate -> setPlayers(nullptr, nullptr);
-  validate->resetRuleState(false);
+  
   
   return std::vector<std::vector<char>>{
 /*8*/ {'r','n','b','q','k','b','n','r'},
@@ -140,7 +140,7 @@ void System::notify(){// get notified by validator to check game status, if game
 //(ie. if someone wins after the latest move, game is over)
 void System::gameStart(){ //start the game, make gameReady = true
   if(validateGame()){
-    // validate->resetRuleState(false);
+    validate->resetRuleState(false);
     gameReady = true;
   }
   
@@ -152,6 +152,7 @@ void System::resign(){ //set gameReady=false
   else ++whiteScore;
   //resign
   game = resetGame();
+  validate->resetRuleState(false);
 } 
 void System::equal(std::string &colour){ // set up the colour
   if(colour == "white") whiteTurn = true;
