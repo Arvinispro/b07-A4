@@ -2,7 +2,7 @@
 
 ## Expected outputs (.out files)
 
-The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
+The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. Test 5 adds 9 more input files for castling, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
 
 The reference outputs were originally generated with castling and en passant state reset in `System::gameStart()`. That fix is present in this version. The original fixture author also reported checking 1,788 move attempts against python-chess.
 
@@ -876,3 +876,180 @@ The program allows `setup` during a game and continues from the edited board. Wh
 | 30 to 36 | After `e2 e4`, a black pawn added on d4 may capture en passant on e3 (accepted) |
 | 37 to 50 | Castling stays lost after both kings moved, even when the edit clears f1 and g1 (`e1 g1` rejected) |
 | 51 to 62 | An edit that sets up a mate in one; `h5 f7` wins and the next game starts from the standard board |
+
+## Test 5: Castling
+Castling has five conditions: the king and that rook have never moved, the squares between them are empty, the king is not in check, and the king does not pass over or land on an attacked square. The rook may be attacked, and `b1`/`b8` may be attacked on the queen side. These files try every condition for both colours and both sides, plus the lifecycle of the rights.
+
+Each case is its own block: `setup` (all 32 standard squares cleared with `-`, then the pieces), `done`, `game human human`, moves, `resign`. A rejected castle is followed by a legal move of the same colour, to show the game goes on and the turn did not change. An accepted castle is followed by a Black move.
+
+How the files were made:
+- Files 5.1, 5.3, 5.5 and 5.7 are the White versions. Files 5.2, 5.4, 5.6 and 5.8 are the same cases mirrored (every rank flipped, every piece changed colour, White and Black swapped). They have the same line ranges as their White file, and they test Black's castling with Black's own rook, pawn and king squares.
+- The expected outputs come from an independent model (python-chess for the rules plus the program's print format). Before each file was saved, every castle attempt was checked against what the case intends (accepted or rejected), so a wrong case can't be saved.
+- The model and the program agree byte for byte on all nine files.
+- Seven deliberate breaks of the castling code were each caught (see the end of this section).
+
+| Test | What it tries | File | Lines | Cases |
+|---|---|---|---|---|
+| 5.1 | Blocked squares, check, and attacked squares (White) | test5_1.in | 2217 | 47 |
+| 5.2 | The same, mirrored for Black | test5_2.in | 2217 | 47 |
+| 5.3 | Rights lost by king or rook moves, rook captures and promotions (White) | test5_3.in | 835 | 16 |
+| 5.4 | The same, mirrored for Black | test5_4.in | 835 | 16 |
+| 5.5 | Wrong geometry and missing rooks (White) | test5_5.in | 612 | 13 |
+| 5.6 | The same, mirrored for Black | test5_6.in | 612 | 13 |
+| 5.7 | Castling that gives check, mate or stalemate (White) | test5_7.in | 532 | 12 |
+| 5.8 | The same, mirrored for Black | test5_8.in | 532 | 12 |
+| 5.9 | Real games: rights come back in the next game, after mate, draw and setup games | test5_9.in | 297 | 17 |
+
+### Test 5.1: Blocked squares, check and attacked squares (White)
+
+| Lines | What it tests |
+|---|---|
+| 1 to 45 | Nothing in the way: king side |
+| 46 to 90 | Nothing in the way: queen side |
+| 91 to 137 | Own bishop on f1: king side blocked, queen side legal |
+| 138 to 184 | Own knight on g1: king side blocked, queen side legal |
+| 185 to 232 | Own bishop f1 and knight g1: king side blocked |
+| 233 to 279 | Own knight on b1: queen side blocked, king side legal |
+| 280 to 326 | Own bishop on c1: queen side blocked, king side legal |
+| 327 to 373 | Own queen on d1: queen side blocked, king side legal |
+| 374 to 422 | Own pieces on b1, c1 and d1 |
+| 423 to 469 | Enemy knight on f1: king side blocked |
+| 470 to 516 | Enemy knight on g1: king side blocked |
+| 517 to 563 | Enemy knight on b1: queen side blocked |
+| 564 to 610 | Enemy knight on c1: queen side blocked |
+| 611 to 657 | Enemy knight on d1: queen side blocked |
+| 658 to 706 | King in check from a rook (Black gives the check first): neither side |
+| 707 to 755 | King in check from a bishop (Black gives the check first): neither side |
+| 756 to 804 | King in check from a knight (Black gives the check first): neither side |
+| 805 to 853 | King in check from a pawn (Black gives the check first): neither side |
+| 854 to 902 | King in check from a queen (Black gives the check first): neither side |
+| 903 to 949 | f1 attacked by a rook: king side rejected, queen side legal |
+| 950 to 996 | f1 attacked by a bishop |
+| 997 to 1044 | f1 and d1 both attacked by a knight on e3 |
+| 1045 to 1092 | f1 and d1 both attacked by a pawn on e2 |
+| 1093 to 1139 | f1 attacked by a queen |
+| 1140 to 1186 | d1 attacked by a rook: queen side rejected, king side legal |
+| 1187 to 1233 | d1 attacked by a bishop (the same bishop also attacks the h1 rook) |
+| 1234 to 1280 | d1 attacked by a knight on f2 |
+| 1281 to 1327 | d1 attacked by a pawn on c2 |
+| 1328 to 1374 | d1 attacked by a queen |
+| 1375 to 1421 | g1 attacked by a rook |
+| 1422 to 1468 | g1 attacked by a bishop on d4 |
+| 1469 to 1515 | g1 attacked by a knight on h3 |
+| 1516 to 1562 | g1 attacked by a pawn on h2 |
+| 1563 to 1609 | g1 attacked by a queen |
+| 1610 to 1656 | c1 attacked by a rook |
+| 1657 to 1703 | c1 attacked by a bishop on a3 |
+| 1704 to 1750 | c1 attacked by a knight on b3 |
+| 1751 to 1797 | c1 attacked by a pawn on b2 |
+| 1798 to 1844 | c1 attacked by a queen |
+| 1845 to 1890 | b1 attacked by a rook: queen side still legal |
+| 1891 to 1936 | b1 attacked by a bishop on h7 |
+| 1937 to 1983 | b1 attacked by a knight on d2 (also attacks f1: king side rejected) |
+| 1984 to 2029 | b1 attacked by a queen |
+| 2030 to 2075 | The h1 rook is attacked: king side still legal |
+| 2076 to 2121 | The a1 rook is attacked by a bishop on h8: queen side still legal |
+| 2122 to 2169 | f1 attacked by a pinned rook (f5, pinned by a5 against the king on g5) |
+| 2170 to 2217 | d1 attacked by a pinned rook (d5, pinned the same way) |
+
+### Test 5.3: Rights lost (White)
+
+| Lines | What it tests |
+|---|---|
+| 1 to 51 | King steps to e2 and back: both sides lost |
+| 52 to 102 | King steps to d1 and back: both sides lost |
+| 103 to 153 | King steps to f1 and back: both sides lost |
+| 154 to 203 | The h1 rook goes to h2 and back: king side lost, queen side legal |
+| 204 to 253 | The a1 rook goes to b1 and back: queen side lost, king side legal |
+| 254 to 307 | Both rooks leave and return: both sides lost |
+| 308 to 359 | h1 rook captured by a bishop, recaptured by a second rook: new rook has no right |
+| 360 to 411 | a1 rook captured by a bishop, recaptured by a second rook: new rook has no right |
+| 412 to 460 | h1 rook captured by a promoting pawn (g2 takes h1 and becomes a knight) |
+| 461 to 509 | a1 rook captured by a promoting pawn (b2 takes a1 and becomes a knight) |
+| 510 to 562 | The other colour keeps its rights when White's king moves: Black castles king side |
+| 563 to 615 | The other colour keeps its rights when White's king moves: Black castles queen side |
+| 616 to 670 | Castled king cannot castle again: from g1 back to e1 via f2 |
+| 671 to 725 | Castled king cannot castle again: queen side, king returns to e1 via d2 |
+| 726 to 776 | A second castle right after the first is impossible: the castled king is no longer on e1 |
+| 777 to 835 | King and rook both walk back to e1 and h1 after a castle: no right is restored |
+
+### Test 5.5: Geometry and missing rooks (White)
+
+| Lines | What it tests |
+|---|---|
+| 1 to 47 | King on d1 tries d1 f1 and d1 b1 (two squares, but not from e1) |
+| 48 to 94 | King on f1 tries f1 h1 (own rook) and f1 d1 |
+| 95 to 140 | King on e2 with rooks on a2 and h2 tries e2 g2 and e2 c2 |
+| 141 to 185 | King on e1 and no rooks at all |
+| 186 to 232 | Enemy knights on a1 and h1 instead of rooks |
+| 233 to 279 | Rook on g1 and rook on b1 instead of the corner rooks |
+| 280 to 324 | Only the king-side rook exists: queen side rejected, king side legal |
+| 325 to 369 | Only the queen-side rook exists: king side rejected, queen side legal |
+| 370 to 417 | The king tries to reach its own rook or three squares: e1 h1, e1 a1, e1 b1, then castles |
+| 418 to 468 | The wrong colour tries to castle first; after White castles, Black may not castle king side (f8 is on the rook's file) but may castle queen side |
+| 469 to 517 | Castling moves that land on a piece of the same colour: king captures its own rook or pieces |
+| 518 to 565 | Castling with the king-side rook missing and the squares attacked: both rejected cleanly |
+| 566 to 612 | Castling attempt written with the rook's square (e1 h1) and a three-square queen move (e1 b1) |
+
+### Test 5.7: Castling that gives check, mate or stalemate (White)
+
+| Lines | What it tests |
+|---|---|
+| 1 to 47 | King-side castle gives check along the f-file; Black must answer it |
+| 48 to 94 | Queen-side castle gives check along the d-file; Black must answer it |
+| 95 to 138 | King-side castle gives checkmate (queen and bishop cover the escape squares) |
+| 139 to 181 | King-side castle gives checkmate (second position) |
+| 182 to 224 | Queen-side castle gives checkmate |
+| 225 to 267 | Queen-side castle gives checkmate (second position) |
+| 268 to 309 | King-side castle gives stalemate |
+| 310 to 351 | King-side castle gives stalemate (second position) |
+| 352 to 393 | Queen-side castle gives stalemate |
+| 394 to 435 | Queen-side castle gives stalemate (second position) |
+| 436 to 484 | Both colours castle in the same game, on opposite sides |
+| 485 to 532 | A castle while an en passant square is set (the pawn double step does not affect castling) |
+
+Test 5.2, 5.4, 5.6 and 5.8 repeat 5.1, 5.3, 5.5 and 5.7 with colours swapped; use the same line ranges.
+
+In 5.7 the mate and stalemate cases end the game by the castle. The output is `White won!` or `Draw` (and, in the mirrored file, `Black won!` or `Draw`), then `Summary` and the score, then the standard board. Each file has 4 wins and 4 draws.
+
+### Test 5.9: Real games and carry-over
+
+| Lines | What it tests |
+|---|---|
+| 1 to 10 | Standard start: both castle king side |
+| 11 to 20 | Next game: both castle king side again (rights came back) |
+| 21 to 32 | Next game: both castle queen side |
+| 33 to 46 | Next game: castling is rejected at the start, then both castle king side |
+| 47 to 59 | White castles king side and plays the rook to e1 afterwards; Black develops but does not castle |
+| 60 to 73 | Game: White king walks e2 and back, Black castles, White cannot castle |
+| 74 to 92 | Game: the h1 rook moves away and back, so White's king-side castle is rejected |
+| 93 to 97 | Fool's mate (the game ends without resign) |
+| 98 to 107 | After a mate: both castle king side again |
+| 108 to 115 | Scholar's mate (the game ends without resign) |
+| 116 to 127 | After the second mate: both castle queen side |
+| 128 to 167 | A setup stalemate by castling ends a game as a draw |
+| 168 to 177 | After the draw: both castle king side from the standard board |
+| 178 to 225 | A setup game where White castles king side, Black queen side, then both play on |
+| 226 to 235 | After that setup game: castling is available again from the standard board |
+| 236 to 283 | A setup with Black to move after a game where both sides had castled: Black castles king side, White queen side |
+| 284 to 297 | A game where both castles are attempted with the pieces still home, then played out to castle |
+
+Each game here is played from the standard board with `game human human`, or from a setup, and the castling rights of the earlier game must not affect the later one.
+
+### Checking that the tests catch castling bugs
+
+Seven deliberate breaks were put into a copy of `Validate4.cc` and `System.cc`, and all test5 files were run on each one:
+
+| Break | Caught by |
+|---|---|
+| The rule state is never reset between games | all nine files |
+| The square the king passes over is not checked | 5.1, 5.2, 5.5, 5.6 |
+| Castling out of check is allowed | 5.1, 5.2 |
+| A captured rook keeps its castling right | 5.3, 5.4 |
+| A king move keeps the rights | 5.3, 5.4 |
+| A moved rook keeps its castling right | 5.3, 5.4 |
+| The squares between king and rook need not be empty | 5.1, 5.2 |
+
+### Notes on the model
+- python-chess accepts `e1 h1` ("king takes its own rook") as castling. The program rejects it, and so does the suite: the model treats any move onto a square holding a piece of the mover's colour as illegal.
+- Setups cannot start with a king in check (`done` rejects them). So the "king in check" cases let the opponent give the check with a real move first.
