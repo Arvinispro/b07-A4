@@ -1,0 +1,46 @@
+game human human
+move
+resign
+e2 e4
+resign
+game human human
+move
+setup
+done
+move e2 e4
+resign
+game human human
+move
+move e2 e4
+e2 e4
+resign
+game human human
+move
+game human human
+e2 e4
+resign
+game human human
+move
+hello
+e2 e4
+resign
+game human human
+move
++ Q d4
+e2 e4
+resign
+game human human
+move
+done
+e2 e4
+resign
+game human human
+move e2
+resign
+e2 e4
+resign
+game human human
+move e2
+move e2 e4
+e2 e4
+resign

@@ -2,7 +2,7 @@
 
 ## Expected outputs (.out files)
 
-The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. Test 5 adds 9 more input files for castling, each with a reference output. Test 6 adds 8 input files for the level 4 bot, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
+The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. Test 5 adds 9 more input files for castling, each with a reference output. Test 6 adds 8 input files for the level 4 bot, each with a reference output. Test 7 adds 6 input files with malformed commands, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
 
 The reference outputs were originally generated with castling and en passant state reset in `System::gameStart()`. That fix is present in this version. The original fixture author also reported checking 1,788 move attempts against python-chess.
 
@@ -12,7 +12,7 @@ What the outputs contain (from the current print statements):
 - The board is printed once per `move` command (also for a rejected move), once at game start, and after every `+` and `-` in setup.
 - When a game ends by checkmate or stalemate the output is `White won!`, `Black won!` or `Draw`, then `Summary` and `White: x Black: y`, then the standard board. The board comes last because `System::notify` resets it before `Board::notify` draws.
 - `resign` prints nothing. `quit` and end of input print no final score.
-- A draw adds no points (the scores are ints), so the 0.5-per-draw figures in Test 3 are the intended scores, not what is printed.
+- A draw adds 0.5 to both scores. The scores print without a trailing `.0` (`1`, `0.5`, `1.5`), and the `Summary` line after a draw already includes that draw. The program needs `whiteScore` and `blackScore` (in `Util.h`) to be `double` and `+= 0.5` for each side in the two `Draw` branches of `System::notify` to match.
 - `done` is also rejected with `Stalemate` when either colour has no legal move and is not in check.
 
 The nine bot fixtures have no stored reference output. A bot picks its move at random (level 1) or at random among its preferred moves (levels 2 to 4), so the board printed after a bot move cannot be fixed in advance. The exception is Test 6, where every bot turn has one best move. Any file that makes a bot move has no `.out`:
@@ -1199,3 +1199,125 @@ Five deliberate changes were made in a copy of `ComputerMove.cc`; every test6 fi
 ### Notes on the model
 - The bot ignores optional squares after a bare `move`, but they are read before the next command. A `move a1 h8` placed as the very last bot line would swallow the following command, so the last bot move in a file has none.
 - A `game ...` line while a game is running is ignored, and each of its three words (`computer`, `[4]`, `human`) is then read as an unknown command.
+
+## Test 7: Malformed commands
+
+These files feed the four top-level commands (`game`, `move`, `setup`, `resign`) and the setup commands (`+`, `-`, `=`, `done`) with wrong, missing or extra tokens. Every game is human vs human, so every file has a `.out`.
+
+The `.out` files are the **current behaviour** of the program, not an independent model: there is no spec for how malformed input should be answered. They catch any change in that behaviour. If you change how a case is handled, regenerate that `.out`.
+
+Before the files were written, about 70 hand-made inputs and 1,200 random sessions of malformed tokens were run on a normal build and on a debug build (`-D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS -fstack-protector-all`). There were no crashes, no hangs and no differences between the two builds. What the files show instead is **input that gets swallowed**: a later command is read as part of an earlier one and lost.
+
+Each block starts its own game or setup and ends with `resign`, so a swallowed line cannot spill into the next block. Running each block alone and joining the outputs gives the same `.out`.
+
+| Test | What it tries | File | Lines |
+|---|---|---|---|
+| 7.1 | Bad squares in `move` | test7_1.in | 54 |
+| 7.2 | An incomplete `move` followed by each kind of command | test7_2.in | 46 |
+| 7.3 | Bad promotion letters | test7_3.in | 293 |
+| 7.4 | `game` with bad players | test7_4.in | 65 |
+| 7.5 | Setup commands with bad tokens | test7_5.in | 67 |
+| 7.6 | `resign`, unknown words, whitespace, `quit` | test7_6.in | 29 |
+
+### What the files show
+
+| Problem | Where | Effect |
+|---|---|---|
+| A bad square starts the `from:`/`to:` prompts, which read whole lines until they get two good squares | 7.1, 7.2 | The next `move` command is lost. Any line that does not start with two squares is thrown away. |
+| After a bare `move`, only a line starting with `m`, `r`, `s` or `q` is kept as a command (`nextIsCommand`) | 7.2 | `game`, `done`, `+ ...` and unknown words are swallowed. |
+| After `move e2` (one square), the next token is read as the to-square without the `nextIsCommand` check | 7.2 | `resign` and `move e2 e4` are swallowed. |
+| A bad promotion letter is answered by `promote to(QRNB): `, and the next line is thrown away | 7.3 | A retry like `move a7 a8 Q` is lost. Only a line that starts with `Q`, `R`, `N` or `B` is used. |
+| Only the first character of the promotion token is read | 7.3 | `Queen` promotes to a queen, and `ueen` becomes `command not found`. |
+| After a bad `game`, the program keeps reading player names until it gets a valid pair | 7.4 | `setup`, `move` and `resign` are each rejected as player names. |
+| `+ k` or `- e` with no square reads the next line as the square | 7.5 | The `done` on the next line is lost. |
+| `=` with an unknown colour prints nothing | 7.5 | The turn silently stays the same. |
+| Lenient parsing | 7.1, 7.5 | `move e2e4`, `move e 2 e 4` and `+ Qd4` are accepted. A letter glued after a square (`e5x`) becomes its own command. |
+
+### Test 7.1: Bad squares in `move`
+
+Each block is `game human human`, the bad `move`, then `move d2 d4`, then a bare `e2 e4`, then `resign`.
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 5 | `move e9 e4` (row 9), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 6 to 10 | `move a0 a1` (row 0), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 11 to 15 | `move z2 z4` (column z), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 16 to 20 | `move E2 E4` (capital letters), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 21 to 25 | `move 22 44` (digits only), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 26 to 30 | `move e99999999999999999999 e4` (a row too big for an int), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 31 to 35 | `move e-1 e4` (a negative row), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 36 to 40 | `move e2 e9` (a bad to-square), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 41 to 45 | `move é2 e4` (a non-ASCII letter), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 46 to 50 | `move e 2 e 4` (column and row split by spaces), then `move d2 d4`, then a bare `e2 e4` | Read as `e2` and `e4`: the move is played, `move d2 d4` is then Black's turn and rejected, and `e2`, `e4` are each `command not found` |
+| 51 to 54 | Lenient forms that are accepted: `move e2e4` (glued), then `move e7 e5x` (trailing letter read as a command) | Both moves are played; the `x` is `command not found` |
+
+### Test 7.2: An incomplete `move`, then another command
+
+Each block is `game human human`, an incomplete `move`, the next command, then a bare `e2 e4` (to answer the `from:`/`to:` prompts if they appear), then `resign`.
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 5 | Bare `move`, then `resign` (starts with r) | `resign` runs; `e2`, `e4` are `command not found` |
+| 6 to 11 | Bare `move`, then `setup` (starts with s) | `setup` runs (during the game), `done`, then `move e2 e4` is played |
+| 12 to 16 | Bare `move`, then `move e2 e4` (starts with m) | `move e2 e4` is played; the bare `e2`, `e4` are `command not found` |
+| 17 to 21 | Bare `move`, then `game human human` (starts with g) | `game human human` is swallowed by the `from:` prompt; the bare `e2 e4` is played |
+| 22 to 26 | Bare `move`, then `hello` (an unknown word) | `hello` is swallowed; the bare `e2 e4` is played |
+| 27 to 31 | Bare `move`, then `+ Q d4` (a setup command) | `+ Q d4` is swallowed; the bare `e2 e4` is played |
+| 32 to 36 | Bare `move`, then `done` (starts with d) | `done` is swallowed; the bare `e2 e4` is played |
+| 37 to 41 | `move e2` (one square), then `resign` | `resign` is swallowed (read as the to-square); the bare `e2 e4` is played, then the second `resign` runs |
+| 42 to 46 | `move e2` (one square), then `move e2 e4` | `move e2 e4` is swallowed; the bare `e2 e4` is played |
+
+### Test 7.3: Bad promotion letters
+
+Each block sets up White king e1, Black king h8 and a White pawn on a7, then plays `game human human`.
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 42 | `move a7 a8 q` (lower case), then `move a7 a8 Q`, then `N` alone | `promote to(QRNB): ` twice; `move a7 a8 Q` is swallowed; `N` promotes to a knight |
+| 43 to 84 | `move a7 a8 K` (a king), then `move a7 a8 Q`, then `N` alone | `promote to(QRNB): ` twice; `move a7 a8 Q` is swallowed; `N` promotes to a knight |
+| 85 to 126 | `move a7 a8 P` (a pawn), then `move a7 a8 Q`, then `N` alone | `promote to(QRNB): ` twice; `move a7 a8 Q` is swallowed; `N` promotes to a knight |
+| 127 to 168 | `move a7 a8 1` (a digit), then `move a7 a8 Q`, then `N` alone | `promote to(QRNB): ` twice; `move a7 a8 Q` is swallowed; `N` promotes to a knight |
+| 169 to 210 | `move a7 a8 Queen` (a whole word), then `move a7 a8 Q`, then `N` alone | `Q` is read, the pawn becomes a queen; `ueen` is `command not found`; `move a7 a8 Q` then has no pawn on a7, is rejected, and its `Q` becomes `command not found`; so does `N` |
+| 211 to 252 | `move a7 a8 RN` (two letters), then `move a7 a8 Q`, then `N` alone | `R` is read, the pawn becomes a rook; `N` is `command not found`; then as in the row above |
+| 253 to 293 | `move a7 a8` with the letter on the next line | The letter on the next line is read: the pawn becomes a rook |
+
+### Test 7.4: `game` with bad players
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 7 | `game human` (one player), then `setup`, `move e2 e4`, `resign`, then `game human human` | The first error comes when `setup` is read as Black's player; then `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 8 to 14 | `game human robot` (unknown player), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 15 to 21 | `game computer [0] human` (level 0), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 22 to 28 | `game computer [5] human` (level 5), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 29 to 35 | `game computer 4 human` (level without brackets), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 36 to 42 | `game Human Human` (capital letters), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 43 to 49 | `game resign` (a command as a player), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 50 to 56 | `game computer` (computer with no level), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup` is read as the level; then `move e2 e4` and `resign` are each rejected the same way; `game human human` starts a game |
+| 57 to 59 | `game game game human human` | The extra `game` words are skipped: the game starts and `move e2 e4` is played |
+| 60 to 65 | `game` and `game human human` while a game runs | Both `game` lines are ignored while the game runs: the second one's `human` and `human` are each `command not found`; `move e7 e5` is played |
+
+### Test 7.5: Setup commands with bad tokens
+
+Each block opens `setup` on the standard board and ends with `game human human`, `move e2 e4` and `resign`.
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 10 | `+ X e4` (bad piece), `+ K e9`, `+ KK e1`, `+ Qd4` (glued), `+ q E4` | `Invalid piece`, `Invalid point` twice; `+ Qd4` is accepted (queen on d4); `+ q E4` is `Invalid point`; `done` accepts the board with the extra queen |
+| 11 to 18 | `- z9`, `- e9`, `- e4` (empty square) | `Invalid point` twice; `- e4` on an empty square prints the board unchanged |
+| 19 to 25 | `+ k` with no square, then `done` | `Invalid point`, and the first `done` is swallowed; the second `done` ends setup |
+| 26 to 32 | `- e` with no row, then `done` | Same as the row above: the first `done` is swallowed |
+| 33 to 41 | `= purple`, `= WHITE`, `= Black` | `= purple` and `= WHITE` print the prompt and change nothing (no error message); `= Black` makes Black move first: `move e2 e4` is rejected and `move e7 e5` is played |
+| 42 to 50 | `resign`, `move e2 e4`, `game human human` and `setup` inside setup | Each of `resign`, `move e2 e4`, `game human human`, `setup` is one `command not found` (the rest of the line is thrown away) |
+| 51 to 56 | `done` twice | The second `done` is outside setup: `command not found` |
+| 57 to 67 | Kings removed and replaced by a queen: `done` rejected until a king is back | `done` is rejected twice (no white king, then no black king), then accepted when both kings are back |
+
+### Test 7.6: Top-level commands
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 2 | `resign` with no game, twice | Nothing is printed except the prompts |
+| 3 to 7 | `resign now` (extra word) | `resign` ends the game, `now` is `command not found` |
+| 8 to 13 | `move e2 e4` after `resign` | `move e2 e4` after the game ended: `e2`, `e4` are each `command not found` |
+| 14 to 18 | Unknown words between commands | `hello` and `world` are each `command not found`; the game is unaffected |
+| 19 to 24 | Blank lines and tabs | Blank lines are skipped and tabs separate tokens: the move is played |
+| 25 to 29 | `quit` in the middle of a game: later lines are never read | The program stops at `quit`: `move e7 e5` and `resign` are never read |

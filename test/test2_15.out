@@ -2616,7 +2616,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 0 Black: 6
+White: 0.5 Black: 6.5
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -2894,7 +2894,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 0 Black: 7
+White: 1 Black: 8
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -3561,7 +3561,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 0 Black: 7
+White: 1.5 Black: 8.5
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -4063,7 +4063,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 0 Black: 7
+White: 2 Black: 9
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -5577,7 +5577,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 0 Black: 7
+White: 2.5 Black: 9.5
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -8768,7 +8768,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 0 Black: 7
+White: 3 Black: 10
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -11393,7 +11393,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 0 Black: 7
+White: 3.5 Black: 10.5
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
