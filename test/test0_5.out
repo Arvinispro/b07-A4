@@ -372,7 +372,8 @@ Invalid piece
 select +, -, = or done: 
 Invalid piece
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8  _ _k_ r
 7 _ _ _ _ 
@@ -845,7 +846,8 @@ Invalid point
 select +, -, = or done: 
 Invalid point
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8  _ _k_ r
 7 _ _ _ _ 
@@ -1313,7 +1315,8 @@ Invalid point
 select +, -, = or done: 
 Invalid piece
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8  _ _k_ r
 7 _ _ _ _ 
@@ -1742,7 +1745,8 @@ Invalid point
 select +, -, = or done: 
 Invalid point
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8  _ _k_n_
 7 _ _ p _ 

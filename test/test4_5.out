@@ -762,7 +762,8 @@ select +, -, = or done:
 
   abcdefgh
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 Current setup is invalid
 select +, -, = or done: 
 8  _ _ _Q_
@@ -932,7 +933,8 @@ select +, -, = or done:
 
   abcdefgh
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8 K_ _ _ _
 7 _ _P_P_ 
@@ -1696,7 +1698,8 @@ select +, -, = or done:
 
   abcdefgh
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 Current setup is invalid
 select +, -, = or done: 
 8  _ _ _ _
@@ -1820,7 +1823,8 @@ select +, -, = or done:
 
   abcdefgh
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8  _ _ _ _
 7 _ _k_r_ 
@@ -2381,7 +2385,8 @@ select +, -, = or done:
 
   abcdefgh
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 Current setup is invalid
 select +, -, = or done: 
 8 rq _k_ r
@@ -2595,7 +2600,8 @@ select +, -, = or done:
 
   abcdefgh
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8  _k_ _ _
 7 P _ _ _ 

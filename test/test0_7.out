@@ -445,7 +445,8 @@ select +, -, = or done:
 
   abcdefgh
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8  _b_k_ r
 7 _ _ _ p 
@@ -922,7 +923,8 @@ Invalid point
 select +, -, = or done: 
 Invalid point
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8  n qk_ _
 7 _ _ p _ 
@@ -1393,7 +1395,8 @@ Invalid point
 select +, -, = or done: 
 Invalid point
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8 r_ _kb _
 7 _ _p_ _ 
@@ -1991,7 +1994,8 @@ select +, -, = or done:
 
   abcdefgh
 select +, -, = or done: 
-white or black?: select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
 game, move, setup, resign: 
 8  _ _k_ _
 7 _ _ _ _ 

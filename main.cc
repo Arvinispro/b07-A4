@@ -182,7 +182,7 @@ int main(){ // input check
           board.minus(piece);
         }
         else if(command == "="){
-          cout << "white or black?: ";
+          cout << "white or black?:"<<endl;
           string color;
           cin >> color;
           if(cin.fail()){

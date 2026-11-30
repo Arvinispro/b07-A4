@@ -1,0 +1,399 @@
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ R a1
++ N b1
++ B c1
++ Q d1
++ K e1
++ B f1
++ N g1
++ R h1
++ P a2
++ P b2
++ P c2
++ P d2
++ P f2
++ P g2
++ P h2
++ p a7
++ p b7
++ p c7
++ p d7
++ p e7
++ p f7
++ p g7
++ p h7
++ r a8
++ n b8
++ b c8
++ k e8
++ b f8
++ n g8
++ r h8
+= white
+done
+game computer [4] human
+move
+move g7 g5
+move
+move g8 h6
+move
+move f7 f5
+move
+move e8 d8
+move
+move c7 c5
+move
+move h7 h6
+move
+move f8 g7
+move
+move b7 b6
+move
+move d8 e8
+move
+move e8 f7
+move
+move f7 f6
+move
+move f6 f5
+move
+move f5 g5
+move
+move g5 g4
+move
+move g4 h5
+move
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ R a1
++ B c1
++ Q d1
++ K e1
++ N g1
++ R h1
++ P a2
++ P b2
++ P c2
++ P d2
++ P e2
++ P f2
++ P g2
++ P h2
++ p a7
++ p b7
++ p c7
++ p e7
++ p f7
++ p g7
++ p h7
++ r a8
++ n b8
++ b c8
++ q d8
++ k e8
++ b f8
++ n g8
++ r h8
+= white
+done
+game human computer [4]
+move a1 b1
+move
+move e2 e4
+move
+move c2 c3
+move
+move b2 b3
+move
+move g1 e2
+move
+move c3 c4
+move
+move e2 c3
+move
+move c3 b1
+move
+move h2 h3
+move
+move e1 e2
+move
+move b3 b4
+move
+move e2 f3
+move
+move f3 g2
+move
+move h3 h4
+move
+move f2 f4
+move
+move g2 h3
+move
+move d2 d4
+move
+move h4 h5
+move
+move h5 h6
+move
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ R a1
++ N b1
++ B c1
++ Q d1
++ K e1
++ B f1
++ N g1
++ R h1
++ P a2
++ P b2
++ P c2
++ P d2
++ P e2
++ P f2
++ P h2
++ p b7
++ p c7
++ p d7
++ p e7
++ p f7
++ p g7
++ p h7
++ r a8
++ n b8
++ b c8
++ q d8
++ k e8
++ b f8
++ n g8
++ r h8
+= white
+done
+game computer [4] human
+move
+move d7 d6
+move
+move h7 h5
+move
+move g8 f6
+move
+move h8 g8
+move
+move a8 a6
+move
+move g8 h8
+move
+move c8 h3
+move
+move f6 d7
+move
+move d8 c7
+move
+move e7 e6
+move
+move d6 d5
+move
+move e8 e7
+move
+move e6 e5
+move
+move c7 b7
+move
+move e7 f6
+move
+move f6 e6
+move
+move f8 d6
+move
+move e6 f6
+move
+move f6 g5
+move
+resign
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ R a1
++ N b1
++ B c1
++ K e1
++ B f1
++ N g1
++ R h1
++ P a2
++ P b2
++ P d2
++ P e2
++ P f2
++ P g2
++ p a7
++ p b7
++ p c7
++ p d7
++ p e7
++ p f7
++ p g7
++ p h7
++ r a8
++ n b8
++ b c8
++ q d8
++ k e8
++ b f8
++ r h8
+= white
+done
+game human computer [4]
+move h1 h5
+move
+move a2 a3
+move
+move e2 e4
+move
+move g1 f3
+move
+move d2 d3
+move
+move f3 h4
+move
+move e1 d2
+move
+move g2 g4
+move
+move f1 g2
+move
+move g2 f1
+move
+move e4 e5
+move
+move d2 d1
+move
+move d1 c2
+move
+move c2 d2
+move
+resign

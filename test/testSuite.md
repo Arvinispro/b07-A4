@@ -2,12 +2,12 @@
 
 ## Expected outputs (.out files)
 
-The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. Test 5 adds 9 more input files for castling, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
+The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. Test 5 adds 9 more input files for castling, each with a reference output. Test 6 adds 8 input files for the level 4 bot, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
 
 The reference outputs were originally generated with castling and en passant state reset in `System::gameStart()`. That fix is present in this version. The original fixture author also reported checking 1,788 move attempts against python-chess.
 
 What the outputs contain (from the current print statements):
-- The prompts `game, move, setup, resign: ` and `select +, -, = or done: ` are printed (each with a newline) before every top-level command, and once more at the end of input.
+- The prompts `game, move, setup, resign: ` and `select +, -, = or done: ` are printed (each with a newline) before every top-level command, and once more at the end of input. The `=` command also prints `white or black?:` followed by a newline.
 - `from:` and `to:` (stderr) and `promote to(QRNB): ` appear only after an invalid or incomplete move; a normal `move e2 e4` reads both points directly. The `White(...)` and `Black(...)` prompts are no longer printed.
 - The board is printed once per `move` command (also for a rejected move), once at game start, and after every `+` and `-` in setup.
 - When a game ends by checkmate or stalemate the output is `White won!`, `Black won!` or `Draw`, then `Summary` and `White: x Black: y`, then the standard board. The board comes last because `System::notify` resets it before `Board::notify` draws.
@@ -15,7 +15,7 @@ What the outputs contain (from the current print statements):
 - A draw adds no points (the scores are ints), so the 0.5-per-draw figures in Test 3 are the intended scores, not what is printed.
 - `done` is also rejected with `Stalemate` when either colour has no legal move and is not in check.
 
-The nine bot fixtures have no stored reference output. A bot picks its move at random (level 1) or at random among its preferred moves (levels 2 and 3), so the board printed after a bot move cannot be fixed in advance. Any file that makes a bot move has no `.out`:
+The nine bot fixtures have no stored reference output. A bot picks its move at random (level 1) or at random among its preferred moves (levels 2 to 4), so the board printed after a bot move cannot be fixed in advance. The exception is Test 6, where every bot turn has one best move. Any file that makes a bot move has no `.out`:
 
 | File | What varies |
 |---|---|
@@ -1073,3 +1073,129 @@ Seven deliberate breaks were put into a copy of `Validate4.cc` and `System.cc`, 
 ### Notes on the model
 - python-chess accepts `e1 h1` ("king takes its own rook") as castling. The program rejects it, and so does the suite: the model treats any move onto a square holding a piece of the mover's colour as illegal.
 - Setups cannot start with a king in check (`done` rejects them). So the "king in check" cases let the opponent give the check with a real move first.
+
+## Test 6: Level 4 bot
+
+The level 4 bot searches three plies (its move, the reply, its next move) with alpha-beta pruning and scores material plus small bonuses for advanced pawns and developed minor pieces (see `ComputerMove.cc`). Ties between equal best moves are broken by a random shuffle, so a `.out` is only stable when **every bot turn has exactly one best move**. All eight files below were built that way: each bot turn was checked with an independent copy of the search written in Python, and positions with a tie were rejected.
+
+| Test | What it tries | File | Lines |
+|---|---|---|---|
+| 6.1 | Mate in one, White bot (14 positions) | test6_1.in | 608 |
+| 6.2 | The same 14 positions mirrored, Black bot | test6_2.in | 608 |
+| 6.3 | Mate in two, White bot: bot move, a scripted human reply, bot mates (10 positions) | test6_3.in | 457 |
+| 6.4 | Mate in two, Black bot (10 positions) | test6_4.in | 447 |
+| 6.5 | Material and promotion positions: up to three bot moves with scripted human replies (12 positions) | test6_5.in | 582 |
+| 6.6 | Longer games against a scripted human, from the standard board with pieces removed | test6_6.in | 399 |
+| 6.7 | Bot against bot (`game computer [4] computer [4]`) played to checkmate or stalemate (5 games) | test6_7.in | 247 |
+| 6.8 | Input handling around bot turns, scores across games | test6_8.in | 197 |
+
+How the files were made:
+- Setup blocks clear the 32 standard squares with `-`, then place pieces with `+`, then `done`. A game is `game computer [4] human` (or `game human computer [4]`, or both bots), and a bot turn is a bare `move`.
+- The positions were picked from about 29,500 random ones. A position is kept only when the Python search finds one best move, and the other moves score lower.
+- The expected output comes from the same independent model used for Tests 4 and 5: each bare `move` is replaced by the human move the search chose, and the model gives the byte-exact board output. Each file was then run 25 times on the program with no difference, because the program's tie-break is random but never reached.
+- Mirroring (6.2, 6.4 and the Black games) flips every rank, swaps piece colours and swaps the side to move.
+- Each file ends with `resign`, which ends the last game (or does nothing if no game is running).
+
+### Test 6.1 and 6.2: Mate in one
+
+Each block is `setup`, `done`, `game`, one bot `move`, and the game ends at once (`White won!` or `Black won!` with `Summary` and the scores). 6.2 has the same line ranges. The positions mix three kinds: pieces placed near an edge king, free-form piece soups, and positions with a pawn on the seventh rank where the winning move is a promotion.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 44 | Edge-king position, bot plays b8h8 |
+| 45 to 89 | Edge-king position, bot plays d3b5 |
+| 90 to 131 | Edge-king position, bot plays b4f8 |
+| 132 to 175 | Edge-king position, bot plays d2g2 |
+| 176 to 216 | Edge-king position, bot plays c8c1 |
+| 217 to 258 | Edge-king position, bot plays g4h4 |
+| 259 to 302 | Free-form position, bot plays g4a4 |
+| 303 to 349 | Free-form position, bot plays d4e6 |
+| 350 to 393 | Free-form position, bot plays d2a5 |
+| 394 to 436 | Free-form position, bot plays b5b8 |
+| 437 to 480 | Pawn on the seventh rank, bot plays c7c8q |
+| 481 to 524 | Pawn on the seventh rank, bot plays d5h1 |
+| 525 to 565 | Pawn on the seventh rank, bot plays f2d2 |
+| 566 to 607 | Pawn on the seventh rank, bot plays e6e4 |
+
+### Test 6.3 and 6.4: Mate in two
+
+The bot sees mate in two (its move, any reply, its mate) and must choose the one first move that forces it. The human reply is scripted and chosen so the bot's second move is also unique.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 44 | promo mate in 2 (c3f6, human f4g4) |
+| 45 to 86 | mate mate in 2 (d7e6, human f8e8) |
+| 87 to 132 | mate mate in 2 (d5e3, human h1h2) |
+| 133 to 176 | mate mate in 2 (e5f6, human h5h6) |
+| 177 to 224 | free mate in 2 (h5h8, human g8g7) |
+| 225 to 270 | free mate in 2 (h8f6, human h4h5) |
+| 271 to 316 | free mate in 2 (b6e6, human e4f4) |
+| 317 to 361 | mate mate in 2 (f1f6, human h6h5) |
+| 362 to 410 | free mate in 2 (g4g7, human d3d2) |
+| 411 to 456 | promo mate in 2 (h3a3, human a1b1) |
+
+6.4 has the same kind of blocks for Black (10 positions, lines in `test6_4.in`).
+
+### Test 6.5: Material and promotion
+
+| Lines | What it tests |
+|---|---|
+| 1 to 48 | promo, bot White, 3 bot move(s) |
+| 49 to 98 | promo, bot Black, 3 bot move(s) |
+| 99 to 145 | free, bot White, 3 bot move(s) |
+| 146 to 198 | free, bot Black, 3 bot move(s) |
+| 199 to 242 | promo, bot White, 1 bot move(s) |
+| 243 to 295 | free, bot Black, 3 bot move(s) |
+| 296 to 346 | free, bot White, 3 bot move(s) |
+| 347 to 388 | promo, bot Black, 1 bot move(s) |
+| 389 to 434 | promo, bot White, 2 bot move(s) |
+| 435 to 486 | free, bot Black, 3 bot move(s) |
+| 487 to 534 | free, bot White, 2 bot move(s) |
+| 535 to 582 | free, bot Black, 2 bot move(s) |
+
+### Test 6.6: Longer games
+
+Each game starts from the standard board with 1 to 3 pieces of one side removed (so the bot has no tie on its first move), the human is scripted with random legal moves, and the bot answers with its unique best move. Games alternate between a White bot and a Black bot.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 97 | bot White, 16 bot moves, game ended |
+| 98 to 200 | bot Black, 19 bot moves, game ended |
+| 201 to 306 | bot White, 20 bot moves, human resigns |
+| 307 to 399 | bot Black, 14 bot moves, human resigns |
+
+### Test 6.7: Bot against bot
+
+Both sides are level 4, so every turn is a bare `move`. After every seventh bot move the line also carries ` e2 e4`: a bot ignores up to two squares after `move`.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 50 | kc8 nf7 Pc6 ra6 Bg5 Ke4 Qc4 Rd3 qb3 (White to move), 5 plies to the end |
+| 51 to 100 | Kg7 pf7 Ra6 Nc5 kh3 pa3 Rg2 pd2 pb2 (Black to move), 5 plies to the end |
+| 101 to 148 | Bd7 Qf6 bc4 pa4 Na3 kh2 Ka1 (White to move), 5 plies to the end |
+| 149 to 199 | qh8 kh6 qb5 Nh4 pd4 Pa4 pe2 Ke1 Ba1 (Black to move), 6 plies to the end |
+| 200 to 246 | Qa8 Nh7 rf6 pf5 kh4 Ka3 (White to move), 5 plies to the end |
+
+### Test 6.8: Input handling around bot turns
+
+| Lines | What it tests |
+|---|---|
+| 1 to 82 | Bot White: extras after the bot's `move` are ignored; illegal human attempts; `game` while playing; human resigns |
+| 83 to 154 | Bot Black: after a human move the Black bot is to move and `resign` counts for White |
+| 155 to 196 | Bot Black mates at once, summary shows the scores gained in the earlier games |
+
+### Checking that the tests catch bot bugs
+
+Five deliberate changes were made in a copy of `ComputerMove.cc`; every test6 file was run on each:
+
+| Change | Caught by |
+|---|---|
+| Search depth 2 instead of 3 | 6.3 to 6.8 |
+| Search depth 1 instead of 3 | 6.3 to 6.8 |
+| Mate score no longer depends on depth (a slower mate scores the same) | all eight files |
+| No advanced-pawn bonus in the evaluation | 6.6, 6.7, 6.8 |
+| Move ordering ignores promotions | not caught, and cannot be: ordering only changes how many branches are pruned, not the result |
+
+### Notes on the model
+- The bot ignores optional squares after a bare `move`, but they are read before the next command. A `move a1 h8` placed as the very last bot line would swallow the following command, so the last bot move in a file has none.
+- A `game ...` line while a game is running is ignored, and each of its three words (`computer`, `[4]`, `human`) is then read as an unknown command.
