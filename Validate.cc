@@ -57,6 +57,26 @@ void Validate::resetRuleState(bool standardGame) {
     rules.black = {onHomeSquare(false, 'h'), onHomeSquare(false, 'a')};
   }
   state = {};
+  halfMoveCount = 0;
+  positionHistory.clear();
+  if (board) ++positionHistory[positionKey()];
+}
+
+string Validate::positionKey() const {
+  string key;
+  for (int row = 1; row <= 8; ++row) {
+    for (char col = 'a'; col <= 'h'; ++col) {
+      key += board->at({row, col});
+    }
+  }
+  key += whiteTurn ? 'w' : 'b';
+  key += rules.white.kingSide ? '1' : '0';
+  key += rules.white.queenSide ? '1' : '0';
+  key += rules.black.kingSide ? '1' : '0';
+  key += rules.black.queenSide ? '1' : '0';
+  key += to_string(rules.enPassantTarget.row);
+  key += rules.enPassantTarget.col;
+  return key;
 }
 
 bool Validate::isLegal(Point from, Point to, char promotion) const {
@@ -71,6 +91,12 @@ bool Validate::tryMove(Point from, Point to, char promotion) {
     notifyObservers();
     return false;
   }
+  char piece = next.at(from);
+  if (piece == 'P' || piece == 'p' || Moves::isPiece(next.at(to))) {
+    halfMoveCount = 0;
+  } else {
+    ++halfMoveCount;
+  }
   next.applyUnchecked(move);
   rules = next.rules;
   // Commit the very same move effects that hypothetical search positions use.
@@ -83,6 +109,7 @@ bool Validate::tryMove(Point from, Point to, char promotion) {
   state.move = {from, to};
   if (promotion != 'z') state.promote = promotion;
   whiteTurn = !whiteTurn;
+  ++positionHistory[positionKey()];
   notifyObservers();
   return true;
 }
@@ -100,6 +127,16 @@ bool Validate::isStalemate(bool white) const {
   const auto current = position();
   return Moves::onBoard(white ? current.whiteKing : current.blackKing) &&
          !current.inCheck(white) && !current.hasAnyLegalMove(white);
+}
+
+bool Validate::isFiftyMoveDraw() const {
+  return halfMoveCount >= 100;
+}
+
+bool Validate::isThreefoldRepetition() const {
+  if (!board) return false;
+  auto it = positionHistory.find(positionKey());
+  return it != positionHistory.end() && it->second >= 3;
 }
 
 bool Validate::validSetup() const {

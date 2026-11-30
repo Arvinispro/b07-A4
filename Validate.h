@@ -7,6 +7,8 @@
 #include "Util.h"
 
 #include <array>
+#include <map>
+#include <string>
 #include <vector>
 
 struct LegalMove {
@@ -54,6 +56,9 @@ class Validate : public Subject, public Observer {
   Board *board = nullptr;
   moveNode state;
   ChessPosition::RuleState rules;
+  int halfMoveCount = 0;
+  std::map<std::string, int> positionHistory;
+  std::string positionKey() const;
 
 public:
   Validate();
@@ -71,6 +76,8 @@ public:
   bool inCheck(bool white) const;
   bool isCheckmate(bool white) const;
   bool isStalemate(bool white) const;
+  bool isFiftyMoveDraw() const;
+  bool isThreefoldRepetition() const;
   bool validSetup() const;
   std::vector<Point> legalTargets(Point from) const;
   std::vector<LegalMove> legalMoves(bool white) const;
