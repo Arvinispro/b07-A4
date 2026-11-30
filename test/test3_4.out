@@ -1,5 +1,6 @@
 game, move, setup, resign: 
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -9,7 +10,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _NBQKBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -19,7 +21,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ BQKBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -29,7 +32,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QKBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -39,7 +43,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK NR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -49,7 +54,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _R
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -59,7 +65,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -69,7 +76,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -79,7 +87,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -89,7 +98,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -99,7 +109,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -109,7 +120,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -119,7 +131,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -129,7 +142,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -139,7 +153,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -149,7 +164,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ pppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -159,7 +175,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -169,7 +186,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ pppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -179,7 +197,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ _ppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -189,7 +208,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ _ pp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -199,7 +219,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ _ _p
 6  _ _ _ _
 5 _ _ _ _ 
@@ -209,7 +230,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -219,7 +241,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  nbqkbnr
+select +, -, = or done: 
+8  nbqkbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -229,7 +252,8 @@ select +, -, = or done: 8  nbqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  _bqkbnr
+select +, -, = or done: 
+8  _bqkbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -239,7 +263,8 @@ select +, -, = or done: 8  _bqkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  _ qkbnr
+select +, -, = or done: 
+8  _ qkbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -249,7 +274,8 @@ select +, -, = or done: 8  _ qkbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _kbnr
+select +, -, = or done: 
+8  _ _kbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -259,7 +285,8 @@ select +, -, = or done: 8  _ _kbnr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_nr
+select +, -, = or done: 
+8  _ _k_nr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -269,7 +296,8 @@ select +, -, = or done: 8  _ _k_nr
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ r
+select +, -, = or done: 
+8  _ _k_ r
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -279,7 +307,8 @@ select +, -, = or done: 8  _ _k_ r
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ _
+select +, -, = or done: 
+8  _ _k_ _
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -289,7 +318,8 @@ select +, -, = or done: 8  _ _k_ _
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ _
+select +, -, = or done: 
+8  _ _k_ _
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -299,7 +329,8 @@ select +, -, = or done: 8  _ _k_ _
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ _
+select +, -, = or done: 
+8  _ _k_ _
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -309,7 +340,8 @@ select +, -, = or done: 8  _ _k_ _
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ _
+select +, -, = or done: 
+8  _ _k_ _
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -319,7 +351,8 @@ select +, -, = or done: 8  _ _k_ _
 1 _ _QK _ 
 
   abcdefgh
-select +, -, = or done: game, move, setup, resign: 
+select +, -, = or done: 
+game, move, setup, resign: 
 8  _ _k_ _
 7 _ _ _ _ 
 6  _ _ _ _
@@ -466,7 +499,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 White won!
 Summary
-White:1Black:1
+White: 1 Black: 1
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -478,7 +511,8 @@ White:1Black:1
 
   abcdefgh
 game, move, setup, resign: 
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -488,7 +522,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R BQKBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -498,7 +533,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _QKBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -508,7 +544,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ KBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -518,7 +555,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K NR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -528,7 +566,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _R
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -538,7 +577,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -548,7 +588,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -558,7 +599,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -568,7 +610,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -578,7 +621,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -588,7 +632,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -598,7 +643,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -608,7 +654,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -618,7 +665,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -628,7 +676,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ pppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -638,7 +687,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -648,7 +698,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ pppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -658,7 +709,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ _ppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -668,7 +720,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ _ pp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -678,7 +731,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ _ _p
 6  _ _ _ _
 5 _ _ _ _ 
@@ -688,7 +742,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -698,7 +753,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  nbqkbnr
+select +, -, = or done: 
+8  nbqkbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -708,7 +764,8 @@ select +, -, = or done: 8  nbqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _bqkbnr
+select +, -, = or done: 
+8  _bqkbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -718,7 +775,8 @@ select +, -, = or done: 8  _bqkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ qkbnr
+select +, -, = or done: 
+8  _ qkbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -728,7 +786,8 @@ select +, -, = or done: 8  _ qkbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _kbnr
+select +, -, = or done: 
+8  _ _kbnr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -738,7 +797,8 @@ select +, -, = or done: 8  _ _kbnr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_nr
+select +, -, = or done: 
+8  _ _k_nr
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -748,7 +808,8 @@ select +, -, = or done: 8  _ _k_nr
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ r
+select +, -, = or done: 
+8  _ _k_ r
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -758,7 +819,8 @@ select +, -, = or done: 8  _ _k_ r
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ r
+select +, -, = or done: 
+8  _ _k_ r
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -768,7 +830,8 @@ select +, -, = or done: 8  _ _k_ r
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ r
+select +, -, = or done: 
+8  _ _k_ r
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -778,7 +841,8 @@ select +, -, = or done: 8  _ _k_ r
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ r
+select +, -, = or done: 
+8  _ _k_ r
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -788,7 +852,8 @@ select +, -, = or done: 8  _ _k_ r
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _k_ r
+select +, -, = or done: 
+8  _ _k_ r
 7 _ _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -798,7 +863,10 @@ select +, -, = or done: 8  _ _k_ r
 1 R _ K _ 
 
   abcdefgh
-select +, -, = or done: white or black?: select +, -, = or done: game, move, setup, resign: 
+select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
+game, move, setup, resign: 
 8  _ _k_ r
 7 _ _ _ _ 
 6  _ _ _ _
@@ -945,7 +1013,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 White won!
 Summary
-White:2Black:2
+White: 2 Black: 2
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -957,7 +1025,8 @@ White:2Black:2
 
   abcdefgh
 game, move, setup, resign: 
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -967,7 +1036,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _NBQKBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -977,7 +1047,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ BQKBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -987,7 +1058,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _QKBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -997,7 +1069,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ KBNR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1007,7 +1080,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K NR
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1017,7 +1091,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _R
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1027,7 +1102,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1037,7 +1113,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1047,7 +1124,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1057,7 +1135,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1067,7 +1146,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1077,7 +1157,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1087,7 +1168,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1097,7 +1179,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1107,7 +1190,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 p pppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1117,7 +1201,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 p _ppppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1127,7 +1212,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 p _ pppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1137,7 +1223,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 p _ _ppp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1147,7 +1234,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 p _ _ pp
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1157,7 +1245,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 p _ _ _p
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1167,7 +1256,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8 rnbqkbnr
+select +, -, = or done: 
+8 rnbqkbnr
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1177,7 +1267,8 @@ select +, -, = or done: 8 rnbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  nbqkbnr
+select +, -, = or done: 
+8  nbqkbnr
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1187,7 +1278,8 @@ select +, -, = or done: 8  nbqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _bqkbnr
+select +, -, = or done: 
+8  _bqkbnr
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1197,7 +1289,8 @@ select +, -, = or done: 8  _bqkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ qkbnr
+select +, -, = or done: 
+8  _ qkbnr
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1207,7 +1300,8 @@ select +, -, = or done: 8  _ qkbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _kbnr
+select +, -, = or done: 
+8  _ _kbnr
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1217,7 +1311,8 @@ select +, -, = or done: 8  _ _kbnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _ bnr
+select +, -, = or done: 
+8  _ _ bnr
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1227,7 +1322,8 @@ select +, -, = or done: 8  _ _ bnr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _ _nr
+select +, -, = or done: 
+8  _ _ _nr
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1237,7 +1333,8 @@ select +, -, = or done: 8  _ _ _nr
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _ _ r
+select +, -, = or done: 
+8  _ _ _ r
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1247,7 +1344,8 @@ select +, -, = or done: 8  _ _ _ r
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _ _ _
+select +, -, = or done: 
+8  _ _ _ _
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1257,7 +1355,8 @@ select +, -, = or done: 8  _ _ _ _
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _ _ _
+select +, -, = or done: 
+8  _ _ _ _
 7 p _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1267,7 +1366,8 @@ select +, -, = or done: 8  _ _ _ _
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _ _ _
+select +, -, = or done: 
+8  _ _ _ _
 7 P _ _ _ 
 6  _ _ _ _
 5 _ _ _ _ 
@@ -1277,7 +1377,8 @@ select +, -, = or done: 8  _ _ _ _
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: 8  _ _ _ _
+select +, -, = or done: 
+8  _ _ _ _
 7 P _ _ _ 
 6  _ _k_ _
 5 _ _ _ _ 
@@ -1287,7 +1388,8 @@ select +, -, = or done: 8  _ _ _ _
 1 _ _ K _ 
 
   abcdefgh
-select +, -, = or done: game, move, setup, resign: 
+select +, -, = or done: 
+game, move, setup, resign: 
 8  _ _ _ _
 7 P _ _ _ 
 6  _ _k_ _
@@ -1401,7 +1503,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Black won!
 Summary
-White:3Black:3
+White: 3 Black: 3
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _

@@ -2,20 +2,20 @@
 
 ## Expected outputs (.out files)
 
-The original suite contains 72 input files and 63 reference outputs. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
+The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. Test 5 adds 9 more input files for castling, each with a reference output. Test 6 adds 8 input files for the level 4 bot, each with a reference output. Test 7 adds 6 input files with malformed commands, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
 
 The reference outputs were originally generated with castling and en passant state reset in `System::gameStart()`. That fix is present in this version. The original fixture author also reported checking 1,788 move attempts against python-chess.
 
 What the outputs contain (from the current print statements):
-- The prompt `game, move, setup, resign: ` is printed (with a newline) before every top-level command, and once more at the end of input.
+- The prompts `game, move, setup, resign: ` and `select +, -, = or done: ` are printed (each with a newline) before every top-level command, and once more at the end of input. The `=` command also prints `white or black?:` followed by a newline.
 - `from:` and `to:` (stderr) and `promote to(QRNB): ` appear only after an invalid or incomplete move; a normal `move e2 e4` reads both points directly. The `White(...)` and `Black(...)` prompts are no longer printed.
 - The board is printed once per `move` command (also for a rejected move), once at game start, and after every `+` and `-` in setup.
-- When a game ends by checkmate or stalemate the output is `White won!`, `Black won!` or `Draw`, then `Summary` and `White:xBlack:y`, then the standard board. The board comes last because `System::notify` resets it before `Board::notify` draws.
+- When a game ends by checkmate or stalemate the output is `White won!`, `Black won!` or `Draw`, then `Summary` and `White: x Black: y`, then the standard board. The board comes last because `System::notify` resets it before `Board::notify` draws.
 - `resign` prints nothing. `quit` and end of input print no final score.
-- A draw adds no points (the scores are ints), so the 0.5-per-draw figures in Test 3 are the intended scores, not what is printed.
+- A draw adds 0.5 to both scores. The scores print without a trailing `.0` (`1`, `0.5`, `1.5`), and the `Summary` line after a draw already includes that draw. The program needs `whiteScore` and `blackScore` (in `Util.h`) to be `double` and `+= 0.5` for each side in the two `Draw` branches of `System::notify` to match.
 - `done` is also rejected with `Stalemate` when either colour has no legal move and is not in check.
 
-The nine bot fixtures have no stored reference output. A bot picks its move at random (level 1) or at random among its preferred moves (levels 2 and 3), so the board printed after a bot move cannot be fixed in advance. Any file that makes a bot move has no `.out`:
+The nine bot fixtures have no stored reference output. A bot picks its move at random (level 1) or at random among its preferred moves (levels 2 to 4), so the board printed after a bot move cannot be fixed in advance. The exception is Test 6, where every bot turn has one best move. Any file that makes a bot move has no `.out`:
 
 | File | What varies |
 |---|---|
@@ -402,7 +402,7 @@ Rules shared by every test 2 file:
 | 2.12 | Mate and stalemate reached by special moves | test2_12.in | 12 blocks, 525 lines | `test2_12.out` |
 | 2.13 | Setups where a side has no (or only one) legal move | test2_13.in | 10 blocks, 437 lines | `test2_13.out` |
 | 2.14 | Degenerate moves (same square, adjacent kings, pins) | test2_14.in | 284 lines | `test2_14.out` |
-| 2.15 | Other draw rules (material, repetition, fifty-move) | test2_15.in | 434 lines | `test2_15.out` |
+| 2.15 | Other draw rules (material, threefold repetition, fifty-move) | test2_15.in | 1073 lines | `test2_15.out` |
 | 2.16 | Bots where the reply is forced | test2_16.in | 16 blocks, 665 lines | skipped: bot moves are random |
 | 2.17 | Bot level 2 and 3 behaviour | test2_17.in | 16 blocks, 706 lines | skipped: bot moves are random |
 
@@ -613,19 +613,39 @@ Every block is built with `setup`. A letter always follows the move on the same 
 
 ### Test 2.15: Other draw rules
 
-These rules may not be implemented, so every game continues past the draw point and ends with `resign`. The test is there to observe the behaviour.
+Lines 1 to 251 (insufficient material) are observation only: the program ignores that rule, and the expected output shows the games running on to `resign`. Lines 252 to 1073 are expected to end in a draw. Seven games should end with `Draw` and the program does not do this yet, so `test2_15` fails until the rules are added (seven `Draw` / `Summary` blocks are missing from its output today).
 
-| Lines | What | Where the condition is reached |
+The expected output assumes these rules:
+- **Automatic draw.** There is no claim command. The draw is announced right after the move that causes it, in the same way as a stalemate: `Draw`, `Summary`, the score line, then the standard board. A draw adds no points.
+- **Threefold repetition.** A position is the placement of the pieces, the side to move, the castling rights and the en passant square. The same position occurring a third time ends the game. The position at the start of the game counts as the first occurrence. Positions from earlier games do not count.
+- **Fifty-move rule.** 100 half-moves (50 by each side) with no pawn move and no capture end the game. The count restarts after a pawn move or a capture.
+- **Checkmate and stalemate come first.** If the move gives checkmate or stalemate, that result is printed, not a draw.
+- After the draw the game is over: the following `move` lines find no game (`command not found` for each of their tokens), and a new `game` starts from the standard board.
+
+| Lines | What | Draw expected? |
 |---|---|---|
-| 1 to 41 | K vs k only | already insufficient at `done` |
-| 42 to 83 | K+B vs k, reached by `Rxd8+` and `Kxd8` | after line 80 |
-| 84 to 125 | K+N vs k, same pattern | after line 122 |
-| 126 to 166 | K+B vs k+b, both bishops on dark squares | after line 163 |
-| 167 to 210 | Opposite-coloured bishops (not a draw by this rule) | game continues |
-| 211 to 251 | K+N+N vs k (not a forced draw) | never |
-| 252 to 269 | Threefold repetition from the start (knight shuffles) | third occurrence by line 260 |
-| 270 to 293 | Repetition reached by different move orders | third occurrence at line 290 |
-| 294 to 434 | Fifty-move rule, K+N vs k+n, no repeated position | halfmove clock reaches 100 after line 429 |
+| 1 to 41 | K vs k only | no (not implemented, observed only) |
+| 42 to 83 | K+B vs k, reached by `Rxd8+` and `Kxd8` | no |
+| 84 to 125 | K+N vs k, same pattern | no |
+| 126 to 166 | K+B vs k+b, both bishops on dark squares | no |
+| 167 to 210 | Opposite-coloured bishops (not a draw by this rule) | no |
+| 211 to 251 | K+N+N vs k (not a forced draw) | no |
+| 252 to 262 | Threefold repetition of the start position: knight shuffles, draw on the 8th move; two more `move` lines after the draw find no game | yes, on the 8th move |
+| 263 to 274 | A new game after the draw: the earlier positions are not counted (the same shuffle only repeats twice, then a pawn move) | no (counts restart) |
+| 275 to 287 | The same position reached three times by different routes (via g1/g8, then via b1/b8): draw on the third arrival | yes, on the 16th move |
+| 288 to 350 | Rook walks a2-a3-a4 while the Black king walks e8-d8: boards repeat with the other side to move (no draw) until the true third occurrence at the 24th move | yes, on the 24th move |
+| 351 to 398 | The same placement with and without the castling right: the 8th move repeats the start placement for the third time but the right is gone, so the draw comes on the 9th move | yes, on the 9th move |
+| 399 to 539 | Fifty-move rule: K+N vs k+n, 100 quiet moves with no position repeated, draw on the 100th; one more `move` line after the draw finds no game | yes, on the 100th move |
+| 540 to 831 | A pawn move resets the count, for White (move 99) and for Black (move 150): the draw only comes at move 250 | yes, on move 250 |
+| 832 to 1072 | A knight captures a knight on move 99: the count restarts, so the draw only comes on move 199 | yes, on move 199 |
+| 1073 | `resign` with no game running | no |
+
+Why these cases:
+- **Different routes** (lines 275 to 287): the draw must count the position itself, not the order of moves.
+- **Other side to move** (lines 288 to 350): the same placement of pieces recurs several times with the other side to move before any real repetition. A program that ignores the side to move draws too early. The true third occurrence is the 24th move.
+- **Castling rights** (lines 351 to 398): the start placement occurs for the third time on the 8th move, but the castling right is gone then, so it is a different position. A program that ignores castling rights draws one move early. The correct draw is on the 9th move.
+- **Resets** (lines 540 to 1072): the pawn moves and the capture each push the draw back by 100 moves. A program that never resets the count would draw at move 100.
+- **No accidental repetition** (lines 399 to 539 and 540 to 1072): the long games use a self-avoiding walk, so no position occurs twice. The only possible reason for a draw is the fifty-move rule.
 
 ### Test 2.16: Bots where the reply is forced
 
@@ -790,3 +810,514 @@ Used to look for memory growth and state leaking across games (for example under
 | 10, 20, 30, 40, 50, 60 | A failed `game computer [9] human` line right before the real game |
 | All others | Cycle of Fool's mate, Scholar's mate, Legal's mate, White resigns after 4 plies, Black resigns after 3 plies |
 | 61 | `e2 e4`, `e7 e5`, White resigns, then `quit` |
+
+## Test 4: Break attempts (commands only)
+
+These files try to break the program using only its own commands (`game`, `move`, `setup`, `+`, `-`, `=`, `done`, `resign`). Every game is human vs human, so every file has a `.out`.
+
+The expected output of 4.1 to 4.7 comes from an independent model of the program (python-chess for the rules, plus the program's print format), not from the program itself. The model and the program were first compared on 1,660 random sessions (about 640,000 command lines) and agreed byte for byte. The outputs of 4.8 and 4.9 are the program's current output, because the behaviour there is a design choice, not a chess rule.
+
+| Test | What it tries to break | File | Lines | Result on the current program |
+|---|---|---|---|---|
+| 4.1 | A stale en passant square reaching `done` | test4_1.in | 103 | fails |
+| 4.2 | State carried from one game or setup to the next | test4_2.in | 282 | passes |
+| 4.3 | Random session | test4_3.in | 745 | passes |
+| 4.4 | Random session | test4_4.in | 494 | passes |
+| 4.5 | Random session | test4_5.in | 641 | passes |
+| 4.6 | Random session | test4_6.in | 626 | passes |
+| 4.7 | Promotion letter on pawn moves that can never be legal | test4_7.in | 114 | passes |
+| 4.8 | A missing promotion letter | test4_8.in | 11 | documents current behaviour |
+| 4.9 | `setup` while a game is running | test4_9.in | 62 | documents current behaviour |
+
+### Test 4.1: A stale en passant square reaching `done`
+
+`done` rejects a board where a side has no legal move ("Stalemate"). The check uses the en passant square left over from the previous game, so a pawn that could only move by en passant counts as having a move. The same board is then accepted or rejected depending on what was played before.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 3 | A game with only `e2 e4`, then `resign`. The en passant square e3 is left behind. |
+| 4 to 44 | A setup where Black (to move) has no legal move: king h8 boxed in by a queen on g6, pawn d4 blocked by a pawn on d3, with a white pawn on e4 beside it. `done` must print `Stalemate`. |
+| 45 to 51 | `- d3` frees the pawn, `done` is accepted, and a game is played: `d4 e3` (en passant, rejected), `d4 d3`, `a1 b1`, `resign` |
+| 52 to 96 | The mirror for White: a game `e2 e4`, `d7 d5`, `resign` leaves d6 behind; White (to move) has king h1 boxed in by a queen on g3 and pawn e5 blocked by e6, with a black pawn on d5. `done` must print `Stalemate`. |
+| 97 to 103 | `- e6`, `done`, then `e5 d6` (rejected), `e5 e6`, `a8 b8`, `resign` |
+
+Current program: both `done` commands are accepted. The game then starts, the first move is rejected, and `Draw` is printed.
+
+### Test 4.2: State carried from one game or setup to the next
+
+| Lines | What must not carry over |
+|---|---|
+| 1 to 19 | Castling rights. Game 1 moves both kings and brings them home, so `e1 g1` is rejected. Game 2 is a fresh game where `e1 g1` and `e8 g8` must work. |
+| 20 to 65 | The en passant square. A game with only `a2 a4`, then a setup with pawns on a4 and b4 and Black to move: `b4 a3` is rejected. |
+| 66 to 110 | The side to move. A setup with `= black` whose game ends by `resign`; the next standard game starts with White (`e7 e5` rejected, `e2 e4` accepted). |
+| 111 to 189 | `= black` stays in force across a second setup that has no `=` (`e1 e2` rejected, `e8 e7` accepted) |
+| 190 to 229 | The board. After a game from a sparse setup, the next game uses the standard board. |
+| 230 to 238 | The winner's turn. After Black wins by Fool's mate, the next game starts with White. |
+| 239 to 282 | A setup that is finished and then reopened keeps its pieces (`+ Q d1`, `+ q d8` are added to the first setup) |
+
+### Tests 4.3 to 4.6: Random sessions
+
+Each file is a seeded random session. A session mixes standard games with games from random setups (castling-ready boards, pawn boards near promotion and en passant, random piece mixes). About 40% of the moves are illegal attempts: moves that leave the king in check, castling tries, the other side's pieces, random squares, bad pawn steps. Legal moves prefer mates, stalemates, castling, en passant, promotion and captures. Some setups call `done` on an invalid board on the way.
+
+| File | Games | Setups | Accepted moves | Rejected moves | Endings |
+|---|---|---|---|---|---|
+| test4_3.in | 5 | 3 | 381 | 223 | 1 Black win, 1 draw |
+| test4_4.in | 7 | 2 | 264 | 149 | 1 White win, 1 draw |
+| test4_5.in | 8 | 3 | 294 | 172 | 1 White win, 1 draw |
+| test4_6.in | 5 | 3 | 213 | 122 | 1 White win, 2 draws |
+
+Games that don't end by mate or stalemate end by `resign`.
+
+### Test 4.7: Promotion letter on pawn moves that can never be legal
+
+The program reads a promotion letter whenever the piece on the from-square is a pawn and the to-square is on row 1 or 8, before it checks the move. Every such move here carries its letter on the same line.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 12 | From the standard board: a pawn jumping six rows (`e2 e8 Q`), the other side's pawn (`a7 a8 Q`), a pawn moving backwards (`e2 e1 R`, `e7 e8 B`), and the same for Black. All rejected. |
+| 13 to 64 | Pawns one step from promotion: a diagonal with nothing to capture (`h7 g8 Q`, rejected), a capture-promotion to a knight (`a7 b8 N`), a blocked straight step (`g2 g1 Q`, rejected), a promotion to a knight (`b2 b1 N`) |
+| 65 to 114 | Pawns blocked by their own rook: straight and both diagonals, for White and Black. All rejected. |
+
+### Test 4.8: A missing promotion letter
+
+`move e2 e8` has no letter. The program asks for one and throws away every following line until one starts with `Q`, `R`, `N` or `B`. Here five commands are lost (lines 3 to 7), including a `resign` and a new `game`. Line 8 (`Q`) ends the prompt, the move is rejected, and lines 9 to 11 run normally.
+
+The `.out` is the current behaviour. If you change how a missing letter is handled, regenerate it.
+
+### Test 4.9: `setup` while a game is running
+
+The program allows `setup` during a game and continues from the edited board. Whether this should be allowed is unspecified, so the `.out` is the current behaviour.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 9 | `= white` gives White a second move in a row |
+| 10 to 19 | Removing the black queen mid-game |
+| 20 to 29 | Removing the black king: `done` is rejected, the next `move` line is read as a setup command, and the king must be put back |
+| 30 to 36 | After `e2 e4`, a black pawn added on d4 may capture en passant on e3 (accepted) |
+| 37 to 50 | Castling stays lost after both kings moved, even when the edit clears f1 and g1 (`e1 g1` rejected) |
+| 51 to 62 | An edit that sets up a mate in one; `h5 f7` wins and the next game starts from the standard board |
+
+## Test 5: Castling
+Castling has five conditions: the king and that rook have never moved, the squares between them are empty, the king is not in check, and the king does not pass over or land on an attacked square. The rook may be attacked, and `b1`/`b8` may be attacked on the queen side. These files try every condition for both colours and both sides, plus the lifecycle of the rights.
+
+Each case is its own block: `setup` (all 32 standard squares cleared with `-`, then the pieces), `done`, `game human human`, moves, `resign`. A rejected castle is followed by a legal move of the same colour, to show the game goes on and the turn did not change. An accepted castle is followed by a Black move.
+
+How the files were made:
+- Files 5.1, 5.3, 5.5 and 5.7 are the White versions. Files 5.2, 5.4, 5.6 and 5.8 are the same cases mirrored (every rank flipped, every piece changed colour, White and Black swapped). They have the same line ranges as their White file, and they test Black's castling with Black's own rook, pawn and king squares.
+- The expected outputs come from an independent model (python-chess for the rules plus the program's print format). Before each file was saved, every castle attempt was checked against what the case intends (accepted or rejected), so a wrong case can't be saved.
+- The model and the program agree byte for byte on all nine files.
+- Seven deliberate breaks of the castling code were each caught (see the end of this section).
+
+| Test | What it tries | File | Lines | Cases |
+|---|---|---|---|---|
+| 5.1 | Blocked squares, check, and attacked squares (White) | test5_1.in | 2217 | 47 |
+| 5.2 | The same, mirrored for Black | test5_2.in | 2217 | 47 |
+| 5.3 | Rights lost by king or rook moves, rook captures and promotions (White) | test5_3.in | 835 | 16 |
+| 5.4 | The same, mirrored for Black | test5_4.in | 835 | 16 |
+| 5.5 | Wrong geometry and missing rooks (White) | test5_5.in | 612 | 13 |
+| 5.6 | The same, mirrored for Black | test5_6.in | 612 | 13 |
+| 5.7 | Castling that gives check, mate or stalemate (White) | test5_7.in | 532 | 12 |
+| 5.8 | The same, mirrored for Black | test5_8.in | 532 | 12 |
+| 5.9 | Real games: rights come back in the next game, after mate, draw and setup games | test5_9.in | 297 | 17 |
+
+### Test 5.1: Blocked squares, check and attacked squares (White)
+
+| Lines | What it tests |
+|---|---|
+| 1 to 45 | Nothing in the way: king side |
+| 46 to 90 | Nothing in the way: queen side |
+| 91 to 137 | Own bishop on f1: king side blocked, queen side legal |
+| 138 to 184 | Own knight on g1: king side blocked, queen side legal |
+| 185 to 232 | Own bishop f1 and knight g1: king side blocked |
+| 233 to 279 | Own knight on b1: queen side blocked, king side legal |
+| 280 to 326 | Own bishop on c1: queen side blocked, king side legal |
+| 327 to 373 | Own queen on d1: queen side blocked, king side legal |
+| 374 to 422 | Own pieces on b1, c1 and d1 |
+| 423 to 469 | Enemy knight on f1: king side blocked |
+| 470 to 516 | Enemy knight on g1: king side blocked |
+| 517 to 563 | Enemy knight on b1: queen side blocked |
+| 564 to 610 | Enemy knight on c1: queen side blocked |
+| 611 to 657 | Enemy knight on d1: queen side blocked |
+| 658 to 706 | King in check from a rook (Black gives the check first): neither side |
+| 707 to 755 | King in check from a bishop (Black gives the check first): neither side |
+| 756 to 804 | King in check from a knight (Black gives the check first): neither side |
+| 805 to 853 | King in check from a pawn (Black gives the check first): neither side |
+| 854 to 902 | King in check from a queen (Black gives the check first): neither side |
+| 903 to 949 | f1 attacked by a rook: king side rejected, queen side legal |
+| 950 to 996 | f1 attacked by a bishop |
+| 997 to 1044 | f1 and d1 both attacked by a knight on e3 |
+| 1045 to 1092 | f1 and d1 both attacked by a pawn on e2 |
+| 1093 to 1139 | f1 attacked by a queen |
+| 1140 to 1186 | d1 attacked by a rook: queen side rejected, king side legal |
+| 1187 to 1233 | d1 attacked by a bishop (the same bishop also attacks the h1 rook) |
+| 1234 to 1280 | d1 attacked by a knight on f2 |
+| 1281 to 1327 | d1 attacked by a pawn on c2 |
+| 1328 to 1374 | d1 attacked by a queen |
+| 1375 to 1421 | g1 attacked by a rook |
+| 1422 to 1468 | g1 attacked by a bishop on d4 |
+| 1469 to 1515 | g1 attacked by a knight on h3 |
+| 1516 to 1562 | g1 attacked by a pawn on h2 |
+| 1563 to 1609 | g1 attacked by a queen |
+| 1610 to 1656 | c1 attacked by a rook |
+| 1657 to 1703 | c1 attacked by a bishop on a3 |
+| 1704 to 1750 | c1 attacked by a knight on b3 |
+| 1751 to 1797 | c1 attacked by a pawn on b2 |
+| 1798 to 1844 | c1 attacked by a queen |
+| 1845 to 1890 | b1 attacked by a rook: queen side still legal |
+| 1891 to 1936 | b1 attacked by a bishop on h7 |
+| 1937 to 1983 | b1 attacked by a knight on d2 (also attacks f1: king side rejected) |
+| 1984 to 2029 | b1 attacked by a queen |
+| 2030 to 2075 | The h1 rook is attacked: king side still legal |
+| 2076 to 2121 | The a1 rook is attacked by a bishop on h8: queen side still legal |
+| 2122 to 2169 | f1 attacked by a pinned rook (f5, pinned by a5 against the king on g5) |
+| 2170 to 2217 | d1 attacked by a pinned rook (d5, pinned the same way) |
+
+### Test 5.3: Rights lost (White)
+
+| Lines | What it tests |
+|---|---|
+| 1 to 51 | King steps to e2 and back: both sides lost |
+| 52 to 102 | King steps to d1 and back: both sides lost |
+| 103 to 153 | King steps to f1 and back: both sides lost |
+| 154 to 203 | The h1 rook goes to h2 and back: king side lost, queen side legal |
+| 204 to 253 | The a1 rook goes to b1 and back: queen side lost, king side legal |
+| 254 to 307 | Both rooks leave and return: both sides lost |
+| 308 to 359 | h1 rook captured by a bishop, recaptured by a second rook: new rook has no right |
+| 360 to 411 | a1 rook captured by a bishop, recaptured by a second rook: new rook has no right |
+| 412 to 460 | h1 rook captured by a promoting pawn (g2 takes h1 and becomes a knight) |
+| 461 to 509 | a1 rook captured by a promoting pawn (b2 takes a1 and becomes a knight) |
+| 510 to 562 | The other colour keeps its rights when White's king moves: Black castles king side |
+| 563 to 615 | The other colour keeps its rights when White's king moves: Black castles queen side |
+| 616 to 670 | Castled king cannot castle again: from g1 back to e1 via f2 |
+| 671 to 725 | Castled king cannot castle again: queen side, king returns to e1 via d2 |
+| 726 to 776 | A second castle right after the first is impossible: the castled king is no longer on e1 |
+| 777 to 835 | King and rook both walk back to e1 and h1 after a castle: no right is restored |
+
+### Test 5.5: Geometry and missing rooks (White)
+
+| Lines | What it tests |
+|---|---|
+| 1 to 47 | King on d1 tries d1 f1 and d1 b1 (two squares, but not from e1) |
+| 48 to 94 | King on f1 tries f1 h1 (own rook) and f1 d1 |
+| 95 to 140 | King on e2 with rooks on a2 and h2 tries e2 g2 and e2 c2 |
+| 141 to 185 | King on e1 and no rooks at all |
+| 186 to 232 | Enemy knights on a1 and h1 instead of rooks |
+| 233 to 279 | Rook on g1 and rook on b1 instead of the corner rooks |
+| 280 to 324 | Only the king-side rook exists: queen side rejected, king side legal |
+| 325 to 369 | Only the queen-side rook exists: king side rejected, queen side legal |
+| 370 to 417 | The king tries to reach its own rook or three squares: e1 h1, e1 a1, e1 b1, then castles |
+| 418 to 468 | The wrong colour tries to castle first; after White castles, Black may not castle king side (f8 is on the rook's file) but may castle queen side |
+| 469 to 517 | Castling moves that land on a piece of the same colour: king captures its own rook or pieces |
+| 518 to 565 | Castling with the king-side rook missing and the squares attacked: both rejected cleanly |
+| 566 to 612 | Castling attempt written with the rook's square (e1 h1) and a three-square queen move (e1 b1) |
+
+### Test 5.7: Castling that gives check, mate or stalemate (White)
+
+| Lines | What it tests |
+|---|---|
+| 1 to 47 | King-side castle gives check along the f-file; Black must answer it |
+| 48 to 94 | Queen-side castle gives check along the d-file; Black must answer it |
+| 95 to 138 | King-side castle gives checkmate (queen and bishop cover the escape squares) |
+| 139 to 181 | King-side castle gives checkmate (second position) |
+| 182 to 224 | Queen-side castle gives checkmate |
+| 225 to 267 | Queen-side castle gives checkmate (second position) |
+| 268 to 309 | King-side castle gives stalemate |
+| 310 to 351 | King-side castle gives stalemate (second position) |
+| 352 to 393 | Queen-side castle gives stalemate |
+| 394 to 435 | Queen-side castle gives stalemate (second position) |
+| 436 to 484 | Both colours castle in the same game, on opposite sides |
+| 485 to 532 | A castle while an en passant square is set (the pawn double step does not affect castling) |
+
+Test 5.2, 5.4, 5.6 and 5.8 repeat 5.1, 5.3, 5.5 and 5.7 with colours swapped; use the same line ranges.
+
+In 5.7 the mate and stalemate cases end the game by the castle. The output is `White won!` or `Draw` (and, in the mirrored file, `Black won!` or `Draw`), then `Summary` and the score, then the standard board. Each file has 4 wins and 4 draws.
+
+### Test 5.9: Real games and carry-over
+
+| Lines | What it tests |
+|---|---|
+| 1 to 10 | Standard start: both castle king side |
+| 11 to 20 | Next game: both castle king side again (rights came back) |
+| 21 to 32 | Next game: both castle queen side |
+| 33 to 46 | Next game: castling is rejected at the start, then both castle king side |
+| 47 to 59 | White castles king side and plays the rook to e1 afterwards; Black develops but does not castle |
+| 60 to 73 | Game: White king walks e2 and back, Black castles, White cannot castle |
+| 74 to 92 | Game: the h1 rook moves away and back, so White's king-side castle is rejected |
+| 93 to 97 | Fool's mate (the game ends without resign) |
+| 98 to 107 | After a mate: both castle king side again |
+| 108 to 115 | Scholar's mate (the game ends without resign) |
+| 116 to 127 | After the second mate: both castle queen side |
+| 128 to 167 | A setup stalemate by castling ends a game as a draw |
+| 168 to 177 | After the draw: both castle king side from the standard board |
+| 178 to 225 | A setup game where White castles king side, Black queen side, then both play on |
+| 226 to 235 | After that setup game: castling is available again from the standard board |
+| 236 to 283 | A setup with Black to move after a game where both sides had castled: Black castles king side, White queen side |
+| 284 to 297 | A game where both castles are attempted with the pieces still home, then played out to castle |
+
+Each game here is played from the standard board with `game human human`, or from a setup, and the castling rights of the earlier game must not affect the later one.
+
+### Checking that the tests catch castling bugs
+
+Seven deliberate breaks were put into a copy of `Validate4.cc` and `System.cc`, and all test5 files were run on each one:
+
+| Break | Caught by |
+|---|---|
+| The rule state is never reset between games | all nine files |
+| The square the king passes over is not checked | 5.1, 5.2, 5.5, 5.6 |
+| Castling out of check is allowed | 5.1, 5.2 |
+| A captured rook keeps its castling right | 5.3, 5.4 |
+| A king move keeps the rights | 5.3, 5.4 |
+| A moved rook keeps its castling right | 5.3, 5.4 |
+| The squares between king and rook need not be empty | 5.1, 5.2 |
+
+### Notes on the model
+- python-chess accepts `e1 h1` ("king takes its own rook") as castling. The program rejects it, and so does the suite: the model treats any move onto a square holding a piece of the mover's colour as illegal.
+- Setups cannot start with a king in check (`done` rejects them). So the "king in check" cases let the opponent give the check with a real move first.
+
+## Test 6: Level 4 bot
+
+The level 4 bot searches three plies (its move, the reply, its next move) with alpha-beta pruning and scores material plus small bonuses for advanced pawns and developed minor pieces (see `ComputerMove.cc`). Ties between equal best moves are broken by a random shuffle, so a `.out` is only stable when **every bot turn has exactly one best move**. All eight files below were built that way: each bot turn was checked with an independent copy of the search written in Python, and positions with a tie were rejected.
+
+| Test | What it tries | File | Lines |
+|---|---|---|---|
+| 6.1 | Mate in one, White bot (14 positions) | test6_1.in | 608 |
+| 6.2 | The same 14 positions mirrored, Black bot | test6_2.in | 608 |
+| 6.3 | Mate in two, White bot: bot move, a scripted human reply, bot mates (10 positions) | test6_3.in | 457 |
+| 6.4 | Mate in two, Black bot (10 positions) | test6_4.in | 447 |
+| 6.5 | Material and promotion positions: up to three bot moves with scripted human replies (12 positions) | test6_5.in | 582 |
+| 6.6 | Longer games against a scripted human, from the standard board with pieces removed | test6_6.in | 399 |
+| 6.7 | Bot against bot (`game computer [4] computer [4]`) played to checkmate or stalemate (5 games) | test6_7.in | 247 |
+| 6.8 | Input handling around bot turns, scores across games | test6_8.in | 197 |
+
+How the files were made:
+- Setup blocks clear the 32 standard squares with `-`, then place pieces with `+`, then `done`. A game is `game computer [4] human` (or `game human computer [4]`, or both bots), and a bot turn is a bare `move`.
+- The positions were picked from about 29,500 random ones. A position is kept only when the Python search finds one best move, and the other moves score lower.
+- The expected output comes from the same independent model used for Tests 4 and 5: each bare `move` is replaced by the human move the search chose, and the model gives the byte-exact board output. Each file was then run 25 times on the program with no difference, because the program's tie-break is random but never reached.
+- Mirroring (6.2, 6.4 and the Black games) flips every rank, swaps piece colours and swaps the side to move.
+- Each file ends with `resign`, which ends the last game (or does nothing if no game is running).
+
+### Test 6.1 and 6.2: Mate in one
+
+Each block is `setup`, `done`, `game`, one bot `move`, and the game ends at once (`White won!` or `Black won!` with `Summary` and the scores). 6.2 has the same line ranges. The positions mix three kinds: pieces placed near an edge king, free-form piece soups, and positions with a pawn on the seventh rank where the winning move is a promotion.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 44 | Edge-king position, bot plays b8h8 |
+| 45 to 89 | Edge-king position, bot plays d3b5 |
+| 90 to 131 | Edge-king position, bot plays b4f8 |
+| 132 to 175 | Edge-king position, bot plays d2g2 |
+| 176 to 216 | Edge-king position, bot plays c8c1 |
+| 217 to 258 | Edge-king position, bot plays g4h4 |
+| 259 to 302 | Free-form position, bot plays g4a4 |
+| 303 to 349 | Free-form position, bot plays d4e6 |
+| 350 to 393 | Free-form position, bot plays d2a5 |
+| 394 to 436 | Free-form position, bot plays b5b8 |
+| 437 to 480 | Pawn on the seventh rank, bot plays c7c8q |
+| 481 to 524 | Pawn on the seventh rank, bot plays d5h1 |
+| 525 to 565 | Pawn on the seventh rank, bot plays f2d2 |
+| 566 to 607 | Pawn on the seventh rank, bot plays e6e4 |
+
+### Test 6.3 and 6.4: Mate in two
+
+The bot sees mate in two (its move, any reply, its mate) and must choose the one first move that forces it. The human reply is scripted and chosen so the bot's second move is also unique.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 44 | promo mate in 2 (c3f6, human f4g4) |
+| 45 to 86 | mate mate in 2 (d7e6, human f8e8) |
+| 87 to 132 | mate mate in 2 (d5e3, human h1h2) |
+| 133 to 176 | mate mate in 2 (e5f6, human h5h6) |
+| 177 to 224 | free mate in 2 (h5h8, human g8g7) |
+| 225 to 270 | free mate in 2 (h8f6, human h4h5) |
+| 271 to 316 | free mate in 2 (b6e6, human e4f4) |
+| 317 to 361 | mate mate in 2 (f1f6, human h6h5) |
+| 362 to 410 | free mate in 2 (g4g7, human d3d2) |
+| 411 to 456 | promo mate in 2 (h3a3, human a1b1) |
+
+6.4 has the same kind of blocks for Black (10 positions, lines in `test6_4.in`).
+
+### Test 6.5: Material and promotion
+
+| Lines | What it tests |
+|---|---|
+| 1 to 48 | promo, bot White, 3 bot move(s) |
+| 49 to 98 | promo, bot Black, 3 bot move(s) |
+| 99 to 145 | free, bot White, 3 bot move(s) |
+| 146 to 198 | free, bot Black, 3 bot move(s) |
+| 199 to 242 | promo, bot White, 1 bot move(s) |
+| 243 to 295 | free, bot Black, 3 bot move(s) |
+| 296 to 346 | free, bot White, 3 bot move(s) |
+| 347 to 388 | promo, bot Black, 1 bot move(s) |
+| 389 to 434 | promo, bot White, 2 bot move(s) |
+| 435 to 486 | free, bot Black, 3 bot move(s) |
+| 487 to 534 | free, bot White, 2 bot move(s) |
+| 535 to 582 | free, bot Black, 2 bot move(s) |
+
+### Test 6.6: Longer games
+
+Each game starts from the standard board with 1 to 3 pieces of one side removed (so the bot has no tie on its first move), the human is scripted with random legal moves, and the bot answers with its unique best move. Games alternate between a White bot and a Black bot.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 97 | bot White, 16 bot moves, game ended |
+| 98 to 200 | bot Black, 19 bot moves, game ended |
+| 201 to 306 | bot White, 20 bot moves, human resigns |
+| 307 to 399 | bot Black, 14 bot moves, human resigns |
+
+### Test 6.7: Bot against bot
+
+Both sides are level 4, so every turn is a bare `move`. After every seventh bot move the line also carries ` e2 e4`: a bot ignores up to two squares after `move`.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 50 | kc8 nf7 Pc6 ra6 Bg5 Ke4 Qc4 Rd3 qb3 (White to move), 5 plies to the end |
+| 51 to 100 | Kg7 pf7 Ra6 Nc5 kh3 pa3 Rg2 pd2 pb2 (Black to move), 5 plies to the end |
+| 101 to 148 | Bd7 Qf6 bc4 pa4 Na3 kh2 Ka1 (White to move), 5 plies to the end |
+| 149 to 199 | qh8 kh6 qb5 Nh4 pd4 Pa4 pe2 Ke1 Ba1 (Black to move), 6 plies to the end |
+| 200 to 246 | Qa8 Nh7 rf6 pf5 kh4 Ka3 (White to move), 5 plies to the end |
+
+### Test 6.8: Input handling around bot turns
+
+| Lines | What it tests |
+|---|---|
+| 1 to 82 | Bot White: extras after the bot's `move` are ignored; illegal human attempts; `game` while playing; human resigns |
+| 83 to 154 | Bot Black: after a human move the Black bot is to move and `resign` counts for White |
+| 155 to 196 | Bot Black mates at once, summary shows the scores gained in the earlier games |
+
+### Checking that the tests catch bot bugs
+
+Five deliberate changes were made in a copy of `ComputerMove.cc`; every test6 file was run on each:
+
+| Change | Caught by |
+|---|---|
+| Search depth 2 instead of 3 | 6.3 to 6.8 |
+| Search depth 1 instead of 3 | 6.3 to 6.8 |
+| Mate score no longer depends on depth (a slower mate scores the same) | all eight files |
+| No advanced-pawn bonus in the evaluation | 6.6, 6.7, 6.8 |
+| Move ordering ignores promotions | not caught, and cannot be: ordering only changes how many branches are pruned, not the result |
+
+### Notes on the model
+- The bot ignores optional squares after a bare `move`, but they are read before the next command. A `move a1 h8` placed as the very last bot line would swallow the following command, so the last bot move in a file has none.
+- A `game ...` line while a game is running is ignored, and each of its three words (`computer`, `[4]`, `human`) is then read as an unknown command.
+
+## Test 7: Malformed commands
+
+These files feed the four top-level commands (`game`, `move`, `setup`, `resign`) and the setup commands (`+`, `-`, `=`, `done`) with wrong, missing or extra tokens. Every game is human vs human, so every file has a `.out`.
+
+The `.out` files are the **current behaviour** of the program, not an independent model: there is no spec for how malformed input should be answered. They catch any change in that behaviour. If you change how a case is handled, regenerate that `.out`.
+
+Before the files were written, about 70 hand-made inputs and 1,200 random sessions of malformed tokens were run on a normal build and on a debug build (`-D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS -fstack-protector-all`). There were no crashes, no hangs and no differences between the two builds. What the files show instead is **input that gets swallowed**: a later command is read as part of an earlier one and lost.
+
+Each block starts its own game or setup and ends with `resign`, so a swallowed line cannot spill into the next block. Running each block alone and joining the outputs gives the same `.out`.
+
+| Test | What it tries | File | Lines |
+|---|---|---|---|
+| 7.1 | Bad squares in `move` | test7_1.in | 54 |
+| 7.2 | An incomplete `move` followed by each kind of command | test7_2.in | 46 |
+| 7.3 | Bad promotion letters | test7_3.in | 293 |
+| 7.4 | `game` with bad players | test7_4.in | 65 |
+| 7.5 | Setup commands with bad tokens | test7_5.in | 67 |
+| 7.6 | `resign`, unknown words, whitespace, `quit` | test7_6.in | 29 |
+
+### What the files show
+
+| Problem | Where | Effect |
+|---|---|---|
+| A bad square starts the `from:`/`to:` prompts, which read whole lines until they get two good squares | 7.1, 7.2 | The next `move` command is lost. Any line that does not start with two squares is thrown away. |
+| After a bare `move`, only a line starting with `m`, `r`, `s` or `q` is kept as a command (`nextIsCommand`) | 7.2 | `game`, `done`, `+ ...` and unknown words are swallowed. |
+| After `move e2` (one square), the next token is read as the to-square without the `nextIsCommand` check | 7.2 | `resign` and `move e2 e4` are swallowed. |
+| A bad promotion letter is answered by `promote to(QRNB): `, and the next line is thrown away | 7.3 | A retry like `move a7 a8 Q` is lost. Only a line that starts with `Q`, `R`, `N` or `B` is used. |
+| Only the first character of the promotion token is read | 7.3 | `Queen` promotes to a queen, and `ueen` becomes `command not found`. |
+| After a bad `game`, the program keeps reading player names until it gets a valid pair | 7.4 | `setup`, `move` and `resign` are each rejected as player names. |
+| `+ k` or `- e` with no square reads the next line as the square | 7.5 | The `done` on the next line is lost. |
+| `=` with an unknown colour prints nothing | 7.5 | The turn silently stays the same. |
+| Lenient parsing | 7.1, 7.5 | `move e2e4`, `move e 2 e 4` and `+ Qd4` are accepted. A letter glued after a square (`e5x`) becomes its own command. |
+
+### Test 7.1: Bad squares in `move`
+
+Each block is `game human human`, the bad `move`, then `move d2 d4`, then a bare `e2 e4`, then `resign`.
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 5 | `move e9 e4` (row 9), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 6 to 10 | `move a0 a1` (row 0), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 11 to 15 | `move z2 z4` (column z), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 16 to 20 | `move E2 E4` (capital letters), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 21 to 25 | `move 22 44` (digits only), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 26 to 30 | `move e99999999999999999999 e4` (a row too big for an int), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 31 to 35 | `move e-1 e4` (a negative row), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 36 to 40 | `move e2 e9` (a bad to-square), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 41 to 45 | `move é2 e4` (a non-ASCII letter), then `move d2 d4`, then a bare `e2 e4` | `from:`/`to:` prompts; `move d2 d4` is swallowed; the bare `e2 e4` is played |
+| 46 to 50 | `move e 2 e 4` (column and row split by spaces), then `move d2 d4`, then a bare `e2 e4` | Read as `e2` and `e4`: the move is played, `move d2 d4` is then Black's turn and rejected, and `e2`, `e4` are each `command not found` |
+| 51 to 54 | Lenient forms that are accepted: `move e2e4` (glued), then `move e7 e5x` (trailing letter read as a command) | Both moves are played; the `x` is `command not found` |
+
+### Test 7.2: An incomplete `move`, then another command
+
+Each block is `game human human`, an incomplete `move`, the next command, then a bare `e2 e4` (to answer the `from:`/`to:` prompts if they appear), then `resign`.
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 5 | Bare `move`, then `resign` (starts with r) | `resign` runs; `e2`, `e4` are `command not found` |
+| 6 to 11 | Bare `move`, then `setup` (starts with s) | `setup` runs (during the game), `done`, then `move e2 e4` is played |
+| 12 to 16 | Bare `move`, then `move e2 e4` (starts with m) | `move e2 e4` is played; the bare `e2`, `e4` are `command not found` |
+| 17 to 21 | Bare `move`, then `game human human` (starts with g) | `game human human` is swallowed by the `from:` prompt; the bare `e2 e4` is played |
+| 22 to 26 | Bare `move`, then `hello` (an unknown word) | `hello` is swallowed; the bare `e2 e4` is played |
+| 27 to 31 | Bare `move`, then `+ Q d4` (a setup command) | `+ Q d4` is swallowed; the bare `e2 e4` is played |
+| 32 to 36 | Bare `move`, then `done` (starts with d) | `done` is swallowed; the bare `e2 e4` is played |
+| 37 to 41 | `move e2` (one square), then `resign` | `resign` is swallowed (read as the to-square); the bare `e2 e4` is played, then the second `resign` runs |
+| 42 to 46 | `move e2` (one square), then `move e2 e4` | `move e2 e4` is swallowed; the bare `e2 e4` is played |
+
+### Test 7.3: Bad promotion letters
+
+Each block sets up White king e1, Black king h8 and a White pawn on a7, then plays `game human human`.
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 42 | `move a7 a8 q` (lower case), then `move a7 a8 Q`, then `N` alone | `promote to(QRNB): ` twice; `move a7 a8 Q` is swallowed; `N` promotes to a knight |
+| 43 to 84 | `move a7 a8 K` (a king), then `move a7 a8 Q`, then `N` alone | `promote to(QRNB): ` twice; `move a7 a8 Q` is swallowed; `N` promotes to a knight |
+| 85 to 126 | `move a7 a8 P` (a pawn), then `move a7 a8 Q`, then `N` alone | `promote to(QRNB): ` twice; `move a7 a8 Q` is swallowed; `N` promotes to a knight |
+| 127 to 168 | `move a7 a8 1` (a digit), then `move a7 a8 Q`, then `N` alone | `promote to(QRNB): ` twice; `move a7 a8 Q` is swallowed; `N` promotes to a knight |
+| 169 to 210 | `move a7 a8 Queen` (a whole word), then `move a7 a8 Q`, then `N` alone | `Q` is read, the pawn becomes a queen; `ueen` is `command not found`; `move a7 a8 Q` then has no pawn on a7, is rejected, and its `Q` becomes `command not found`; so does `N` |
+| 211 to 252 | `move a7 a8 RN` (two letters), then `move a7 a8 Q`, then `N` alone | `R` is read, the pawn becomes a rook; `N` is `command not found`; then as in the row above |
+| 253 to 293 | `move a7 a8` with the letter on the next line | The letter on the next line is read: the pawn becomes a rook |
+
+### Test 7.4: `game` with bad players
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 7 | `game human` (one player), then `setup`, `move e2 e4`, `resign`, then `game human human` | The first error comes when `setup` is read as Black's player; then `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 8 to 14 | `game human robot` (unknown player), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 15 to 21 | `game computer [0] human` (level 0), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 22 to 28 | `game computer [5] human` (level 5), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 29 to 35 | `game computer 4 human` (level without brackets), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 36 to 42 | `game Human Human` (capital letters), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 43 to 49 | `game resign` (a command as a player), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup`, `move e2 e4` and `resign` are each answered with the player error and `White Black:`; only `game human human` starts a game |
+| 50 to 56 | `game computer` (computer with no level), then `setup`, `move e2 e4`, `resign`, then `game human human` | `setup` is read as the level; then `move e2 e4` and `resign` are each rejected the same way; `game human human` starts a game |
+| 57 to 59 | `game game game human human` | The extra `game` words are skipped: the game starts and `move e2 e4` is played |
+| 60 to 65 | `game` and `game human human` while a game runs | Both `game` lines are ignored while the game runs: the second one's `human` and `human` are each `command not found`; `move e7 e5` is played |
+
+### Test 7.5: Setup commands with bad tokens
+
+Each block opens `setup` on the standard board and ends with `game human human`, `move e2 e4` and `resign`.
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 10 | `+ X e4` (bad piece), `+ K e9`, `+ KK e1`, `+ Qd4` (glued), `+ q E4` | `Invalid piece`, `Invalid point` twice; `+ Qd4` is accepted (queen on d4); `+ q E4` is `Invalid point`; `done` accepts the board with the extra queen |
+| 11 to 18 | `- z9`, `- e9`, `- e4` (empty square) | `Invalid point` twice; `- e4` on an empty square prints the board unchanged |
+| 19 to 25 | `+ k` with no square, then `done` | `Invalid point`, and the first `done` is swallowed; the second `done` ends setup |
+| 26 to 32 | `- e` with no row, then `done` | Same as the row above: the first `done` is swallowed |
+| 33 to 41 | `= purple`, `= WHITE`, `= Black` | `= purple` and `= WHITE` print the prompt and change nothing (no error message); `= Black` makes Black move first: `move e2 e4` is rejected and `move e7 e5` is played |
+| 42 to 50 | `resign`, `move e2 e4`, `game human human` and `setup` inside setup | Each of `resign`, `move e2 e4`, `game human human`, `setup` is one `command not found` (the rest of the line is thrown away) |
+| 51 to 56 | `done` twice | The second `done` is outside setup: `command not found` |
+| 57 to 67 | Kings removed and replaced by a queen: `done` rejected until a king is back | `done` is rejected twice (no white king, then no black king), then accepted when both kings are back |
+
+### Test 7.6: Top-level commands
+
+| Lines | Input | What happens now |
+|---|---|---|
+| 1 to 2 | `resign` with no game, twice | Nothing is printed except the prompts |
+| 3 to 7 | `resign now` (extra word) | `resign` ends the game, `now` is `command not found` |
+| 8 to 13 | `move e2 e4` after `resign` | `move e2 e4` after the game ended: `e2`, `e4` are each `command not found` |
+| 14 to 18 | Unknown words between commands | `hello` and `world` are each `command not found`; the game is unaffected |
+| 19 to 24 | Blank lines and tabs | Blank lines are skipped and tabs separate tokens: the move is played |
+| 25 to 29 | `quit` in the middle of a game: later lines are never read | The program stops at `quit`: `move e7 e5` and `resign` are never read |

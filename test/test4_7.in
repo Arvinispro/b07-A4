@@ -1,0 +1,114 @@
+game human human
+move e2 e8 Q
+move a7 a8 Q
+move e2 e1 R
+move e2 e4
+move e7 e1 N
+move e7 e8 B
+move e4 e8 Q
+move e7 e5
+move d2 d8 N
+move h7 h1 R
+resign
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ K e1
++ k e8
++ P a7
++ P h7
++ p b2
++ p g2
++ r b8
++ N g1
+done
+game human human
+move h7 g8 Q
+move a7 b8 N
+move g2 h1 R
+move g2 f1 B
+move g2 g1 Q
+move b2 b1 N
+move b8 a8
+move b8 c8
+resign
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ K h2
++ k a7
++ P e7
++ p e2
++ R e8
++ r e1
+= white
+done
+game human human
+move e7 e8 Q
+move e7 d8 R
+move e7 f8 N
+move h2 g2
+move e2 e1 Q
+move e2 d1 B
+move e2 f1 N
+resign

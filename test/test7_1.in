@@ -1,0 +1,54 @@
+game human human
+move e9 e4
+move d2 d4
+e2 e4
+resign
+game human human
+move a0 a1
+move d2 d4
+e2 e4
+resign
+game human human
+move z2 z4
+move d2 d4
+e2 e4
+resign
+game human human
+move E2 E4
+move d2 d4
+e2 e4
+resign
+game human human
+move 22 44
+move d2 d4
+e2 e4
+resign
+game human human
+move e99999999999999999999 e4
+move d2 d4
+e2 e4
+resign
+game human human
+move e-1 e4
+move d2 d4
+e2 e4
+resign
+game human human
+move e2 e9
+move d2 d4
+e2 e4
+resign
+game human human
+move é2 e4
+move d2 d4
+e2 e4
+resign
+game human human
+move e 2 e 4
+move d2 d4
+e2 e4
+resign
+game human human
+move e2e4
+move e7 e5x
+resign

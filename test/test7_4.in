@@ -1,0 +1,65 @@
+game human
+setup
+move e2 e4
+resign
+game human human
+move e2 e4
+resign
+game human robot
+setup
+move e2 e4
+resign
+game human human
+move e2 e4
+resign
+game computer [0] human
+setup
+move e2 e4
+resign
+game human human
+move e2 e4
+resign
+game computer [5] human
+setup
+move e2 e4
+resign
+game human human
+move e2 e4
+resign
+game computer 4 human
+setup
+move e2 e4
+resign
+game human human
+move e2 e4
+resign
+game Human Human
+setup
+move e2 e4
+resign
+game human human
+move e2 e4
+resign
+game resign
+setup
+move e2 e4
+resign
+game human human
+move e2 e4
+resign
+game computer
+setup
+move e2 e4
+resign
+game human human
+move e2 e4
+resign
+game game game human human
+move e2 e4
+resign
+game human human
+move e2 e4
+game
+game human human
+move e7 e5
+resign
