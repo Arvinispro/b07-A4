@@ -78,7 +78,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 White won!
 Summary
-White:1Black:0
+White: 1 Black: 0
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -136,7 +136,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Black won!
 Summary
-White:1Black:1
+White: 1 Black: 1
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -359,7 +359,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White:1Black:1
+White: 1 Black: 1
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _

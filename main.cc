@@ -145,7 +145,7 @@ int main(){ // input check
 
     else if (command == "setup"){
       while(true){
-        cout << "select +, -, = or done: ";
+        cout << "select +, -, = or done: " << endl;
         cin >> command;
         if(cin.eof()) break;
 

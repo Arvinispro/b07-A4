@@ -86,6 +86,7 @@ auto System::resetGame(){
   gameReady = false, whiteTurn = true;
   whiteComp=false, blackComp=false;
   validate -> setPlayers(nullptr, nullptr);
+  validate->resetRuleState(false);
   
   return std::vector<std::vector<char>>{
 /*8*/ {'r','n','b','q','k','b','n','r'},
@@ -101,7 +102,7 @@ auto System::resetGame(){
 }
 void System::gameSummary(){
   std::cout << "Summary" << std::endl;
-  std::cout << "White:" << whiteScore << "Black:" << blackScore<< std::endl;
+  std::cout << "White: " << whiteScore << " Black: " << blackScore<< std::endl;
 
 }
 void System::notify(){// get notified by validator to check game status, if game ends, must set gameReady back to false
@@ -139,7 +140,7 @@ void System::notify(){// get notified by validator to check game status, if game
 //(ie. if someone wins after the latest move, game is over)
 void System::gameStart(){ //start the game, make gameReady = true
   if(validateGame()){
-    validate->resetRuleState(false);
+    // validate->resetRuleState(false);
     gameReady = true;
   }
   

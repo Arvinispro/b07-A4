@@ -2,15 +2,15 @@
 
 ## Expected outputs (.out files)
 
-The original suite contains 72 input files and 63 reference outputs. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
+The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
 
 The reference outputs were originally generated with castling and en passant state reset in `System::gameStart()`. That fix is present in this version. The original fixture author also reported checking 1,788 move attempts against python-chess.
 
 What the outputs contain (from the current print statements):
-- The prompt `game, move, setup, resign: ` is printed (with a newline) before every top-level command, and once more at the end of input.
+- The prompts `game, move, setup, resign: ` and `select +, -, = or done: ` are printed (each with a newline) before every top-level command, and once more at the end of input.
 - `from:` and `to:` (stderr) and `promote to(QRNB): ` appear only after an invalid or incomplete move; a normal `move e2 e4` reads both points directly. The `White(...)` and `Black(...)` prompts are no longer printed.
 - The board is printed once per `move` command (also for a rejected move), once at game start, and after every `+` and `-` in setup.
-- When a game ends by checkmate or stalemate the output is `White won!`, `Black won!` or `Draw`, then `Summary` and `White:xBlack:y`, then the standard board. The board comes last because `System::notify` resets it before `Board::notify` draws.
+- When a game ends by checkmate or stalemate the output is `White won!`, `Black won!` or `Draw`, then `Summary` and `White: x Black: y`, then the standard board. The board comes last because `System::notify` resets it before `Board::notify` draws.
 - `resign` prints nothing. `quit` and end of input print no final score.
 - A draw adds no points (the scores are ints), so the 0.5-per-draw figures in Test 3 are the intended scores, not what is printed.
 - `done` is also rejected with `Stalemate` when either colour has no legal move and is not in check.
@@ -790,3 +790,89 @@ Used to look for memory growth and state leaking across games (for example under
 | 10, 20, 30, 40, 50, 60 | A failed `game computer [9] human` line right before the real game |
 | All others | Cycle of Fool's mate, Scholar's mate, Legal's mate, White resigns after 4 plies, Black resigns after 3 plies |
 | 61 | `e2 e4`, `e7 e5`, White resigns, then `quit` |
+
+## Test 4: Break attempts (commands only)
+
+These files try to break the program using only its own commands (`game`, `move`, `setup`, `+`, `-`, `=`, `done`, `resign`). Every game is human vs human, so every file has a `.out`.
+
+The expected output of 4.1 to 4.7 comes from an independent model of the program (python-chess for the rules, plus the program's print format), not from the program itself. The model and the program were first compared on 1,660 random sessions (about 640,000 command lines) and agreed byte for byte. The outputs of 4.8 and 4.9 are the program's current output, because the behaviour there is a design choice, not a chess rule.
+
+| Test | What it tries to break | File | Lines | Result on the current program |
+|---|---|---|---|---|
+| 4.1 | A stale en passant square reaching `done` | test4_1.in | 103 | fails |
+| 4.2 | State carried from one game or setup to the next | test4_2.in | 282 | passes |
+| 4.3 | Random session | test4_3.in | 745 | passes |
+| 4.4 | Random session | test4_4.in | 494 | passes |
+| 4.5 | Random session | test4_5.in | 641 | passes |
+| 4.6 | Random session | test4_6.in | 626 | passes |
+| 4.7 | Promotion letter on pawn moves that can never be legal | test4_7.in | 114 | passes |
+| 4.8 | A missing promotion letter | test4_8.in | 11 | documents current behaviour |
+| 4.9 | `setup` while a game is running | test4_9.in | 62 | documents current behaviour |
+
+### Test 4.1: A stale en passant square reaching `done`
+
+`done` rejects a board where a side has no legal move ("Stalemate"). The check uses the en passant square left over from the previous game, so a pawn that could only move by en passant counts as having a move. The same board is then accepted or rejected depending on what was played before.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 3 | A game with only `e2 e4`, then `resign`. The en passant square e3 is left behind. |
+| 4 to 44 | A setup where Black (to move) has no legal move: king h8 boxed in by a queen on g6, pawn d4 blocked by a pawn on d3, with a white pawn on e4 beside it. `done` must print `Stalemate`. |
+| 45 to 51 | `- d3` frees the pawn, `done` is accepted, and a game is played: `d4 e3` (en passant, rejected), `d4 d3`, `a1 b1`, `resign` |
+| 52 to 96 | The mirror for White: a game `e2 e4`, `d7 d5`, `resign` leaves d6 behind; White (to move) has king h1 boxed in by a queen on g3 and pawn e5 blocked by e6, with a black pawn on d5. `done` must print `Stalemate`. |
+| 97 to 103 | `- e6`, `done`, then `e5 d6` (rejected), `e5 e6`, `a8 b8`, `resign` |
+
+Current program: both `done` commands are accepted. The game then starts, the first move is rejected, and `Draw` is printed.
+
+### Test 4.2: State carried from one game or setup to the next
+
+| Lines | What must not carry over |
+|---|---|
+| 1 to 19 | Castling rights. Game 1 moves both kings and brings them home, so `e1 g1` is rejected. Game 2 is a fresh game where `e1 g1` and `e8 g8` must work. |
+| 20 to 65 | The en passant square. A game with only `a2 a4`, then a setup with pawns on a4 and b4 and Black to move: `b4 a3` is rejected. |
+| 66 to 110 | The side to move. A setup with `= black` whose game ends by `resign`; the next standard game starts with White (`e7 e5` rejected, `e2 e4` accepted). |
+| 111 to 189 | `= black` stays in force across a second setup that has no `=` (`e1 e2` rejected, `e8 e7` accepted) |
+| 190 to 229 | The board. After a game from a sparse setup, the next game uses the standard board. |
+| 230 to 238 | The winner's turn. After Black wins by Fool's mate, the next game starts with White. |
+| 239 to 282 | A setup that is finished and then reopened keeps its pieces (`+ Q d1`, `+ q d8` are added to the first setup) |
+
+### Tests 4.3 to 4.6: Random sessions
+
+Each file is a seeded random session. A session mixes standard games with games from random setups (castling-ready boards, pawn boards near promotion and en passant, random piece mixes). About 40% of the moves are illegal attempts: moves that leave the king in check, castling tries, the other side's pieces, random squares, bad pawn steps. Legal moves prefer mates, stalemates, castling, en passant, promotion and captures. Some setups call `done` on an invalid board on the way.
+
+| File | Games | Setups | Accepted moves | Rejected moves | Endings |
+|---|---|---|---|---|---|
+| test4_3.in | 5 | 3 | 381 | 223 | 1 Black win, 1 draw |
+| test4_4.in | 7 | 2 | 264 | 149 | 1 White win, 1 draw |
+| test4_5.in | 8 | 3 | 294 | 172 | 1 White win, 1 draw |
+| test4_6.in | 5 | 3 | 213 | 122 | 1 White win, 2 draws |
+
+Games that don't end by mate or stalemate end by `resign`.
+
+### Test 4.7: Promotion letter on pawn moves that can never be legal
+
+The program reads a promotion letter whenever the piece on the from-square is a pawn and the to-square is on row 1 or 8, before it checks the move. Every such move here carries its letter on the same line.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 12 | From the standard board: a pawn jumping six rows (`e2 e8 Q`), the other side's pawn (`a7 a8 Q`), a pawn moving backwards (`e2 e1 R`, `e7 e8 B`), and the same for Black. All rejected. |
+| 13 to 64 | Pawns one step from promotion: a diagonal with nothing to capture (`h7 g8 Q`, rejected), a capture-promotion to a knight (`a7 b8 N`), a blocked straight step (`g2 g1 Q`, rejected), a promotion to a knight (`b2 b1 N`) |
+| 65 to 114 | Pawns blocked by their own rook: straight and both diagonals, for White and Black. All rejected. |
+
+### Test 4.8: A missing promotion letter
+
+`move e2 e8` has no letter. The program asks for one and throws away every following line until one starts with `Q`, `R`, `N` or `B`. Here five commands are lost (lines 3 to 7), including a `resign` and a new `game`. Line 8 (`Q`) ends the prompt, the move is rejected, and lines 9 to 11 run normally.
+
+The `.out` is the current behaviour. If you change how a missing letter is handled, regenerate it.
+
+### Test 4.9: `setup` while a game is running
+
+The program allows `setup` during a game and continues from the edited board. Whether this should be allowed is unspecified, so the `.out` is the current behaviour.
+
+| Lines | What it tests |
+|---|---|
+| 1 to 9 | `= white` gives White a second move in a row |
+| 10 to 19 | Removing the black queen mid-game |
+| 20 to 29 | Removing the black king: `done` is rejected, the next `move` line is read as a setup command, and the king must be put back |
+| 30 to 36 | After `e2 e4`, a black pawn added on d4 may capture en passant on e3 (accepted) |
+| 37 to 50 | Castling stays lost after both kings moved, even when the edit clears f1 and g1 (`e1 g1` rejected) |
+| 51 to 62 | An edit that sets up a mate in one; `h5 f7` wins and the next game starts from the standard board |
