@@ -106,34 +106,26 @@ void System::gameSummary(){
 
 }
 void System::notify(){// get notified by validator to check game status, if game ends, must set gameReady back to false
-  
-  if(whiteTurn){// move is done by black
-    // black win
-    if(validate -> isCheckmate(true)){ 
+  if(validate->isCheckmate(whiteTurn)){
+    if(whiteTurn){
       ++blackScore;
       std::cout << "Black won!" << std::endl;
-      gameSummary();
-      game = resetGame();
     }
-    if(validate -> isStalemate(true)){ 
-      std::cout << "Draw" << std::endl;
-      gameSummary();
-      game = resetGame();
-    }
-  }
-  else{ // move is done by white
-    //white win
-    if(validate -> isCheckmate(false)){ 
+    else{
       ++whiteScore;
       std::cout << "White won!" << std::endl;
-      gameSummary();
-      game = resetGame();
     }
-    if(validate -> isStalemate(false)){  //check black stalemate that caused by white's move
-      std::cout << "Draw" << std::endl;
-      gameSummary();
-      game = resetGame();
-    }
+    gameSummary();
+    game = resetGame();
+    return;
+  }
+  if(validate->isStalemate(whiteTurn) || validate->isFiftyMoveDraw() ||
+     validate->isThreefoldRepetition()){
+    whiteScore += 0.5;
+    blackScore += 0.5;
+    std::cout << "Draw" << std::endl;
+    gameSummary();
+    game = resetGame();
   }
 
 } 
