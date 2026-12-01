@@ -2654,1270 +2654,589 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _k_
-5 _ _ _ _ 
-4  _K_ _ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _k_
-5 _ _ _ _ 
-4  _K_ _ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _k_
-5 _ _ _ _ 
-4  _K_ _ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _k_
-5 _ _ _ _ 
-4  _K_ _ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _k_
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ K _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _k_ 
-4  _ _ _ _
-3 _ K _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _k_ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _k_ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _k_
-3 _ _ _ _ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _k_
-3 _ _ _ _ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _k_
-3 _ _K_ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _k_
-3 _ _K_ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_k_ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_k_ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _k_ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _k_ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
+Draw
+Summary
+White: 0.5 Black: 0.5
+8 rnbqkbnr
+7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
 4  _ _ _ _
 3 _ _ _ _ 
-2  _ K k _
-1 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
 
   abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ K k _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_ _ 
-2  _ _ k _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_ _ 
-2  _ _ k _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_ _ 
-2  _ _ k _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_ _ 
-2  _ _ k _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _ _K_ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ k _
-3 _ _ _ _ 
-2  _ _K_ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ k _
-3 _ _ _ _ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ k _
-3 _ _ _ _ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ k _
-3 _ _ _ _ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _k_
-3 _ _ _ _ 
-2  _ K _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _k_
-3 _ _ _ _ 
-2  _K_ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _K_ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _K_ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ k
-3 _K_ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ k
-3 _K_ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  K _ _ k
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  K _ _ _
-3 _ _ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4 K_ _ _ _
-3 _ _ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4 K_ _ _ _
-3 _ _ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4 K_ _ _ _
-3 _ _ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4 K_ _ _ _
-3 _ _ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4 K_ _ _ _
-3 _ _ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 K _ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 K _ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _K_ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _K_ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _K_ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _K_ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _K_ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _K_ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _K_ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _K_ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _K_ k _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _K_ k _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_ _ 
-2  _ _ k _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _K_ _ 
-2  _ _ _k_
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ K _ 
-2  _ _ _k_
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ K _ 
-2  _ _ _ k
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ K _ 
-2  _ _ _ k
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ K k
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ K _
-1 _ _ _ _k
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ K _ 
-2  _ _ _ _
-1 _ _ _ _k
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ K _ 
-2  _ _ _ _
-1 _ _ _ _k
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ K _ 
-2  _ _ _ _
-1 _ _ _ _k
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ K _ 
-2  _ _ _ _
-1 _ _ _ k 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ K _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ k 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ K _
-3 _ _ _ _ 
-2  _ _ k _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _K_ _
-3 _ _ _ _ 
-2  _ _ k _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _K_ _
-3 _ _ _ _ 
-2  _ _ k _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _K_ _
-3 _ _ _ _ 
-2  _ _ _k_
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _K_ _
-3 _ _ _ _ 
-2  _ _ _k_
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ K _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _k_
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ K _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _ k
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ K _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _ k
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ K _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _ k
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ K _ _
-3 _ _ _ _ 
-2  _ _ _ k
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ K _ _
-3 _ _ _ _ 
-2  _ _ _ k
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ K _ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _k
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ K _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _k
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ K _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _ k
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _K_ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _ k
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _K_ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _K_ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _K_ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ K 
-4  _ _ _ _
-3 _ _ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ K 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _k_
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ K _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _k_
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ K _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _K_
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _K_
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _k
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _K_
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _K_
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _K_ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ k 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _K_ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _k_
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _K_ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _k_
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ K _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _k_
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ K _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ k _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ K _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ k _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _K_
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ k _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _K_
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _k_ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _K_
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _k_ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _K_
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _k_ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _K_ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _k_ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _K_ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _k_ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _K_ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _k_ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _K_
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _k_ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _K_
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ k _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _K_
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ k _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ K 
-6  _ _ _ _
-5 _ _ k _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ K 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _k_ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ K
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _k_ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ K
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _k_ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ K
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _k_ _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ K
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ k _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ K
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ k _
-3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
 game, move, setup, resign: 
 game, move, setup, resign: 
 select +, -, = or done: 
@@ -4465,7 +3784,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 0.5 Black: 1.5
+White: 1 Black: 1
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -5331,7 +4650,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 White won!
 Summary
-White: 2.5 Black: 1.5
+White: 3 Black: 1
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _

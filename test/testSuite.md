@@ -87,6 +87,8 @@ A new game with different player types starts right after each `resign`.
 | 9 | Empty `setup` then `done` (relies on the default board being valid) |
 | 10 | Second setup after a game, with `+` replacing a piece |
 
+Setup 1 (bare kings) ends its game with `Draw` (insufficient material) after the first `move`; the later `move` lines find no game.
+
 ### Test 0.3: Illegal setup
 
 Each `done` is rejected until the last one. The rules checked: exactly one white king, exactly one black king, no pawn on row 1 or 8, neither king in check.
@@ -100,6 +102,8 @@ Each `done` is rejected until the last one. The rules checked: exactly one white
 | 12 | Adjacent kings | move a king |
 | 13 to 18 | A missing or extra king together with a row-1/8 pawn or a check | one rule at a time |
 | 19 | All four rules violated at once | one rule at a time |
+
+The game that follows each repaired ladder is played on bare kings (or too little material to mate), so it ends with `Draw` after the first `move` in all 19 ladders.
 
 ### Test 0.4: Correct `+`
 
@@ -637,10 +641,11 @@ Every block is built with `setup`. A letter always follows the move on the same 
 
 ### Test 2.15: Other draw rules
 
-Lines 1 to 251 (insufficient material) are observation only: the program ignores that rule, and the expected output shows the games running on to `resign`. Lines 252 to 1073 are expected to end in a draw. Seven games should end with `Draw` and the program does not do this yet, so `test2_15` fails until the rules are added (seven `Draw` / `Summary` blocks are missing from its output today).
+Eleven games end with `Draw`: four by insufficient material (lines 1 to 166), four by threefold repetition and three by the fifty-move rule (lines 252 to 1072). The two insufficient-material blocks that must not draw (lines 167 to 251) and the final `resign` end normally.
 
 The expected output assumes these rules:
-- **Automatic draw.** There is no claim command. The draw is announced right after the move that causes it, in the same way as a stalemate: `Draw`, `Summary`, the score line, then the standard board. A draw adds no points.
+- **Automatic draw.** There is no claim command. The draw is announced right after the move that causes it, in the same way as a stalemate: `Draw`, `Summary`, the score line, then the standard board. A draw adds 0.5 to each side's score.
+- **Insufficient material.** The game is drawn when neither side can ever checkmate: K vs k, K+N vs k, K+B vs k, or K+B vs k+b with both bishops on the same square colour. Any pawn, rook or queen, two knights, or bishops on opposite colours keep the game going.
 - **Threefold repetition.** A position is the placement of the pieces, the side to move, the castling rights and the en passant square. The same position occurring a third time ends the game. The position at the start of the game counts as the first occurrence. Positions from earlier games do not count.
 - **Fifty-move rule.** 100 half-moves (50 by each side) with no pawn move and no capture end the game. The count restarts after a pawn move or a capture.
 - **Checkmate and stalemate come first.** If the move gives checkmate or stalemate, that result is printed, not a draw.
@@ -648,10 +653,10 @@ The expected output assumes these rules:
 
 | Lines | What | Draw expected? |
 |---|---|---|
-| 1 to 41 | K vs k only | no (not implemented, observed only) |
-| 42 to 83 | K+B vs k, reached by `Rxd8+` and `Kxd8` | no |
-| 84 to 125 | K+N vs k, same pattern | no |
-| 126 to 166 | K+B vs k+b, both bishops on dark squares | no |
+| 1 to 41 | K vs k only | yes, on the first move |
+| 42 to 83 | K+B vs k, reached by `Rxd8+` and `Kxd8` | yes, on `Kxd8` |
+| 84 to 125 | K+N vs k, same pattern | yes, on `Kxd8` |
+| 126 to 166 | K+B vs k+b, both bishops on dark squares | yes, on the capture `Bxd8` |
 | 167 to 210 | Opposite-coloured bishops (not a draw by this rule) | no |
 | 211 to 251 | K+N+N vs k (not a forced draw) | no |
 | 252 to 262 | Threefold repetition of the start position: knight shuffles, draw on the 8th move; two more `move` lines after the draw find no game | yes, on the 8th move |
@@ -877,7 +882,7 @@ Current program: both `done` commands are accepted. The game then starts, the fi
 | 111 to 189 | `= black` stays in force across a second setup that has no `=` (`e1 e2` rejected, `e8 e7` accepted) |
 | 190 to 229 | The board. After a game from a sparse setup, the next game uses the standard board. |
 | 230 to 238 | The winner's turn. After Black wins by Fool's mate, the next game starts with White. |
-| 239 to 282 | A setup that is finished and then reopened keeps its pieces (`+ Q d1`, `+ q d8` are added to the first setup) |
+| 239 to 282 | A setup that is finished and then reopened keeps its pieces (`+ Q d1`, `+ q d8` are added to the first setup). The game ends in a draw when `e8 d8` leaves bare kings (line 281) |
 
 ### Tests 4.3 to 4.6: Random sessions
 
@@ -886,11 +891,11 @@ Each file is a seeded random session. A session mixes standard games with games 
 | File | Games | Setups | Accepted moves | Rejected moves | Endings |
 |---|---|---|---|---|---|
 | test4_3.in | 5 | 3 | 322 | 190 | 1 Black win, 2 draws (1 by the fifty-move rule) |
-| test4_4.in | 7 | 2 | 264 | 149 | 1 White win, 1 draw |
+| test4_4.in | 7 | 2 | 196 | 103 | 1 White win, 2 draws (1 by insufficient material) |
 | test4_5.in | 8 | 3 | 294 | 172 | 1 White win, 1 draw |
-| test4_6.in | 5 | 3 | 205 | 118 | 1 White win, 3 draws (1 by the fifty-move rule) |
+| test4_6.in | 5 | 3 | 105 | 67 | 1 White win, 3 draws (1 by insufficient material) |
 
-Games that don't end by mate, stalemate or a draw rule end by `resign`. The expected outputs include the fifty-move and threefold-repetition draws. In 4.3 (line 652) and 4.6 (line 295) a game reaches 100 moves without a capture or pawn move and ends in a draw; the `move` lines left in that game then find no game and print `command not found`. Those moves are no longer counted as accepted or rejected.
+Games that don't end by mate, stalemate or a draw rule end by `resign`. The expected outputs include the fifty-move, threefold-repetition and insufficient-material draws. In 4.3 (line 652) a game reaches 100 moves without a capture or pawn move and ends in a draw. In 4.4 (input line 244) and 4.6 (input line 144) a game reaches too little material to mate and ends in a draw. The `move` lines left in such a game then find no game and print `command not found`. Those moves are not counted as accepted or rejected.
 
 ### Test 4.7: Promotion letter on pawn moves that can never be legal
 
