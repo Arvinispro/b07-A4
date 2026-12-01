@@ -147,6 +147,8 @@ The later game only works if the board is unchanged (for example, `e2 e4` needs 
 | 3 | Plus-style arguments (`- K e1`) |
 | 4 | Squares just emptied, removed again |
 
+The last game ends in a draw by insufficient material (K+N vs k) on `move b3 a1`; the remaining `move` lines print `command not found`. The draw point is checked against python-chess. The rest of the file records the current behaviour.
+
 ### Test 0.8: `=` sets the turn
 
 | Cases |
@@ -850,9 +852,9 @@ The expected output of 4.1 to 4.7 comes from an independent model of the program
 |---|---|---|---|---|
 | 4.1 | A stale en passant square reaching `done` | test4_1.in | 103 | fails |
 | 4.2 | State carried from one game or setup to the next | test4_2.in | 282 | passes |
-| 4.3 | Random session | test4_3.in | 745 | passes |
+| 4.3 | Random session | test4_3.in | 610 | passes |
 | 4.4 | Random session | test4_4.in | 494 | passes |
-| 4.5 | Random session | test4_5.in | 641 | passes |
+| 4.5 | Random session | test4_5.in | 381 | passes |
 | 4.6 | Random session | test4_6.in | 626 | passes |
 | 4.7 | Promotion letter on pawn moves that can never be legal | test4_7.in | 114 | passes |
 | 4.8 | A missing promotion letter | test4_8.in | 11 | documents current behaviour |
@@ -890,12 +892,12 @@ Each file is a seeded random session. A session mixes standard games with games 
 
 | File | Games | Setups | Accepted moves | Rejected moves | Endings |
 |---|---|---|---|---|---|
-| test4_3.in | 5 | 3 | 322 | 190 | 1 Black win, 2 draws (1 by the fifty-move rule) |
+| test4_3.in | 7 | 4 | 280 | 177 | 1 White win, 1 Black win, 1 draw (insufficient material) |
 | test4_4.in | 7 | 2 | 196 | 103 | 1 White win, 2 draws (1 by insufficient material) |
-| test4_5.in | 8 | 3 | 294 | 172 | 1 White win, 1 draw |
+| test4_5.in | 9 | 4 | 92 | 57 | 1 White win, 2 draws (both insufficient material) |
 | test4_6.in | 5 | 3 | 105 | 67 | 1 White win, 3 draws (1 by insufficient material) |
 
-Games that don't end by mate, stalemate or a draw rule end by `resign`. The expected outputs include the fifty-move, threefold-repetition and insufficient-material draws. In 4.3 (line 652) a game reaches 100 moves without a capture or pawn move and ends in a draw. In 4.4 (input line 244) and 4.6 (input line 144) a game reaches too little material to mate and ends in a draw. The `move` lines left in such a game then find no game and print `command not found`. Those moves are not counted as accepted or rejected.
+Games that don't end by mate, stalemate or a draw rule end by `resign`. The expected outputs include the fifty-move, threefold-repetition and insufficient-material draws. 4.3 and 4.5 were regenerated with the draw rules on, so their games end cleanly at a draw and the next `game` starts on a fresh board: 4.3 draws at input line 145 and 4.5 at input lines 119 and 205, all by insufficient material. In 4.4 (input line 244) and 4.6 (input line 144) a game reaches too little material to mate and ends in a draw, and the leftover moves of that game print `command not found`. The `move` lines left in such a game then find no game and print `command not found`. In 4.4 and 4.6 those leftover moves are not counted as accepted or rejected.
 
 ### Test 4.7: Promotion letter on pawn moves that can never be legal
 
@@ -1309,6 +1311,8 @@ Each block sets up White king e1, Black king h8 and a White pawn on a7, then pla
 | 169 to 210 | `move a7 a8 Queen` (a whole word), then `move a7 a8 Q`, then `N` alone | `Q` is read, the pawn becomes a queen; `ueen` is `command not found`; `move a7 a8 Q` then has no pawn on a7, is rejected, and its `Q` becomes `command not found`; so does `N` |
 | 211 to 252 | `move a7 a8 RN` (two letters), then `move a7 a8 Q`, then `N` alone | `R` is read, the pawn becomes a rook; `N` is `command not found`; then as in the row above |
 | 253 to 293 | `move a7 a8` with the letter on the next line | The letter on the next line is read: the pawn becomes a rook |
+
+In the first four blocks the knight promotion leaves K+N vs k, so each of those games ends in `Draw` right after the promotion (insufficient material). The draw points are checked against python-chess. Everything else in the file records the current behaviour.
 
 ### Test 7.4: `game` with bad players
 

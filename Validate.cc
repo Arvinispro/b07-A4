@@ -171,6 +171,45 @@ bool Validate::insufficientMaterial() const {
     //check same color
     if(wbishopOnBlackCount==bbishopOnBlackCount || wbishopOnWhiteCount==bbishopOnWhiteCount) return true;
   }
+  // king and bishop and bishop vs king
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==2 && bbishopCount==0){
+    //two bishop in same color, white
+    if(wbishopOnBlackCount==2 || wbishopOnWhiteCount==2) return true;
+  }
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==0 && bbishopCount==2){
+    //two bishop in same color, black
+    if(bbishopOnBlackCount==2 || bbishopOnWhiteCount==2) return true;
+  }
+
+  //king and 3 bishops vs king
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==3 && bbishopCount==0){
+    //all in same color
+    if(wbishopOnBlackCount==3 || wbishopOnWhiteCount==3) return true;
+  }
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==0 && bbishopCount==3){
+    //all in same color
+    if(bbishopOnBlackCount==3 || bbishopOnWhiteCount==3) return true;
+  }
+  //king and 2 bishops vs king and 1 bishop
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==2 && bbishopCount==1){
+    //all in same color
+    if(wbishopOnBlackCount==0 && bbishopOnBlackCount==0) return true;
+    if(wbishopOnWhiteCount==0 && bbishopOnWhiteCount==0) return true;
+  }
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==1 && bbishopCount==2){
+    //all in same color
+    if(wbishopOnBlackCount==0 && bbishopOnBlackCount==0) return true;
+    if(wbishopOnWhiteCount==0 && bbishopOnWhiteCount==0) return true;
+  }
+
+  //king and 2 bishops vs king and 2 bishop
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==2 && bbishopCount==2){
+    //all in same color
+    if(wbishopOnBlackCount==0 && bbishopOnBlackCount==0) return true;
+    if(wbishopOnWhiteCount==0 && bbishopOnWhiteCount==0) return true;
+  }
+  
+
   return false;
   
 }

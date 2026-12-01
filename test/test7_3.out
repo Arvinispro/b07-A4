@@ -397,14 +397,17 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-promote to(QRNB): promote to(QRNB): 8 N_ _ _ k
-7 _ _ _ _ 
+promote to(QRNB): promote to(QRNB): Draw
+Summary
+White: 0.5 Black: 0.5
+8 rnbqkbnr
+7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
 4  _ _ _ _
 3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ K _ 
+2 PPPPPPPP
+1 RNBQKBNR
 
   abcdefgh
 game, move, setup, resign: 
@@ -807,14 +810,17 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-promote to(QRNB): promote to(QRNB): 8 N_ _ _ k
-7 _ _ _ _ 
+promote to(QRNB): promote to(QRNB): Draw
+Summary
+White: 1 Black: 1
+8 rnbqkbnr
+7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
 4  _ _ _ _
 3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ K _ 
+2 PPPPPPPP
+1 RNBQKBNR
 
   abcdefgh
 game, move, setup, resign: 
@@ -1217,14 +1223,17 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-promote to(QRNB): promote to(QRNB): 8 N_ _ _ k
-7 _ _ _ _ 
+promote to(QRNB): promote to(QRNB): Draw
+Summary
+White: 1.5 Black: 1.5
+8 rnbqkbnr
+7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
 4  _ _ _ _
 3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ K _ 
+2 PPPPPPPP
+1 RNBQKBNR
 
   abcdefgh
 game, move, setup, resign: 
@@ -1627,14 +1636,17 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-promote to(QRNB): promote to(QRNB): 8 N_ _ _ k
-7 _ _ _ _ 
+promote to(QRNB): promote to(QRNB): Draw
+Summary
+White: 2 Black: 2
+8 rnbqkbnr
+7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
 4  _ _ _ _
 3 _ _ _ _ 
-2  _ _ _ _
-1 _ _ K _ 
+2 PPPPPPPP
+1 RNBQKBNR
 
   abcdefgh
 game, move, setup, resign: 
