@@ -78,6 +78,7 @@ public:
   bool isStalemate(bool white) const;
   bool isFiftyMoveDraw() const;
   bool isThreefoldRepetition() const;
+  bool insufficientMaterial() const;
   bool validSetup() const;
   std::vector<Point> legalTargets(Point from) const;
   std::vector<LegalMove> legalMoves(bool white) const;

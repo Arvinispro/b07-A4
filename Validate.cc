@@ -133,6 +133,48 @@ bool Validate::isFiftyMoveDraw() const {
   return halfMoveCount >= 100;
 }
 
+bool Validate::insufficientMaterial() const {
+  int wknightCount = 0, wbishopOnBlackCount = 0, wbishopOnWhiteCount = 0;
+  int bknightCount = 0, bbishopOnBlackCount = 0, bbishopOnWhiteCount = 0;
+
+  for(int i=0; i < 8; ++i){
+    for(int j=0; j<8; ++j){
+      if(game[i][j] == 'p' || game[i][j]=='P') return false;
+      if(game[i][j] == 'r' || game[i][j]=='R') return false;
+      if(game[i][j] == 'q' || game[i][j]=='Q') return false;
+
+      if(game[i][j] == 'n') ++bknightCount;
+      if(game[i][j] == 'N') ++wknightCount;
+
+      if(game[i][j] == 'b'){
+        if((i+j)%2 == 0) ++bbishopOnBlackCount;
+        else ++bbishopOnWhiteCount;
+      }
+      if(game[i][j] == 'B'){
+        if((i+j)%2 == 0) ++wbishopOnBlackCount;
+        else ++wbishopOnWhiteCount;
+      }
+
+    }
+  }
+  int wbishopCount = wbishopOnBlackCount+wbishopOnWhiteCount, bbishopCount = bbishopOnBlackCount+bbishopOnWhiteCount;
+  //king vs king
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==0 && bbishopCount==0) return true;
+  //king and knight vs king
+  if(wknightCount==0 && bknightCount==1 && wbishopCount==0 && bbishopCount==0) return true;
+  if(wknightCount==1 && bknightCount==0 && wbishopCount==0 && bbishopCount==0) return true;
+  //king and bishop vs king
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==1 && bbishopCount==0) return true;
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==0 && bbishopCount==1) return true;
+  //king and bishop vs king and bishop(same colored)
+  if(wknightCount==0 && bknightCount==0 && wbishopCount==1 && bbishopCount==1){
+    //check same color
+    if(wbishopOnBlackCount==bbishopOnBlackCount || wbishopOnWhiteCount==bbishopOnWhiteCount) return true;
+  }
+  return false;
+  
+}
+
 bool Validate::isThreefoldRepetition() const {
   if (!board) return false;
   auto it = positionHistory.find(positionKey());

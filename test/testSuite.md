@@ -59,6 +59,7 @@ Rules shared by every test 0 file:
 | 0.13 | Odd whitespace and split tokens | test0_13.in | 88 lines | `test0_13.out` |
 | 0.14 | Unknown commands, extra tokens, `quit`, commands at the wrong time | test0_14.in | 87 lines | `test0_14.out` |
 | 0.15 | Board display | test0_15.in | 153 lines | `test0_15.out` |
+| 0.16 | Automatic draw by insufficient material | test0_16.in | 21 setups, 21 games | `test0_16.out` |
 
 ### Test 0.1: Player / bot vs player / bot
 
@@ -269,6 +270,29 @@ Unspecified: lines 19 to 20 (whether the arguments of `move` and `resign` are co
 | 46 to 66 | All 12 piece letters on light and dark squares, corners and edges; `+ N e4` replacing `+ P e4`; a game from that sparse board |
 | 67 to 105 | A kings-only board that shows the checkerboard pattern, with the kings swapped to the other square colours, then a game |
 | 106 to 153 | White promotion to a queen, a black promotion to a knight, a capture of the promoted piece, one rejected king move |
+
+### Test 0.16: Automatic draw by insufficient material
+
+Each session is one setup and one game with a single move. The first 11 end with `Draw` right after that move (no `resign`). The last 10 must not draw, so they end with `resign`. The expected output comes from an independent model, not from the program.
+
+| Sessions | Position after the move | Result |
+|---|---|---|
+| 1 | K vs k | Draw |
+| 2, 3 | K+N vs k, K vs k+n | Draw |
+| 4, 5 | K+B vs k, K vs k+b | Draw |
+| 6, 7 | K+B vs k+b, both bishops on light squares (6) or both on dark squares (7) | Draw |
+| 8 | Black king captures the last white pawn, leaving K+B vs k | Draw |
+| 9 | White king captures the last black knight, leaving K vs k | Draw |
+| 10, 11 | Pawn promotes to a knight (10) or a bishop (11), leaving K+N vs k or K+B vs k | Draw |
+| 12 | K+N+N vs k | Game continues |
+| 13 | K+N vs k+n | Game continues |
+| 14 | K+B vs k+n | Game continues |
+| 15 | K+B vs k+b, bishops on opposite colours | Game continues |
+| 16, 17, 18 | K+P, K+R or K+Q vs k | Game continues |
+| 19 | Rook captures the last black knight, leaving K+R vs k | Game continues |
+| 20, 21 | Pawn promotes to a queen (20) or a rook (21) | Game continues |
+
+Not covered: several bishops of one colour (K+B+B vs k, or K+B+B vs k+b). FIDE counts these as draws, but the program may treat them as playable.
 
 ## Test 1: Internal validation
 

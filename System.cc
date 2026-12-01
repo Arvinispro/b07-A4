@@ -120,7 +120,7 @@ void System::notify(){// get notified by validator to check game status, if game
     return;
   }
   if(validate->isStalemate(whiteTurn) || validate->isFiftyMoveDraw() ||
-     validate->isThreefoldRepetition()){
+     validate->isThreefoldRepetition() || validate->insufficientMaterial()){
     whiteScore += 0.5;
     blackScore += 0.5;
     std::cout << "Draw" << std::endl;
