@@ -861,12 +861,12 @@ Each file is a seeded random session. A session mixes standard games with games 
 
 | File | Games | Setups | Accepted moves | Rejected moves | Endings |
 |---|---|---|---|---|---|
-| test4_3.in | 5 | 3 | 381 | 223 | 1 Black win, 1 draw |
+| test4_3.in | 5 | 3 | 322 | 190 | 1 Black win, 2 draws (1 by the fifty-move rule) |
 | test4_4.in | 7 | 2 | 264 | 149 | 1 White win, 1 draw |
 | test4_5.in | 8 | 3 | 294 | 172 | 1 White win, 1 draw |
-| test4_6.in | 5 | 3 | 213 | 122 | 1 White win, 2 draws |
+| test4_6.in | 5 | 3 | 205 | 118 | 1 White win, 3 draws (1 by the fifty-move rule) |
 
-Games that don't end by mate or stalemate end by `resign`.
+Games that don't end by mate, stalemate or a draw rule end by `resign`. The expected outputs include the fifty-move and threefold-repetition draws. In 4.3 (line 652) and 4.6 (line 295) a game reaches 100 moves without a capture or pawn move and ends in a draw; the `move` lines left in that game then find no game and print `command not found`. Those moves are no longer counted as accepted or rejected.
 
 ### Test 4.7: Promotion letter on pawn moves that can never be legal
 

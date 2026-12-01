@@ -3233,148 +3233,79 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ K _ 
-2  k _ _ _
-1 _ _ _ _ 
-
-  abcdefgh
-game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
+Draw
+Summary
+White: 0.5 Black: 0.5
+8 rnbqkbnr
+7 pppppppp
 6  _ _ _ _
 5 _ _ _ _ 
 4  _ _ _ _
 3 _ _ _ _ 
-2  k _ K _
-1 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
 
   abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 k _ _ _ 
-2  _ _ K _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 k _ _ _ 
-2  _ _ K _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 k _ _ _ 
-2  _ _ _ _
-1 _ _ _K_ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2 k_ _ _ _
-1 _ _ _K_ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2 k_ _ _ _
-1 _ _ _K_ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2 k_ _ _K_
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _ 
-2  _ _ _K_
-1 _k_ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _K
-2  _ _ _ _
-1 _k_ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _K
-2  _ _ _ _
-1 _k_ _ _ 
-
-  abcdefgh
+command not found
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _K
-2  _k_ _ _
-1 _ _ _ _ 
-
-  abcdefgh
 game, move, setup, resign: 
-8  _ _ _ _
-7 _ _ _ _ 
-6  _ _ _ _
-5 _ _ _ _ 
-4  _ _ _ _
-3 _ _ _ _K
-2  _k_ _ _
-1 _ _ _ _ 
-
-  abcdefgh
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
 game, move, setup, resign: 
 game, move, setup, resign: 
 select +, -, = or done: 
@@ -4499,7 +4430,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 0.5 Black: 1.5
+White: 1 Black: 1
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -4940,7 +4871,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 White won!
 Summary
-White: 1.5 Black: 1.5
+White: 2 Black: 1
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -6554,7 +6485,7 @@ game, move, setup, resign:
 game, move, setup, resign: 
 Draw
 Summary
-White: 2 Black: 2
+White: 2.5 Black: 1.5
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
