@@ -1,0 +1,247 @@
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ k c8
++ n f7
++ P c6
++ r a6
++ B g5
++ K e4
++ Q c4
++ R d3
++ q b3
+= white
+done
+game computer [4] computer [4]
+move
+move
+move
+move e2 e4
+move
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ k g2
++ P f2
++ r a3
++ n c4
++ K h6
++ P a6
++ r g7
++ P d7
++ P b7
+= black
+done
+game computer [4] computer [4]
+move
+move
+move
+move e2 e4
+move
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ B d7
++ Q f6
++ b c4
++ p a4
++ N a3
++ k h2
++ K a1
+= white
+done
+game computer [4] computer [4]
+move
+move
+move
+move e2 e4
+move
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ Q h1
++ K h3
++ Q b4
++ n h5
++ P d5
++ p a5
++ P e7
++ k e8
++ b a8
+= black
+done
+game computer [4] computer [4]
+move
+move
+move
+move e2 e4
+move
+move
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ Q a8
++ N h7
++ r f6
++ p f5
++ k h4
++ K a3
+= white
+done
+game computer [4] computer [4]
+move
+move
+move
+move e2 e4
+move
+resign

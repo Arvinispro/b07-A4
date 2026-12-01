@@ -1,0 +1,67 @@
+setup
++ X e4
++ K e9
++ KK e1
++ Qd4
++ q E4
+done
+game human human
+move e2 e4
+resign
+setup
+- z9
+- e9
+- e4
+done
+game human human
+move e2 e4
+resign
+setup
++ k
+done
+done
+game human human
+move e2 e4
+resign
+setup
+- e
+done
+done
+game human human
+move e2 e4
+resign
+setup
+= purple
+= WHITE
+= Black
+done
+game human human
+move e2 e4
+move e7 e5
+resign
+setup
+resign
+move e2 e4
+game human human
+setup
+done
+game human human
+move e2 e4
+resign
+setup
+done
+done
+game human human
+move e2 e4
+resign
+setup
++ Q e1
+done
+- e8
+done
++ K e1
++ k e8
+done
+game human human
+move e2 e4
+resign

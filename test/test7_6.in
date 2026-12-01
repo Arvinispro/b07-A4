@@ -1,0 +1,29 @@
+resign
+resign
+game human human
+resign now
+game human human
+move e2 e4
+resign
+game human human
+resign
+move e2 e4
+game human human
+move e2 e4
+resign
+hello
+game human human
+world
+move e2 e4
+resign
+game human human
+
+
+move	e2	e4
+
+resign
+game human human
+move e2 e4
+quit
+move e7 e5
+resign

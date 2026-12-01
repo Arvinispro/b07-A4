@@ -1,0 +1,3937 @@
+game, move, setup, resign: 
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 N _ _ _ 
+2 PPPPPPPP
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 pppppp_p
+6  _ _ _p_
+5 _ _ _ _ 
+4  _ _ _ _
+3 N _ _ _ 
+2 PPPPPPPP
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 pppppp_p
+6  _ _ _p_
+5 _ _ _ _ 
+4  _ _ _ _
+3 N _ _ _P
+2 PPPPPPP_
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 pppppp_p
+6  _ _ _p_
+5 _ _ _ _ 
+4  _ _ _ _
+3 N _ _ _P
+2 PPPPPPP_
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 _ppppp_p
+6 p_ _ _p_
+5 _ _ _ _ 
+4  _ _ _ _
+3 N _ _ _P
+2 PPPPPPP_
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 _ppppp_p
+6 p_ _ _p_
+5 _ _ _ _ 
+4  _ _ _ _
+3 N _ P _P
+2 PPPP PP_
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 _ppppp_p
+6  _ _ _p_
+5 p _ _ _ 
+4  _ _ _ _
+3 N _ P _P
+2 PPPP PP_
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 _ppppp_p
+6  _ _ _p_
+5 p _ _ _ 
+4  _ _ _ _
+3 N _ P PP
+2 PPPP P _
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 _ppppp_ 
+6  _ _ _pp
+5 p _ _ _ 
+4  _ _ _ _
+3 N _ P PP
+2 PPPP P _
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 _ppppp_ 
+6  _ _ _pp
+5 p _ _ _ 
+4  _ _ _ _
+3 N P P PP
+2 PP P P _
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 _pp pp_ 
+6  _ p _pp
+5 p _ _ _ 
+4  _ _ _ _
+3 N P P PP
+2 PP P P _
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 _pp pp_ 
+6  _ p _pp
+5 p _ _ _ 
+4  _ _ _ P
+3 N P P P 
+2 PP P P _
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _ppqpp_ 
+6  _ p _pp
+5 p _ _ _ 
+4  _ _ _ P
+3 N P P P 
+2 PP P P _
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _ppqpp_ 
+6  _ p _pp
+5 p _ _ _ 
+4  _ _ _ P
+3 N P P P 
+2 PP P P _
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _ppqpp_ 
+6  _ p _pp
+5 p _ _ _ 
+4  _ _ _ P
+3 N P P P 
+2 PP P P _
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _ppqpp_ 
+6  _ p _pp
+5 p _ _ _ 
+4  _ _ _ P
+3 N P P P 
+2 PP P P _
+1 R BQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _ppqpp_ 
+6  _ p _pp
+5 p _ _ _ 
+4  _ _ _ P
+3 _ P P P 
+2 PP P P _
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _ppqpp_ 
+6  _ p _p_
+5 p _ _ _p
+4  _ _ _ P
+3 _ P P P 
+2 PP P P _
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _ppqpp_ 
+6  _ p _p_
+5 p _ _ _p
+4  _ _ _ P
+3 _ P P P 
+2 PP PQP _
+1 RNB KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _ppqpp_ 
+6  _ p _p_
+5 p _ _ _p
+4  _ _ _ P
+3 _ P P P 
+2 PP PQP _
+1 RNB KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _p
+4  _ _ _qP
+3 _ P P P 
+2 PP PQP _
+1 RNB KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _p
+4  _ _ _QP
+3 _ P P P 
+2 PP P P _
+1 RNB KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _p
+4  _ _ _QP
+3 _ P P P 
+2 PP P P _
+1 RNB KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _p
+4  _ _ _QP
+3 _ P P P 
+2 PP P P _
+1 RNB KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _p
+4  _ _ _QP
+3 _ P P P 
+2 PP P P _
+1 RNB KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _ 
+4  _ _ _pP
+3 _ P P P 
+2 PP P P _
+1 RNB KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _ 
+4  _ _ _pP
+3 _ P P P 
+2 PP P P _
+1 RNB KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _ 
+4  _ _ _pP
+3 _ P PNP 
+2 PP P P _
+1 RNB KB_R
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _ 
+4  _ _ _ P
+3 _ P PpP 
+2 PP P P _
+1 RNB KB_R
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbnr
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _ 
+4  _ P _ P
+3 _ P PpP 
+2 PP _ P _
+1 RNB KB_R
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbn_
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _ 
+4  _ P _ r
+3 _ P PpP 
+2 PP _ P _
+1 RNB KB_R
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnb_kbn_
+7 _pp pp_ 
+6  _ p _p_
+5 p _ _ _ 
+4  _ P _ P
+3 _ P Pp_ 
+2 PP _ P _
+1 RNB KB_R
+
+  abcdefgh
+game, move, setup, resign: 
+game, move, setup, resign: 
+select +, -, = or done: 
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PP PPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbqkbnr
+7 pp_ppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PP PPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbqkbnr
+7 pp_ppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_ PPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbqkbnr
+7 pp_ppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_ PPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbqkbnr
+7 pp_ppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ PPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbq bnr
+7 pp_ppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ PPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbq bnr
+7 pp_ppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ PPPP_
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbq bnr
+7 pp_ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ PPPP_
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbq bn_
+7 pp_ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ PPPP_
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbq bn_
+7 pp_ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ PP_P_
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbq bn_
+7 _p_ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ PP_P_
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbq bn_
+7 _p_ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ PP_P_
+1 _NBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  nbq bn_
+7 _p_ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ PP_P_
+1 _NBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  nbq bn_
+7 _p_ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _P_P_
+1 _NBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  nbq bn_
+7 _p_ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _P_P_
+1 _NBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  n q bn_
+7 _p_ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _P_P_
+1 _NBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  n q bn_
+7 _p_ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _P_P_
+1 _N_QKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  n q bQ_
+7 _p_ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _P_P_
+1 _N_QKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  n _ bQ_
+7 _p_ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _P_P_
+1 _N_QKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  n _ bQ_
+7 _p_ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _P_P_
+1 _ _QKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  n _ bQ_
+7 _p_ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _ _P_
+1 _ _QKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  n _ bQ_
+7 _ _ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _ _P_
+1 _ _QKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  n _ bQ_
+7 _ _ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _ _ _
+1 _ _QKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  n _ bQ_
+7 _ _ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _ _ _
+1 _ _QK NR
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ bQ_
+7 _ _ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _ _ _
+1 _ _QK NR
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ bQ_
+7 _ _ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _ _ _
+1 _ _QK N 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ bQ_
+7 _ _ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _ _ _
+1 _ _ K N 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ bQ_
+7 _ _ pp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ K N 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ bQ_
+7 _ _ p _p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ K N 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ bQ_
+7 _ _ p _p
+6 P_ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ K N 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _Q_
+7 _ _ p _p
+6 P_ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ K N 
+
+  abcdefgh
+select +, -, = or done: 
+Current setup is invalid
+select +, -, = or done: 
+8  _ _ _Q_
+7 _ _ p _ 
+6 P_ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ K N 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _Q_
+7 _ _ p _ 
+6 P_ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ K _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _Q_
+7 _ _ p _ 
+6 P_ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
+Current setup is invalid
+select +, -, = or done: 
+8  _ _ _Q_
+7 _ _ p _ 
+6 P_k_ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _Q_
+7 _ _ p _ 
+6 P_k_ _ _
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _Q_
+7 _ _ _ _ 
+6 P_k_ _ _
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _ 
+6 P_k_ _ _
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _k_ _ _
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _K_ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _k_ _ _
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _k_ _ _
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 k_ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _k_ _ _
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+Current setup is invalid
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _P_ 
+6  _k_ _ _
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _P_ 
+6  _k_ _ k
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 K_ _ _ _
+7 _ _ _P_ 
+6  _k_ _ k
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 K_ _ _ _
+7 _ _P_P_ 
+6  _k_ _ k
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 K_ _ _ _
+7 _ _P_P_ 
+6  _k_ _ k
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+select +, -, = or done: 
+8 K_ _ _ _
+7 _ _P_P_ 
+6  _ _ _ k
+5 _ K _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+select +, -, = or done: 
+8 K_ _ _ _
+7 _ _P_P_ 
+6  _ _ _ k
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
+game, move, setup, resign: 
+8 K_ _ _ _
+7 _ _P_P_ 
+6  _ _ _ k
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8 K_ _ _ _
+7 _ _P_Pk 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+8 K_ _ R _
+7 _ _P_ k 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8 K_ _ R _
+7 _ _P_ k 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8 K_ _ R _
+7 _ _P_ k 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8 K_ _ k _
+7 _ _P_ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K _ k _
+7 _ _P_ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K _ k _
+7 _ _P_ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K _ k _
+7 _ _P_ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K _ k _
+7 _ _P_ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K _ k _
+7 _ _P_ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K _ _ _
+7 _ _P_ k 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K N _ _
+7 _ _ _ k 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K N _ _
+7 _ _ _ k 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K N _k_
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K N _k_
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K N _k_
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _N_ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K N _k_
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ N 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K N _k_
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ N 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  K N k _
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ N 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ N k _
+7 _K_ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ N 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ N k _
+7 _K_ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ N 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ N k _
+7 _K_ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ N 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ Nk_ _
+7 _K_ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ N 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ Nk_ _
+7 K _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ N 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+Draw
+Summary
+White: 1.5 Black: 0.5
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+select +, -, = or done: 
+8 rnbqkbnr
+7 _ppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbqkbnr
+7 _ppppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbqkbnr
+7 _p_ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbqkbnr
+7 _p_ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKB_R
+
+  abcdefgh
+select +, -, = or done: 
+8 rnb_kbnr
+7 _p_ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKB_R
+
+  abcdefgh
+select +, -, = or done: 
+8 rnb_kbnr
+7 _p_ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPP_
+1 RNBQKB_R
+
+  abcdefgh
+select +, -, = or done: 
+8 rnb_kbnr
+7 _p_ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPP_
+1 R BQKB_R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _kbnr
+7 _p_ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPP_
+1 R BQKB_R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _kbnr
+7 _p_ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPP_
+1 R BQK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _kbnr
+7 _ _ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPP_
+1 R BQK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_nr
+7 _ _ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPP_
+1 R BQK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_nr
+7 _ _ppp_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  PPPPPP_
+1 R BQK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_nr
+7 _ _p_p_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  PPPPPP_
+1 R BQK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_nr
+7 _ _p_p_p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  P PPPP_
+1 R BQK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_nr
+7 _ _p_p_p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  P PPPP_
+1 R BQK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_p_p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  P PPPP_
+1 R BQK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_p_p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  P PPPP_
+1 R _QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_p_p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  P PP_P_
+1 R _QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_p_p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  P PP_P_
+1 R _ K _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_p_p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  P PP_P_
+1 R _ K _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_p_p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  P P _P_
+1 R _ K _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_ _p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  P P _P_
+1 R _ K _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_ _p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ P _P_
+1 R _ K _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_ _p
+6  _ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ P _ _
+1 R _ K _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_ _p
+6 B_ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ P _ _
+1 R _ K _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ P _ _
+1 R _ K _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ K _R
+
+  abcdefgh
+select +, -, = or done: 
+8 rn _k_ r
+7 _ _p_ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ KR_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _k_ r
+7 _ _p_ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ KR_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _k_ r
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ KR_R
+
+  abcdefgh
+select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
+Current setup is invalid
+select +, -, = or done: 
+8 r_ _k_ r
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ _R_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ _R_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _ _ _ _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ _R_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ _ _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ _R_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ _ _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ _R_ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _n_ _ 
+2  _ _ _ _
+1 R _ _R_ 
+
+  abcdefgh
+select +, -, = or done: 
+Current setup is invalid
+select +, -, = or done: 
+8 r_ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ _ _ _
+1 R _ _R_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ _ _ _
+1 R _ _R_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ _ _ _
+1 R _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ r _ _
+1 R _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _k_ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ r _ _
+1 R _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ r _ _
+1 R _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6 B_ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 p _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 k _ _ _ 
+4  _N_ Q _
+3 _ _nK _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+Current setup is invalid
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 k _ _ _ 
+4  _N_ Q _
+3 _ _ K _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+Current setup is invalid
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 k _ _ _ 
+4 p_N_ Q _
+3 _ _ K _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 k _ _ _ 
+4 p_N_ Q _
+3 _ _ _ _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 k _ _ K 
+4 p_N_ Q _
+3 _ _ _ _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 k _ _ K 
+4 p_N_ Q _
+3 _ _ _ _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 k _ _ K 
+4 p_ _ Q _
+3 _ _ _ _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 k _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ r _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 k _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ B _
+7 _ _ _ _ 
+6  _ _ _r_
+5 _ _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _ _ _r_
+5 _ _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ P 
+6  _ _ _r_
+5 _ _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 p _ _ P 
+6  _ _ _r_
+5 _ _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+Current setup is invalid
+select +, -, = or done: 
+8  _ _ _ _
+7 p _ _ P 
+6  q _ _r_
+5 _ _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
+Current setup is invalid
+select +, -, = or done: 
+8  _ _ _ _
+7 p _ _ P 
+6  q _ _ _
+5 _ _ _ K 
+4 p_ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 p _ _ P 
+6  q _ _ _
+5 _ _ _ K 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 p _ _ P 
+6  q _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 p _ _ P 
+6  q _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 p _ _ P 
+6  q _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 p _ _ _ 
+6  q _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 p _ _ _K
+6  q _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _K
+6  q _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _K
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _K
+6  _ _ _ _
+5 _k_ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ k _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _K
+6  _ _ _ _
+5 _k_ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ _K
+6  _ _ _ _
+5 _k_ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+white or black?:
+select +, -, = or done: 
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _K
+6  _ _ _ _
+5 _k_ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+Draw
+Summary
+White: 2 Black: 1
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+game, move, setup, resign: 
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ P _ _
+3 _ _ _ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 ppppppp 
+6  _ _ _ p
+5 _ _ _ _ 
+4  _ P _ _
+3 _ _ _ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 ppppppp 
+6  _ _ _ p
+5 _ _ _ _ 
+4  _ P _ _
+3 P _ _ _ 
+2  PP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 ppppppp 
+6  _ _ _ p
+5 _ _ _ _ 
+4  _ P _ _
+3 P _ _ _ 
+2  PP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 p ppppp 
+6  _ _ _ p
+5 _p_ _ _ 
+4  _ P _ _
+3 P _ _ _ 
+2  PP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 p ppppp 
+6  _ _ _ p
+5 _p_ _ _ 
+4  _ P _ _
+3 P _ _ _ 
+2  PP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 p ppppp 
+6  _ _ _ p
+5 _p_ _ _ 
+4  _ P _ _
+3 P _ _ _ 
+2  PP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 p ppppp 
+6  _ _ _ p
+5 _p_ _ _ 
+4  _ P _ _
+3 P _ _ _ 
+2  PP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkbnr
+7 p ppppp 
+6  _ _ _ B
+5 _p_ _ _ 
+4  _ P _ _
+3 P _ _ _ 
+2  PP_PPPP
+1 RN_QKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb r
+7 p ppppp 
+6  _ _ _ n
+5 _p_ _ _ 
+4  _ P _ _
+3 P _ _ _ 
+2  PP_PPPP
+1 RN_QKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb r
+7 p ppppp 
+6  _ _ _ n
+5 _p_ _ _ 
+4  _ P _ _
+3 P _ _P_ 
+2  PP_P_PP
+1 RN_QKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb r
+7 p pppp_ 
+6  _ _ _ n
+5 _p_ _ p 
+4  _ P _ _
+3 P _ _P_ 
+2  PP_P_PP
+1 RN_QKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb r
+7 p pppp_ 
+6  _ _ _ n
+5 _p_ _ p 
+4  _ P _ _
+3 P _ _P_ 
+2  PP_P_PP
+1 RN_QKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb r
+7 p pppp_ 
+6  _ _ _ n
+5 _p_ _ p 
+4  _ P _ _
+3 P _ _P_ 
+2  PP_P_PP
+1 RN_QKBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb r
+7 p pppp_ 
+6  _ _ _ n
+5 _p_ _ p 
+4  _ P _ _
+3 P _ _P_ 
+2  PPQP_PP
+1 RN_ KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb r
+7 p pppp_ 
+6  _ _ _ n
+5 _p_ _ p 
+4  _ P _ _
+3 P _ _P_ 
+2  PPQP_PP
+1 RN_ KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb r
+7 p pppp_ 
+6  _ _ _ n
+5 _p_ _ p 
+4  _ P _ _
+3 P _ _P_ 
+2  PPQP_PP
+1 RN_ KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb _
+7 p pppp_r
+6  _ _ _ n
+5 _p_ _ p 
+4  _ P _ _
+3 P _ _P_ 
+2  PPQP_PP
+1 RN_ KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqkb _
+7 p pppp_r
+6  _ _ _ n
+5 _p_ _ p 
+4  _ P _ _
+3 P _ PP_ 
+2  PPQ _PP
+1 RN_ KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 p ppppbr
+6  _ _ _ n
+5 _p_ _ p 
+4  _ P _ _
+3 P _ PP_ 
+2  PPQ _PP
+1 RN_ KBNR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 p ppppbr
+6  _ _ _ n
+5 _B_ _ p 
+4  _ P _ _
+3 P _ PP_ 
+2  PPQ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 p ppppbr
+6  _ _ _ n
+5 _B_ _ p 
+4  _ P _ _
+3 P _ PP_ 
+2  PPQ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 p pppp_r
+6  _ _ _ n
+5 _B_ _ p 
+4  _ b _ _
+3 P _ PP_ 
+2  PPQ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 p pppp_r
+6  _ _ _ n
+5 _B_ _ p 
+4  _ Q _ _
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 p pppp_r
+6  _ _ _ n
+5 _B_ _ _ 
+4  _ Q _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 p pppp_r
+6  _ _ _ n
+5 _B_ _ _ 
+4  _ Q _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 Q pppp_r
+6  _ _ _ n
+5 _B_ _ _ 
+4  _ _ _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 Q pppp_r
+6  _ _ _ n
+5 _B_ _ _ 
+4  _ _ _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8 rnbqk_ _
+7 Q pppp_r
+6  _ _ _ n
+5 _B_ _ _ 
+4  _ _ _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  nbqk_ _
+7 r pppp_r
+6  _ _ _ n
+5 _B_ _ _ 
+4  _ _ _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  nbqk_ _
+7 r pBpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  nbqk_ _
+7 r pBpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  nbqk_ _
+7 r pBpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  nbqk_ _
+7 r pBpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n qk_ _
+7 r pbpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _p_
+3 P _ PP_ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n qk_ _
+7 r pbpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _P_
+3 P _ P _ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n qk_ _
+7 r p pp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _b_
+3 P _ P _ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n qk_ _
+7 r p pp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _b_
+3 P _ P _ 
+2  PP_ _PP
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n qk_ _
+7 r p pp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _bP
+3 P _ P _ 
+2  PP_ _P_
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n qk_ _
+7 r p pp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _bP
+3 P _ P _ 
+2  PP_ _P_
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n qk_ _
+7 _ p pp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _bP
+3 r _ P _ 
+2  PP_ _P_
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n qk_ _
+7 _ p pp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _bP
+3 P _ P _ 
+2  _P_ _P_
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n q _ _
+7 _ pkpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _bP
+3 P _ P _ 
+2  _P_ _P_
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n q _ _
+7 _ pkpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _bP
+3 P _ P _ 
+2  _P_ _P_
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n q _ _
+7 _ pkpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _bP
+3 P _ P _ 
+2  _P_ _P_
+1 RN_ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+8  n q _ _
+7 _ pkpp_r
+6  _ _ _ n
+5 _ _ _ _ 
+4  _ _ _bP
+3 P N P _ 
+2  _P_ _P_
+1 R _ K NR
+
+  abcdefgh
+game, move, setup, resign: 
+game, move, setup, resign: 
+select +, -, = or done: 
+8 rnbqkbnr
+7 ppp pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbq bnr
+7 ppp pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 rnbq bnr
+7 ppp pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq bnr
+7 ppp pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq bnr
+7 _pp pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq bnr
+7 _pp pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKB_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq bnr
+7 _pp pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RN_QKB_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq bnr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RN_QKB_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq bnr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPP_
+1 RN_QKB_R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq bnr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPP_
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq bnr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPP_P_
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq _nr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPP_P_
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq _nr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PPP_P_
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq _nr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _P_
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bq _nr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _P_
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_b_ _nr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _P_
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _nr
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _P_
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _P_
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 RN_QK _R
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _pp pppp
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 RN_QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _pp ppp 
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 RN_QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _pp ppp 
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 R _QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _p_ ppp 
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 R _QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _p_ ppP 
+6  _ _ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 R _QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _p_ ppP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 R _QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _p_ ppP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 _ _QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _ _ ppP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 _ _QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _ _ ppP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PP _ _
+1 _ _QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _ _ ppP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PP _ _
+1 _ _QK _ 
+
+  abcdefgh
+select +, -, = or done: 
+8 r_ _ _n_
+7 _ _ ppP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PP _ _
+1 _ _ K _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _n_
+7 _ _ ppP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PP _ _
+1 _ _ K _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _n_
+7 _ _ ppP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PP _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _n_
+7 _ _ _pP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PP _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _pP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PP _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _pP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _pP 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _k
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ _ P 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _k
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ P 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _k
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _Q_
+7 _ _ _ _ 
+6  _K_ _ _
+5 _ P _ _b
+4  _ _ _ _
+3 _ _ _ _k
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _Q_
+7 _ _ _ _ 
+6  _K_ _b_
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _k
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _Q_
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _k
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _Q_
+5 _ P _ _ 
+4  _ _ _ k
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _Q_
+5 _ P _ _ 
+4  _ _ _ k
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _Q_
+5 _ P _ _ 
+4  _ _ _ k
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _Q_
+5 _ P _ _ 
+4  _ _ _ k
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _Q_
+5 _ P _ _ 
+4  _ _ _ k
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _Q_
+5 _ P _ _ 
+4  _ _ _ k
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _Q_
+5 _ P _ _ 
+4  _ _ _ k
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _Q_
+7 _ _ _ _ 
+6  _K_ _ _
+5 _ P _ _ 
+4  _ _ _ k
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _Q_
+7 _ _ _ _ 
+6  _K_ _ _
+5 _ P _ _k
+4  _ _ _ _
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _ _
+5 _ P _ _k
+4  _ _ _ _
+3 _ _ _ _ 
+2  _P_ _Q_
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _K_ _ k
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _P_ _Q_
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  K _ _ k
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _P_ _Q_
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _k
+6  K _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _P_ _Q_
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _k
+6  K _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _P_ _Q_
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ Qk
+6  K _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ k 
+6  K _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _P_ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ k 
+6  K _ _ _
+5 _ P _ _ 
+4  _ _ _ _
+3 _ P _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  K _ _k_
+5 _ P _ _ 
+4  _ _ _ _
+3 _ P _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  K _ _k_
+5 _ P _ _ 
+4  _P_ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  K _ _ _
+5 _ P _k_ 
+4  _P_ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  KP_ _ _
+5 _ _ _k_ 
+4  _P_ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  KP_ _ _
+5 _ _ k _ 
+4  _P_ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _ _
+5 _ K k _ 
+4  _P_ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _ _
+5 _ K k _ 
+4  _P_ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _ _
+5 _ K k _ 
+4  _P_ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _ _
+5 _ K _k_ 
+4  _P_ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _ _
+5 _ K _k_ 
+4  _P_ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _ _
+5 _ _ _k_ 
+4  _PK _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ k _
+5 _ _ _ _ 
+4  _PK _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ k _
+5 _ _ _ _ 
+4  _PK _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ k _
+5 _ _ _ _ 
+4  _PK _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ k _
+5 _ _ _ _ 
+4  _PK _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ k _
+5 _ P _ _ 
+4  _ K _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ k _
+5 _ P _ _ 
+4  _ K _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _ _
+5 _ P _ k 
+4  _ K _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _ _
+5 _ P _ k 
+4  _ _K_ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _k_
+5 _ P _ _ 
+4  _ _K_ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+8  _ _ _ _
+7 _ _ _ _ 
+6  _P_ _k_
+5 _ P _ _ 
+4  _ _ _ _
+3 _ _ K _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+game, move, setup, resign: 
+select +, -, = or done: 
+8 r_bqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8 r_bqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PPPPPP
+1 R BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _bqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 P_PPPPPP
+1 R BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _bqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PPPPPP
+1 R BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _bqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PPPPP
+1 R BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _bqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PPPPP
+1 R BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _bqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PQPPP
+1 R BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _bqkbnr
+7 ppppp pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PQPPP
+1 R BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 ppppp pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PQPPP
+1 R BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _pppp pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PQPPP
+1 R BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _pppp pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PQPPP
+1 _ BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _pppp pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _QPPP
+1 _ BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _pp p pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _QPPP
+1 _ BQKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _pp p pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _QPPP
+1 _ _QKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _ p p pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _QPPP
+1 _ _QKBNR
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _ p p pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _QPPP
+1 _ _QKBN 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _ _ p pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _QPPP
+1 _ _QKBN 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _ _ p pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPPP
+1 _ _QKBN 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbnr
+7 _ _ p pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPPP
+1 _ _Q_BN 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbn_
+7 _ _ p pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPPP
+1 _ _Q_BN 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbn_
+7 _ _ p pp
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPPP
+1 _ _ _BN 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbn_
+7 _ _ p _p
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPPP
+1 _ _ _BN 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbn_
+7 _ _ p _p
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPPP
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbn_
+7 _ _ p _ 
+6  _ _ _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPPP
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_kbn_
+7 _ _ p _ 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPPP
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_ bn_
+7 _ _ p _ 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPPP
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_ bn_
+7 _ _ p _ 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPBP
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_ bn_
+7 _ _ p K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPBP
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_ _n_
+7 _ _ p K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPBP
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_ _n_
+7 _ _ p K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQPB_
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_ _n_
+7 _ _ p K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQ_B_
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _b_ _ _
+7 _ _ p K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQ_B_
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ _ _
+7 _ _ p K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQ_B_
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ N _
+7 _ _ p K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQ_B_
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ N _
+7 _ _ _ K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQ_B_
+1 _ _ _B_ 
+
+  abcdefgh
+select +, -, = or done: 
+8  _ _ N _
+7 _ _ _ K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQ_B_
+1 _ _ _ _ 
+
+  abcdefgh
+select +, -, = or done: 
+game, move, setup, resign: 
+8  _ _ N _
+7 _ _ _ K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQ_B_
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+command not found
+game, move, setup, resign: 
+8  _ _ N _
+7 _ _ _ K 
+6  _ k _ _
+5 _ r _Q_ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ NQ_B_
+1 _ _ _ _ 
+
+  abcdefgh
+game, move, setup, resign: 
+White won!
+Summary
+White: 5 Black: 1
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+game, move, setup, resign: 

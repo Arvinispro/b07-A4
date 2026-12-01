@@ -1,17 +1,27 @@
 #include "Computer.h"
-#include <vector>
-Computer::Computer(Subject *sys, int level){ // set validate in the obse
-  //construct
-//  subject->attach(this);
-} 
-Computer::~Computer(){
-  // subject->detach(this);
+#include "ComputerMove.h"
+#include <iostream>
+#include <stdexcept>
 
-  //destruct
+Computer::Computer(Subject *sys, const Validate &validate, int level)
+    : Subject({}), sys{sys}, validate{validate}, level{level} {
+    if (sys) sys->attach(this);
 }
-void Computer::notify(){ // be called by system to make move
-  //make move
-} 
-std::vector<Point> &Computer::getState(){ // query the move made by bot
-  // return <lastPiece, lastMove>;
-} 
+
+Computer::~Computer() {
+    if (sys) sys->detach(this);
+}
+
+void Computer::notify() {
+    try {
+        LegalMove choice = chess::chooseComputerMove(validate, whiteTurn, level, random);
+        move = {{choice.from, choice.to}, {}};
+        if (choice.promotion != 'z') move.promote = choice.promotion;
+    } catch (const std::logic_error &error) {
+        std::cerr << error.what() << std::endl;
+        move = {};
+    }
+    notifyObservers();
+}
+
+moveNode Computer::getState() { return move; }

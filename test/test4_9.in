@@ -1,0 +1,62 @@
+game human human
+move e2 e4
+setup
+= white
+done
+move d2 d4
+move e7 e5
+move d7 d5
+resign
+game human human
+move e2 e4
+setup
+- d8
+done
+move e7 e5
+move d1 h5
+move d8 e7
+move e8 e7
+resign
+game human human
+move e2 e4
+setup
+- e8
+done
+move e7 e5
++ k e8
+done
+move e7 e5
+resign
+game human human
+move e2 e4
+setup
++ p d4
+done
+move d4 e3
+resign
+game human human
+move e2 e4
+move e7 e5
+move e1 e2
+move e8 e7
+move e2 e1
+move e7 e8
+setup
+- f1
+- g1
+done
+move e1 g1
+move e1 f1
+resign
+game human human
+move e2 e4
+setup
++ Q h5
++ B c4
+done
+move a7 a6
+move h5 f7
+game human human
+move e7 e5
+move e2 e4
+resign
