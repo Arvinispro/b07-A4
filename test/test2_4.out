@@ -377,9 +377,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-White won!
-Summary
-White: 1 Black: 0
+Checkmate! White wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -758,9 +756,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-White won!
-Summary
-White: 2 Black: 0
+Checkmate! White wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -1150,9 +1146,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-Black won!
-Summary
-White: 2 Black: 1
+Checkmate! Black wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -1542,6 +1536,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White is in check.
 8  r _ _ _
 7 _ _ _ _k
 6  _ _ _ _
@@ -1564,9 +1559,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-Black won!
-Summary
-White: 2 Black: 2
+Checkmate! Black wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -1967,9 +1960,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-White won!
-Summary
-White: 3 Black: 2
+Checkmate! White wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -2359,9 +2350,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-Black won!
-Summary
-White: 3 Black: 3
+Checkmate! Black wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -2762,9 +2751,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-White won!
-Summary
-White: 4 Black: 3
+Checkmate! White wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -3154,9 +3141,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-White won!
-Summary
-White: 5 Black: 3
+Checkmate! White wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -3546,6 +3531,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black is in check.
 8  _ _ _ k
 7 _ _ _ _ 
 6  _ _ _K_
@@ -3568,9 +3554,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-White won!
-Summary
-White: 6 Black: 3
+Checkmate! White wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -3960,6 +3944,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White is in check.
 8  _ _ _ k
 7 _ _ _ _ 
 6  _ _ _ _
@@ -3982,9 +3967,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-Black won!
-Summary
-White: 6 Black: 4
+Checkmate! Black wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -4374,9 +4357,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-White won!
-Summary
-White: 7 Black: 4
+Checkmate! White wins!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -4388,3 +4369,6 @@ White: 7 Black: 4
 
   abcdefgh
 game, move, setup, resign: 
+Final Score:
+White: 7
+Black: 4

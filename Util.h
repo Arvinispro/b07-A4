@@ -4,9 +4,9 @@
 #include <vector>
 #include <optional>
 
-extern std::vector<std::vector<char>> game; //an 8*8 chess board, called game b/c of overlapping name with 'board'
+// extern std::vector<std::vector<char>> game; //an 8*8 chess board, called game b/c of overlapping name with 'board'
 inline bool gameReady=false, whiteTurn=true;
-inline double whiteScore=0, blackScore=0;
+// inline double whiteScore=0, blackScore=0;
 inline bool whiteComp=false, blackComp=false;
 struct Point{
   int row;

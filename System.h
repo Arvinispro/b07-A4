@@ -11,13 +11,14 @@ class System: public Subject, public Observer{
   Validate *validate; //subject
   std::vector<Point> move;
   std::optional<char> promote;
+  double whiteScore=0, blackScore=0;
+  bool extraFeature;
 
   bool validateGame();
-  auto resetGame();
-  void gameSummary();
+  void resetGame();
   public:
   
-    System(Validate *validate);
+    System(Validate *validate, const bool extraFeature);
     ~System() override;
     moveNode getState() override; //might NOT be needed b/c system only notify white or black, but MUST be kept due to purely virtual
     void notify() override; // get notified by validator to check game status, if game ends, must set gameReady back to false
@@ -31,6 +32,10 @@ class System: public Subject, public Observer{
     void resign(); //set gameReady=false
     void equal(std::string &colour); // set up the colour
     void finishSetup(); //Validate the final board in setup mode
+    // void gameSummary();
+
+    double getWhiteScore(){return whiteScore;};
+    double getBlackScore(){return blackScore;};
 
 
 };

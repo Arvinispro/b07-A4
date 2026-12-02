@@ -54,6 +54,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
 8 rnbqkbnr
 7 pppppppp
@@ -110,6 +111,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
 8 rnbqkbnr
 7 pppppppp
@@ -210,6 +212,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
 8 rnbqkbnr
 7 pppppppp
@@ -266,6 +269,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
 8 rnbqkbnr
 7 pppppppp
@@ -306,6 +310,7 @@ to:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -707,6 +712,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black is in check.
 8 Q_ _k_ _
 7 _ _ _ _ 
 6  _ _ _ _
@@ -729,4 +735,8 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
+Final Score:
+White: 0
+Black: 6

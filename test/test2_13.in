@@ -36,6 +36,46 @@ setup
 + q f2
 = white
 done
+game human human
+move h1 g1
+resign
+setup
+- a1
+- a2
+- a7
+- a8
+- b1
+- b2
+- b7
+- b8
+- c1
+- c2
+- c7
+- c8
+- d1
+- d2
+- d7
+- d8
+- e1
+- e2
+- e7
+- e8
+- f1
+- f2
+- f7
+- f8
+- g1
+- g2
+- g7
+- g8
+- h1
+- h2
+- h7
+- h8
++ K h1
++ k g3
++ q f2
+= white
 - f2
 + q b5
 done
@@ -80,6 +120,46 @@ setup
 + Q f7
 = black
 done
+game human human
+move h8 g8
+resign
+setup
+- a1
+- a2
+- a7
+- a8
+- b1
+- b2
+- b7
+- b8
+- c1
+- c2
+- c7
+- c8
+- d1
+- d2
+- d7
+- d8
+- e1
+- e2
+- e7
+- e8
+- f1
+- f2
+- f7
+- f8
+- g1
+- g2
+- g7
+- g8
+- h1
+- h2
+- h7
+- h8
++ k h8
++ K g6
++ Q f7
+= black
 - f7
 + Q b4
 done
@@ -128,6 +208,50 @@ setup
 + p h3
 = white
 done
+game human human
+move h2 h3
+resign
+setup
+- a1
+- a2
+- a7
+- a8
+- b1
+- b2
+- b7
+- b8
+- c1
+- c2
+- c7
+- c8
+- d1
+- d2
+- d7
+- d8
+- e1
+- e2
+- e7
+- e8
+- f1
+- f2
+- f7
+- f8
+- g1
+- g2
+- g7
+- g8
+- h1
+- h2
+- h7
+- h8
++ K a1
++ N a2
++ r a8
++ r b8
++ k e8
++ P h2
++ p h3
+= white
 - h3
 done
 game human human
@@ -171,6 +295,46 @@ setup
 + Q g6
 = white
 done
+game human human
+move f7 e7
+resign
+setup
+- a1
+- a2
+- a7
+- a8
+- b1
+- b2
+- b7
+- b8
+- c1
+- c2
+- c7
+- c8
+- d1
+- d2
+- d7
+- d8
+- e1
+- e2
+- e7
+- e8
+- f1
+- f2
+- f7
+- f8
+- g1
+- g2
+- g7
+- g8
+- h1
+- h2
+- h7
+- h8
++ k h8
++ K f7
++ Q g6
+= white
 - g6
 + Q c1
 done
@@ -220,6 +384,51 @@ done
 - d6
 + k c8
 done
+game human human
+move h1 g1
+resign
+setup
+- a1
+- a2
+- a7
+- a8
+- b1
+- b2
+- b7
+- b8
+- c1
+- c2
+- c7
+- c8
+- d1
+- d2
+- d7
+- d8
+- e1
+- e2
+- e7
+- e8
+- f1
+- f2
+- f7
+- f8
+- g1
+- g2
+- g7
+- g8
+- h1
+- h2
+- h7
+- h8
++ K h1
++ P e5
++ k d6
++ p e6
++ q f2
+= white
+done
+- d6
++ k c8
 - f2
 + q a2
 done

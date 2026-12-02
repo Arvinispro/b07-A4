@@ -72,7 +72,7 @@ optional<char> promotion(string &dummy){
   return promote;
 }
 // Zero denotes a human player. Computer levels use the command syntax [1] to [4].
-optional<int> readPlayerLevel(const string &player) {
+optional<int> readPlayerLevel(const string &player, bool extraFeature) {
   if (player == "human") return 0;
   if (player != "computer") {
     cerr << "Please input either 'human' or 'computer [level]'" << endl;
@@ -81,12 +81,22 @@ optional<int> readPlayerLevel(const string &player) {
 
   string level;
   if (!(cin >> level)) return nullopt;
-  if (level.size() == 3 && level.front() == '[' && level.back() == ']' &&
-      level[1] >= '1' && level[1] <= '4') {
-    return level[1] - '0';
+  if(extraFeature){
+    if (level.size() == 3 && level.front() == '[' && level.back() == ']' &&
+        level[1] >= '1' && level[1] <= '4') {
+      return level[1] - '0';
+    }
+    cerr << "please input 'computer [level]', level can be 1, 2, 3, or 4" << endl;
+    return nullopt;
   }
-  cerr << "please input 'computer [level]', level can be 1, 2, 3, or 4" << endl;
-  return nullopt;
+  else{
+    if (level.size() == 3 && level.front() == '[' && level.back() == ']' &&
+        level[1] >= '1' && level[1] <= '3') {
+      return level[1] - '0';
+    }
+    cerr << "please input 'computer [level]', level can be 1, 2, or 3" << endl;
+    return nullopt;
+  }
 }
 
 unique_ptr<Subject> makePlayer(int level, System &sys, const Validate &validate) {
@@ -94,17 +104,22 @@ unique_ptr<Subject> makePlayer(int level, System &sys, const Validate &validate)
   return make_unique<Computer>(&sys, validate, level);
 }
 
-int main(){ // input check
+int main(int argc, char *argv[]){ // input check
+  bool extraFeature = false;
+  for (int i = 1; i < argc; ++i) {
+      std::string arg = argv[i];
+      if (arg == "-extras")  extraFeature=true;
+  }
   string command, player, dummy;
   optional<char> promote;
   vector<Point> move;
   bool ignoreBotCoordinates = false;
   Validate validate;
-  System sys{&validate};
+  System sys{&validate, extraFeature};
   Board board{&validate};
   validate.setBoard(&board);
   unique_ptr<Subject> whiteP=nullptr, blackP=nullptr; //with unique_ptr, the content will auto delete when refer to new stuff. whiteP and blackP are owned by main.
-  
+
   while (true) {
     cout << "game, move, setup, resign: " << endl;
     cin >> command;
@@ -115,17 +130,23 @@ int main(){ // input check
     }
 
     // Terminate the program if enter 'quit' or reach EOF.
-    if ( cin.fail() || command == "quit" || cin.eof()) break; //delete everything
+    if ( cin.fail() || command == "quit" || cin.eof()){
+      cout << "Final Score:" << endl << "White: " << sys.getWhiteScore() << endl << "Black: "<<sys.getBlackScore()<<endl;
+      return 0;
+    } //delete everything
 
     if(command == "game"){
       if (gameReady) continue;
       while (cin >> player && !cin.eof()) {
         // After a bad pair, accept either a fresh game command or just two players.
         if (player == "game") continue;
-        if (player == "quit") return 0;
-        optional<int> white = readPlayerLevel(player);
+        if (player == "quit") {
+          cout << "Final Score:" << endl << "White: " << sys.getWhiteScore() << endl << "Black: "<<sys.getBlackScore()<<endl;
+          return 0;
+        }
+        optional<int> white = readPlayerLevel(player, extraFeature);
         optional<int> black;
-        if (white && cin >> player && !cin.eof()) black = readPlayerLevel(player);
+        if (white && cin >> player && !cin.eof()) black = readPlayerLevel(player, extraFeature);
         if (!cin || cin.eof()) break;
         if (!white || !black) {
           cerr << "White Black: " << endl;
@@ -144,6 +165,7 @@ int main(){ // input check
     }
 
     else if (command == "setup"){
+      if(gameReady) continue; //can't access setup while game is running
       while(true){
         cout << "select +, -, = or done: " << endl;
         cin >> command;

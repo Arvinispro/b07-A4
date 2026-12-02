@@ -109,3 +109,22 @@ void Board::applyUnchecked(Point from, Point to, char promotion) {
   }
   put(to, piece);
 }
+
+void Board::resetGame(){
+  game = {
+/*8*/ {'r','n','b','q','k','b','n','r'},
+/*7*/ {'p','p','p','p','p','p','p','p'},
+/*6*/ {' ','_',' ','_',' ','_',' ','_'},
+/*5*/ {'_',' ','_',' ','_',' ','_',' '},
+/*4*/ {' ','_',' ','_',' ','_',' ','_'},
+/*3*/ {'_',' ','_',' ','_',' ','_',' '},
+/*2*/ {'P','P','P','P','P','P','P','P'},
+/*1*/ {'R','N','B','Q','K','B','N','R'}
+/*      a   b   c   d   e   f   g   h    */
+};
+
+}
+
+// const std::vector<std::vector<char>> &Board::getGame(){
+//   return game;
+// }
