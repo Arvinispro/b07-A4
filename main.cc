@@ -83,10 +83,10 @@ optional<int> readPlayerLevel(const string &player, bool extraFeature) {
   if (!(cin >> level)) return nullopt;
   if(extraFeature){
     if (level.size() == 3 && level.front() == '[' && level.back() == ']' &&
-        level[1] >= '1' && level[1] <= '4') {
+        level[1] >= '1' && level[1] <= '5') {
       return level[1] - '0';
     }
-    cerr << "please input 'computer [level]', level can be 1, 2, 3, or 4" << endl;
+    cerr << "please input 'computer [level]', level can be 1, 2, 3, 4, or 5" << endl;
     return nullopt;
   }
   else{
