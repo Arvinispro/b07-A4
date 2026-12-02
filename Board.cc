@@ -125,6 +125,6 @@ void Board::resetGame(){
 
 }
 
-auto &Board::getGame(){
+const std::vector<std::vector<char>> &Board::getGame(){
   return game;
 }
