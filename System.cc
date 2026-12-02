@@ -100,22 +100,22 @@ auto System::resetGame(){
 /*      a   b   c   d   e   f   g   h    */
 };
 }
-void System::gameSummary(){
-  std::cout << "Summary" << std::endl;
-  std::cout << "White: " << whiteScore << " Black: " << blackScore<< std::endl;
+// void System::gameSummary(){
+//   std::cout << "Summary" << std::endl;
+//   std::cout << "White: " << whiteScore << " Black: " << blackScore<< std::endl;
 
-}
+// }
 void System::notify(){// get notified by validator to check game status, if game ends, must set gameReady back to false
   if(validate->isCheckmate(whiteTurn)){
     if(whiteTurn){
       ++blackScore;
-      std::cout << "Black won!" << std::endl;
+      std::cout << "Checkmate! Black wins!" << std::endl;
     }
     else{
       ++whiteScore;
-      std::cout << "White won!" << std::endl;
+      std::cout << "Checkmate! White wins!" << std::endl;
     }
-    gameSummary();
+    // gameSummary();
     game = resetGame();
     return;
   }
@@ -123,11 +123,15 @@ void System::notify(){// get notified by validator to check game status, if game
      validate->isThreefoldRepetition() || validate->insufficientMaterial()){
     whiteScore += 0.5;
     blackScore += 0.5;
-    std::cout << "Draw" << std::endl;
-    gameSummary();
+    std::cout << "Stalemate!" << std::endl;
+    // gameSummary();
     game = resetGame();
   }
+  if(validate->inCheck(whiteTurn)){
+    if(whiteTurn)  std::cout << "White is in check." << std::endl;
+    else  std::cout << "Black is in check." << std::endl;
 
+  }
 } 
 //(ie. if someone wins after the latest move, game is over)
 void System::gameStart(){ //start the game, make gameReady = true
@@ -140,12 +144,19 @@ void System::gameStart(){ //start the game, make gameReady = true
 
 } 
 void System::resign(){ //set gameReady=false
-  if(whiteTurn) ++blackScore; //white resigned
-  else ++whiteScore;
+  if(whiteTurn) {
+    ++blackScore; //white resigned
+    std::cout << "Black wins!"<<std::endl;
+  }
+  else {
+    ++whiteScore;
+    std::cout << "White wins!"<<std::endl;
+  }
   //resign
   game = resetGame();
   validate->resetRuleState(false);
 } 
+
 void System::equal(std::string &colour){ // set up the colour
   if(colour == "white") whiteTurn = true;
   if(colour == "black") whiteTurn = false;

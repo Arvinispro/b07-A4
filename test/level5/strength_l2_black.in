@@ -2414,8 +2414,3 @@ move
 move
 move
 resign
-game human human
-move f2 f3
-move e7 e5
-move g2 g4
-move d8 h4

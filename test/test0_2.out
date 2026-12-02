@@ -386,9 +386,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-Draw
-Summary
-White: 0.5 Black: 0.5
+Stalemate!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -864,6 +862,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -1274,6 +1273,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black is in check.
 8 R_ _ _k_
 7 _ _ _ _ 
 6  _ _ _ _
@@ -1307,6 +1307,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -1838,6 +1839,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -2303,6 +2305,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black is in check.
 8  _ _ _ _
 7 _Q_ _ k 
 6  _ _ _ _
@@ -2325,6 +2328,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -2757,6 +2761,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -3156,6 +3161,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -3588,6 +3594,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 game, move, setup, resign: 
@@ -3635,6 +3642,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -4067,6 +4075,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black is in check.
 8  _ R _k_
 7 _ _ _ _ 
 6  _ _ _ _
@@ -4100,4 +4109,8 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
+Final Score:
+White: 8.5
+Black: 1.5

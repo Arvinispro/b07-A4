@@ -15,7 +15,7 @@
 #   all       strength, speed, legal, cases, leak (info is not part of all).
 #
 # Case files in cases/: NAME.in and NAME.check. NAME.check is one line KIND|ARGUMENT|MIN[|RUNS]:
-#   contains|TEXT|MIN   a whole output line equals TEXT      (e.g. contains|White won!|100)
+#   contains|TEXT|MIN   a whole output line equals TEXT      (e.g. contains|Checkmate! White wins!|100)
 #   absent|TEXT|MIN     no output line equals TEXT
 #   equals|FILE|MIN     the whole output equals cases/FILE
 #   has|X|MIN           the last board printed has the piece letter X
@@ -49,10 +49,10 @@ fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# Each strength file ends with a Fool's mate between two humans: it prints a final
-# Summary that includes every earlier result, and it adds exactly 1 point to Black.
-final_scores() {  # prints "<white> <black>" from the last Summary line of $1
-    grep '^White: ' "$1" | tail -1 | awk '{print $2, $4}'
+# The program prints "Final Score:", "White: x" and "Black: y" when it terminates.
+final_scores() {  # prints "<white> <black>" from the final score of $1
+    awk '/^Final Score:$/ { getline w; getline b; split(w, a, " "); split(b, c, " "); s = a[2] " " c[2] }
+         END { print s }' "$1"
 }
 
 strength() {
@@ -65,10 +65,9 @@ strength() {
             "$exe" < "$f" > "$out" 2>&1
             read -r w b < <(final_scores "$out")
             if [ -z "${w:-}" ]; then
-                echo "level 5 vs level $k ($colour): no Summary line (is level 5 implemented?)"
+                echo "FAIL  level 5 vs level $k ($colour): no final score (did the program crash?)"
                 fail=1; continue 2
             fi
-            b=$(awk -v b="$b" 'BEGIN{print b-1}')   # remove the Fool's mate point
             if [ "$colour" = white ]; then
                 l5=$(awk -v a="$l5" -v w="$w" 'BEGIN{print a+w}')
                 opp=$(awk -v a="$opp" -v b="$b" 'BEGIN{print a+b}')
@@ -76,7 +75,7 @@ strength() {
                 l5=$(awk -v a="$l5" -v b="$b" 'BEGIN{print a+b}')
                 opp=$(awk -v a="$opp" -v w="$w" 'BEGIN{print a+w}')
             fi
-            summaries=$((summaries + $(grep -c '^Summary$' "$out") - 1))
+            summaries=$((summaries + $(grep -cE '^Checkmate! (White|Black) wins!$|^Stalemate!$' "$out")))
         done
         total=$(awk -v a="$l5" -v b="$opp" 'BEGIN{print a+b}')
         unfinished=$((2 * n - summaries))
@@ -169,8 +168,7 @@ info() {
             out="$tmp/info_$colour.out"
             run_once "$dir/info_vs_l${k}_${colour}.in" "$out"
             read -r w b < <(final_scores "$out")
-            if [ -z "${w:-}" ]; then echo "INFO  level 5 vs level $k ($colour): no Summary line"; continue 2; fi
-            b=$(awk -v b="$b" 'BEGIN{print b-1}')
+            if [ -z "${w:-}" ]; then echo "INFO  level 5 vs level $k ($colour): no final score"; continue 2; fi
             if [ "$colour" = white ]; then
                 l5=$(awk -v a="$l5" -v w="$w" 'BEGIN{print a+w}'); opp=$(awk -v a="$opp" -v b="$b" 'BEGIN{print a+b}')
             else

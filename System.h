@@ -11,11 +11,10 @@ class System: public Subject, public Observer{
   Validate *validate; //subject
   std::vector<Point> move;
   std::optional<char> promote;
-  int whiteScore=0, blackScore=0;
+  double whiteScore=0, blackScore=0;
 
   bool validateGame();
   auto resetGame();
-  void gameSummary();
   public:
   
     System(Validate *validate);
@@ -32,6 +31,10 @@ class System: public Subject, public Observer{
     void resign(); //set gameReady=false
     void equal(std::string &colour); // set up the colour
     void finishSetup(); //Validate the final board in setup mode
+    void gameSummary();
+
+    double getWhiteScore(){return whiteScore;};
+    double getBlackScore(){return blackScore;};
 
 
 };

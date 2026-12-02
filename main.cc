@@ -115,7 +115,10 @@ int main(){ // input check
     }
 
     // Terminate the program if enter 'quit' or reach EOF.
-    if ( cin.fail() || command == "quit" || cin.eof()) break; //delete everything
+    if ( cin.fail() || command == "quit" || cin.eof()){
+      cout << "Final Score:" << endl << "White: " << sys.getWhiteScore() << endl << "Black: "<<sys.getBlackScore()<<endl;
+      break;
+    } //delete everything
 
     if(command == "game"){
       if (gameReady) continue;

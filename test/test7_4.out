@@ -27,6 +27,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 Please input either 'human' or 'computer [level]'
 White Black: 
@@ -58,6 +59,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 please input 'computer [level]', level can be 1, 2, 3, or 4
 White Black: 
@@ -89,6 +91,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 please input 'computer [level]', level can be 1, 2, 3, or 4
 White Black: 
@@ -120,6 +123,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 please input 'computer [level]', level can be 1, 2, 3, or 4
 White Black: 
@@ -151,6 +155,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 Please input either 'human' or 'computer [level]'
 White Black: 
@@ -182,6 +187,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 Please input either 'human' or 'computer [level]'
 White Black: 
@@ -213,6 +219,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 please input 'computer [level]', level can be 1, 2, 3, or 4
 White Black: 
@@ -242,6 +249,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 8 rnbqkbnr
 7 pppppppp
@@ -265,6 +273,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 8 rnbqkbnr
 7 pppppppp
@@ -305,4 +314,8 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
+Final Score:
+White: 9
+Black: 1

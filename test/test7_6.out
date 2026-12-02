@@ -12,6 +12,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
 command not found
 game, move, setup, resign: 
@@ -37,6 +38,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 8 rnbqkbnr
 7 pppppppp
@@ -49,6 +51,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black wins!
 game, move, setup, resign: 
 game, move, setup, resign: 
 command not found
@@ -77,6 +80,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 command not found
 game, move, setup, resign: 
@@ -104,6 +108,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 8 rnbqkbnr
 7 pppppppp
@@ -127,6 +132,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 8 rnbqkbnr
 7 pppppppp
@@ -150,3 +156,6 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Final Score:
+White: 4
+Black: 2

@@ -10,12 +10,14 @@ What the outputs contain (from the current print statements):
 - The prompts `game, move, setup, resign: ` and `select +, -, = or done: ` are printed (each with a newline) before every top-level command, and once more at the end of input. The `=` command also prints `white or black?:` followed by a newline.
 - `from:` and `to:` (stderr) and `promote to(QRNB): ` appear only after an invalid or incomplete move; a normal `move e2 e4` reads both points directly. The `White(...)` and `Black(...)` prompts are no longer printed.
 - The board is printed once per `move` command (also for a rejected move), once at game start, and after every `+` and `-` in setup.
-- When a game ends by checkmate or stalemate the output is `White won!`, `Black won!` or `Draw`, then `Summary` and `White: x Black: y`, then the standard board. The board comes last because `System::notify` resets it before `Board::notify` draws.
-- `resign` prints nothing. `quit` and end of input print no final score.
-- A draw adds 0.5 to both scores. The scores print without a trailing `.0` (`1`, `0.5`, `1.5`), and the `Summary` line after a draw already includes that draw. The program needs `whiteScore` and `blackScore` (in `Util.h`) to be `double` and `+= 0.5` for each side in the two `Draw` branches of `System::notify` to match.
+- A checkmate prints `Checkmate! White wins!` or `Checkmate! Black wins!`. A stalemate, and every other automatic draw (fifty-move rule, threefold repetition, insufficient material), prints `Stalemate!`. The standard board follows, because `System::notify` resets it before `Board::notify` draws. No score is printed when a game ends.
+- After an accepted move that puts the side to move in check (but does not end the game), `White is in check.` or `Black is in check.` is printed before the board. A rejected move prints no check message.
+- `resign` during a game prints the winner: `White wins!` if Black resigned, `Black wins!` if White resigned. With no game running it prints nothing.
+- When the program terminates (end of input, or `quit`), it prints `Final Score:`, then `White: x`, then `Black: y`, after the last prompt.
+- A win (checkmate or resign) adds 1 to the winner. A draw adds 0.5 to both scores. The scores print without a trailing `.0` (`1`, `0.5`, `1.5`), so `whiteScore` and `blackScore` must be `double`.
 - `done` does not check for stalemate: a board where a side has no legal move is accepted. `done` is only rejected with `Current setup is invalid`.
 - `setup` is ignored while a game is running. It prints nothing but the next prompt, and the lines that follow (`+ K e1`, `= white`, `done`) are read as ordinary commands: each word prints `command not found`.
-- The draw rules are checked after every `move` command, also a rejected one. A game that starts with the side to move stalemated therefore ends in `Draw` on the first `move` line, even though that move is rejected.
+- The draw rules are checked after every `move` command, also a rejected one. A game that starts with the side to move stalemated therefore ends in `Stalemate!` on the first `move` line, even though that move is rejected.
 
 The nine bot fixtures have no stored reference output. A bot picks its move at random (level 1) or at random among its preferred moves (levels 2 to 4), so the board printed after a bot move cannot be fixed in advance. The exception is Test 6, where every bot turn has one best move. Any file that makes a bot move has no `.out`:
 
@@ -89,7 +91,7 @@ A new game with different player types starts right after each `resign`.
 | 9 | Empty `setup` then `done` (relies on the default board being valid) |
 | 10 | Second setup after a game, with `+` replacing a piece |
 
-Setup 1 (bare kings) ends its game with `Draw` (insufficient material) after the first `move`; the later `move` lines find no game.
+Setup 1 (bare kings) ends its game with `Stalemate!` (insufficient material) after the first `move`; the later `move` lines find no game.
 
 ### Test 0.3: Illegal setup
 
@@ -105,7 +107,7 @@ Each `done` is rejected until the last one. The rules checked: exactly one white
 | 13 to 18 | A missing or extra king together with a row-1/8 pawn or a check | one rule at a time |
 | 19 | All four rules violated at once | one rule at a time |
 
-The game that follows each repaired ladder is played on bare kings (or too little material to mate), so it ends with `Draw` after the first `move` in all 19 ladders.
+The game that follows each repaired ladder is played on bare kings (or too little material to mate), so it ends with `Stalemate!` after the first `move` in all 19 ladders.
 
 ### Test 0.4: Correct `+`
 
@@ -281,7 +283,7 @@ Unspecified: lines 19 to 20 (whether the arguments of `move` and `resign` are co
 
 ### Test 0.16: Automatic draw by insufficient material
 
-Each session is one setup and one game with a single move. The first 11 end with `Draw` right after that move (no `resign`). The last 10 must not draw, so they end with `resign`. The expected output comes from an independent model, not from the program.
+Each session is one setup and one game with a single move. The first 11 end with `Stalemate!` right after that move (no `resign`). The last 10 must not draw, so they end with `resign`. The expected output comes from an independent model, not from the program.
 
 | Sessions | Position after the move | Result |
 |---|---|---|
@@ -625,18 +627,18 @@ Blocks 1 to 5 each come as two sessions with the same board:
 
 | Lines | Block | What it tests | Result |
 |---|---|---|---|
-| 1 to 41 | 1a | White stalemated (K h1 vs black K g3 + Q f2), accepted as it stands | `Draw` on the first `move` (line 40) |
+| 1 to 41 | 1a | White stalemated (K h1 vs black K g3 + Q f2), accepted as it stands | `Stalemate!` on the first `move` (line 40) |
 | 42 to 84 | 1b | The same board repaired (`- f2`, `+ q b5`) before `done`, then played | none |
-| 85 to 125 | 2a | The mirror with black stalemated (`= black`) | `Draw` on the first `move` (line 124) |
+| 85 to 125 | 2a | The mirror with black stalemated (`= black`) | `Stalemate!` on the first `move` (line 124) |
 | 126 to 168 | 2b | The mirror repaired before `done` | none |
-| 169 to 213 | 3a | White stalemated by a pinned knight and a blocked pawn | `Draw` on the first `move` (line 212) |
+| 169 to 213 | 3a | White stalemated by a pinned knight and a blocked pawn | `Stalemate!` on the first `move` (line 212) |
 | 214 to 259 | 3b | `- h3` before `done`, so the pawn can move | none |
-| 260 to 300 | 4a | The non-moving side (black) stalemated while White (to move) has moves: `f7 e7` is accepted | `Draw` on that accepted move (line 299) |
+| 260 to 300 | 4a | The non-moving side (black) stalemated while White (to move) has moves: `f7 e7` is accepted | `Stalemate!` on that accepted move (line 299) |
 | 301 to 343 | 4b | The queen move that gives the other side a move, before `done` | none |
-| 344 to 389 | 5a | A king in check and the other side stalemated: the first `done` is rejected (`Current setup is invalid`), the check is removed, then `done` is accepted | `Draw` on the first `move` (line 388) |
+| 344 to 389 | 5a | A king in check and the other side stalemated: the first `done` is rejected (`Current setup is invalid`), the check is removed, then `done` is accepted | `Stalemate!` on the first `move` (line 388) |
 | 390 to 437 | 5b | The same, and the stalemate is also repaired before the second `done` | none |
 | 438 to 480 | 6 | The side to move has exactly one legal move (`h1 h2`); played, game continues | none |
-| 481 to 520 | 7 | The first move stalemates black (`f1 f7`) | `Draw` |
+| 481 to 520 | 7 | The first move stalemates black (`f1 f7`) | `Stalemate!` |
 | 521 to 560 | 8 | Mate in one (`a1 a8`) | White wins |
 | 561 to 603 | 9 | Only legal moves are the four a7 promotions (`move a7 a8 N`) | none |
 | 604 to 646 | 10 | Black mate in one (`e4 f2`, smothered, `= black`) | Black wins |
@@ -654,10 +656,10 @@ Blocks 1 to 5 each come as two sessions with the same board:
 
 ### Test 2.15: Other draw rules
 
-Eleven games end with `Draw`: four by insufficient material (lines 1 to 166), four by threefold repetition and three by the fifty-move rule (lines 252 to 1072). The two insufficient-material blocks that must not draw (lines 167 to 251) and the final `resign` end normally.
+Eleven games end with `Stalemate!`: four by insufficient material (lines 1 to 166), four by threefold repetition and three by the fifty-move rule (lines 252 to 1072). The two insufficient-material blocks that must not draw (lines 167 to 251) and the final `resign` end normally.
 
 The expected output assumes these rules:
-- **Automatic draw.** There is no claim command. The draw is announced right after the move that causes it, in the same way as a stalemate: `Draw`, `Summary`, the score line, then the standard board. A draw adds 0.5 to each side's score.
+- **Automatic draw.** There is no claim command. The draw is announced right after the move that causes it, in the same way as a stalemate: `Stalemate!`, then the standard board. A draw adds 0.5 to each side's score.
 - **Insufficient material.** The game is drawn when neither side can ever checkmate: K vs k, K+N vs k, K+B vs k, or K+B vs k+b with both bishops on the same square colour. Any pawn, rook or queen, two knights, or bishops on opposite colours keep the game going.
 - **Threefold repetition.** A position is the placement of the pieces, the side to move, the castling rights and the en passant square. The same position occurring a third time ends the game. The position at the start of the game counts as the first occurrence. Positions from earlier games do not count.
 - **Fifty-move rule.** 100 half-moves (50 by each side) with no pawn move and no capture end the game. The count restarts after a pawn move or a capture.
@@ -878,9 +880,9 @@ Each of the two boards has a side to move with no legal move. The stale en passa
 | Lines | What it tests |
 |---|---|
 | 1 to 3 | A game with only `e2 e4`, then `resign`. The en passant square e3 is left behind. |
-| 4 to 47 | Board 1 as it stands: Black (to move) has king h8 boxed in by a queen on g6, pawn d4 blocked by a pawn on d3, with a white pawn on e4 beside it. `done` is accepted and the first `move` (`d4 e3`, no en passant) is rejected with `Draw` (line 46). |
+| 4 to 47 | Board 1 as it stands: Black (to move) has king h8 boxed in by a queen on g6, pawn d4 blocked by a pawn on d3, with a white pawn on e4 beside it. `done` is accepted and the first `move` (`d4 e3`, no en passant) is rejected with `Stalemate!` (line 46). |
 | 48 to 97 | The same prelude, then board 1 with `- d3` before `done`. Game: `d4 e3` (en passant, rejected), `d4 d3`, `a1 b1`, `resign`. |
-| 98 to 145 | A game `e2 e4`, `d7 d5`, `resign` leaves d6 behind. Board 2 as it stands: White (to move) has king h1 boxed in by a queen on g3 and pawn e5 blocked by e6, with a black pawn on d5. `done` is accepted, and `e5 d6` is rejected with `Draw` (line 144). |
+| 98 to 145 | A game `e2 e4`, `d7 d5`, `resign` leaves d6 behind. Board 2 as it stands: White (to move) has king h1 boxed in by a queen on g3 and pawn e5 blocked by e6, with a black pawn on d5. `done` is accepted, and `e5 d6` is rejected with `Stalemate!` (line 144). |
 | 146 to 196 | The same prelude, then board 2 with `- e6` before `done`. Game: `e5 d6` (rejected), `e5 e6`, `a8 b8`, `resign`. |
 
 ### Test 4.2: State carried from one game or setup to the next
@@ -1070,7 +1072,7 @@ How the files were made:
 
 Test 5.2, 5.4, 5.6 and 5.8 repeat 5.1, 5.3, 5.5 and 5.7 with colours swapped; use the same line ranges.
 
-In 5.7 the mate and stalemate cases end the game by the castle. The output is `White won!` or `Draw` (and, in the mirrored file, `Black won!` or `Draw`), then `Summary` and the score, then the standard board. Each file has 4 wins and 4 draws.
+In 5.7 the mate and stalemate cases end the game by the castle. The output is `Checkmate! White wins!` or `Stalemate!` (and, in the mirrored file, `Checkmate! Black wins!` or `Stalemate!`), then the standard board. Each file has 4 wins and 4 draws.
 
 ### Test 5.9: Real games and carry-over
 
@@ -1138,7 +1140,7 @@ How the files were made:
 
 ### Test 6.1 and 6.2: Mate in one
 
-Each block is `setup`, `done`, `game`, one bot `move`, and the game ends at once (`White won!` or `Black won!` with `Summary` and the scores). 6.2 has the same line ranges. The positions mix three kinds: pieces placed near an edge king, free-form piece soups, and positions with a pawn on the seventh rank where the winning move is a promotion.
+Each block is `setup`, `done`, `game`, one bot `move`, and the game ends at once (`Checkmate! White wins!` or `Checkmate! Black wins!`). 6.2 has the same line ranges. The positions mix three kinds: pieces placed near an edge king, free-form piece soups, and positions with a pawn on the seventh rank where the winning move is a promotion.
 
 | Lines | What it tests |
 |---|---|
@@ -1321,7 +1323,7 @@ Each block sets up White king e1, Black king h8 and a White pawn on a7, then pla
 | 211 to 252 | `move a7 a8 RN` (two letters), then `move a7 a8 Q`, then `N` alone | `R` is read, the pawn becomes a rook; `N` is `command not found`; then as in the row above |
 | 253 to 293 | `move a7 a8` with the letter on the next line | The letter on the next line is read: the pawn becomes a rook |
 
-In the first four blocks the knight promotion leaves K+N vs k, so each of those games ends in `Draw` right after the promotion (insufficient material). The draw points are checked against python-chess. Everything else in the file records the current behaviour.
+In the first four blocks the knight promotion leaves K+N vs k, so each of those games ends in `Stalemate!` right after the promotion (insufficient material). The draw points are checked against python-chess. Everything else in the file records the current behaviour.
 
 ### Test 7.4: `game` with bad players
 
@@ -1386,7 +1388,7 @@ test/level5/check_level5.sh ./chess info         # score against level 4, never 
 | 8.5 | cases | Mate in two: the 10 positions of Tests 6.3 and 6.4 (bot move, scripted reply, bot move) | `cases/mate2_w01` to `mate2_b10` | The win appears in at least 60% of runs |
 | 8.6 | cases | Exactly one legal move (8 positions, both colours) | `cases/forced_01` to `forced_08` | The output equals the `.out` file in every run. The output cannot vary because only one move exists, so these cases have exact expected outputs |
 | 8.7 | cases | Special moves: positions where every mating move is a castle (2 kingside, 2 queenside), an en passant capture (2) or a promotion (2) | `cases/special_castle*`, `special_ep*`, `special_promo*` | The win appears in every run |
-| 8.8 | cases | Stalemate traps with K+Q vs k: 3 positions where a mate in one exists next to a stalemating move, 3 where a stalemating move exists and no mate in one | `cases/trap_mate*`, `trap_nodraw*` | `trap_mate`: the win in every run. `trap_nodraw`: no `Draw` line in every run |
+| 8.8 | cases | Stalemate traps with K+Q vs k: 3 positions where a mate in one exists next to a stalemating move, 3 where a stalemating move exists and no mate in one | `cases/trap_mate*`, `trap_nodraw*` | `trap_mate`: the win in every run. `trap_nodraw`: no `Stalemate!` line in every run |
 | 8.9 | cases | Tactics: a hanging black queen that White can capture for free (4), and a White queen attacked by a pawn that a scripted reply captures if the bot leaves it there (4) | `cases/free_*`, `cases/save_*` | `free`: the last board has no black queen in at least 90% of runs. `save`: the last board still has the white queen in at least 90% of runs |
 | 8.10 | cases | Endgame conversion: K+Q vs k and K+R vs k (2 positions each), level 5 against a random level 1 bot, 300 `move` lines | `cases/endgame_kq1` to `endgame_kr2` | The win appears in at least 80% of 3 runs (so in all 3) before the fifty-move rule draws |
 | 8.11 | leak | `valgrind --leak-check=full` on two short games (the tree must be freed after each move) | `leak.in` | No leak and no memory error. Skipped when valgrind is not installed (it usually is not on macOS) |
@@ -1394,9 +1396,9 @@ test/level5/check_level5.sh ./chess info         # score against level 4, never 
 
 How the files work:
 - **Whole games (8.1, 8.2, 8.3, 8.12):** each game is `game computer [5] computer [k]` (or the colours swapped), 300 bare `move` lines (150 per side) and `resign`. A game that ends by mate or a draw rule needs fewer moves, and the leftover `move` lines print `command not found`, which costs no time. The `resign` only matters for a game that is still running after 300 moves.
-- **Fool's mate at the end of the strength and info files:** `game human human`, then `f2 f3`, `e7 e5`, `g2 g4`, `d8 h4`. A game ended by `resign` prints nothing, so this prints a last `Summary` that includes every earlier result. It adds exactly 1 point to Black, which the checker subtracts. The two files of one opponent must add up to its number of games, or the checker reports an error and no result (for example when `computer [5]` was rejected).
+- **Scores:** the checker reads the `Final Score:` lines printed when the program ends, so games ended by `resign` are counted too. The two files of one opponent must add up to its number of games, or the checker reports an error and no result (for example when `computer [5]` was rejected). It counts the `Checkmate!` and `Stalemate!` lines to report how many games ended by `resign`.
 - **Speed measure:** the checker runs `speed.in` once, counts the boards printed (one per game start and one per bot move), subtracts one per game, and divides the run time by the number of bot moves. At most 3,000 bot moves are played, and a real run is shorter because games end earlier.
-- **Case files (8.4 to 8.10):** a case is `NAME.in` plus `NAME.check`, which holds one line `KIND|ARGUMENT|MIN` (and an optional number of runs). `contains` and `absent` test whole output lines (for example `White won!`), `equals` compares the whole output with `NAME.out`, and `has` and `nothas` look for a piece letter on the last board printed. MIN is the percentage of runs that must meet the condition. A run also fails on a non-zero exit status or after 300 seconds, which catches a hang. Edit the `.check` file of a case to change its rate.
+- **Case files (8.4 to 8.10):** a case is `NAME.in` plus `NAME.check`, which holds one line `KIND|ARGUMENT|MIN` (and an optional number of runs). `contains` and `absent` test whole output lines (for example `Checkmate! White wins!`), `equals` compares the whole output with `NAME.out`, and `has` and `nothas` look for a piece letter on the last board printed. MIN is the percentage of runs that must meet the condition. A run also fails on a non-zero exit status or after 300 seconds, which catches a hang. Edit the `.check` file of a case to change its rate.
 - **Where the positions come from:** mate in one and two are the existing level 4 positions with `[4]` changed to `[5]`. All other positions were found by a random search with python-chess and checked before saving: for the special-move cases every mating move had to be the castle, the en passant capture or a promotion, so no other move can win; for the forced cases exactly one legal move exists; for the traps the position contains a stalemating move; for `free` the queen is undefended and the capture is the only way to take it and leaves no recapture; for `save` only the pawn attacks the queen and the scripted capture is legal. Setups must also pass `done` (no side in check), so no position starts in check. Expected outputs of the forced cases come from the independent model.
 - **Dry run:** with the level 4 bot standing in for level 5, every case category passed except 8.10. Level 4 mated in 3 of 6 runs of one endgame position and drew by the fifty-move rule in the others, which is the kind of failure that test is meant to catch.
 - **Not included:** unit tests of the tree internals (child visit counts, backpropagation, the most-visited choice) and a test that a larger iteration budget beats a smaller one. The second needs a budget setting in the bot, such as a command-line argument, which does not exist yet.

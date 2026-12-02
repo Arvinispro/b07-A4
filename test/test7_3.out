@@ -397,9 +397,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-promote to(QRNB): promote to(QRNB): Draw
-Summary
-White: 0.5 Black: 0.5
+promote to(QRNB): promote to(QRNB): Stalemate!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -810,9 +808,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-promote to(QRNB): promote to(QRNB): Draw
-Summary
-White: 1 Black: 1
+promote to(QRNB): promote to(QRNB): Stalemate!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -1223,9 +1219,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-promote to(QRNB): promote to(QRNB): Draw
-Summary
-White: 1.5 Black: 1.5
+promote to(QRNB): promote to(QRNB): Stalemate!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -1636,9 +1630,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-promote to(QRNB): promote to(QRNB): Draw
-Summary
-White: 2 Black: 2
+promote to(QRNB): promote to(QRNB): Stalemate!
 8 rnbqkbnr
 7 pppppppp
 6  _ _ _ _
@@ -2049,6 +2041,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black is in check.
 8 Q_ _ _ k
 7 _ _ _ _ 
 6  _ _ _ _
@@ -2077,6 +2070,7 @@ command not found
 game, move, setup, resign: 
 command not found
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -2476,6 +2470,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black is in check.
 8 R_ _ _ k
 7 _ _ _ _ 
 6  _ _ _ _
@@ -2504,6 +2499,7 @@ command not found
 game, move, setup, resign: 
 command not found
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
 select +, -, = or done: 
 8 rnbqkbnr
@@ -2903,6 +2899,7 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+Black is in check.
 8 R_ _ _ k
 7 _ _ _ _ 
 6  _ _ _ _
@@ -2914,4 +2911,8 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
+White wins!
 game, move, setup, resign: 
+Final Score:
+White: 5
+Black: 2
