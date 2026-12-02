@@ -130,7 +130,7 @@ LegalMove randomMove(const std::vector<LegalMove> &moves, std::mt19937 &random) 
 
 // Level 5: Monte Carlo Tree Search
 constexpr int mctsIterations = 200;
-constexpr int rolloutPlies = 6;
+constexpr int rolloutPlies = 10;
 constexpr double rewardScale = 900.0; // Queen value
 
 struct MctsNode {
