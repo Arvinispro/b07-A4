@@ -146,7 +146,7 @@ int main(int argc, char *argv[]){ // input check
         }
         optional<int> white = readPlayerLevel(player, extraFeature);
         optional<int> black;
-        if (white && cin >> player && !cin.eof()) black = readPlayerLevel(player);
+        if (white && cin >> player && !cin.eof()) black = readPlayerLevel(player, extraFeature);
         if (!cin || cin.eof()) break;
         if (!white || !black) {
           cerr << "White Black: " << endl;
