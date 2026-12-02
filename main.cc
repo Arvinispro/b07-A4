@@ -241,8 +241,8 @@ int main(int argc, char *argv[]){ // input check
     else if (command == "move"){ //will keep going until a move is valid
       if(!sys.getGameReady()) continue;
 
-      if (whiteTurn ? whiteComp : blackComp) {
-        if (whiteTurn) sys.notifyWhite({});
+      if (validate.getTurn() ? whiteComp : blackComp) {
+        if (validate.getTurn()) sys.notifyWhite({});
         else sys.notifyBlack({});
         ignoreBotCoordinates = true;
         continue;
@@ -266,10 +266,10 @@ int main(int argc, char *argv[]){ // input check
       if (promotes) {
         promote = promotion(dummy);
         if (!promote) continue;
-        if (whiteTurn) sys.notifyWhite(move, promote);
+        if (validate.getTurn()) sys.notifyWhite(move, promote);
         else sys.notifyBlack(move, promote);
       } else {
-        if (whiteTurn) sys.notifyWhite(move);
+        if (validate.getTurn()) sys.notifyWhite(move);
         else sys.notifyBlack(move);
       }
     }
