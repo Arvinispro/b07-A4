@@ -14,7 +14,7 @@ Computer::~Computer() {
 
 void Computer::notify() {
     try {
-        LegalMove choice = chess::chooseComputerMove(validate, whiteTurn, level, random);
+        LegalMove choice = chess::chooseComputerMove(validate, validate.getTurn(), level, random);
         move = {{choice.from, choice.to}, {}};
         if (choice.promotion != 'z') move.promote = choice.promotion;
     } catch (const std::logic_error &error) {

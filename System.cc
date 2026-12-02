@@ -83,7 +83,8 @@ void System::notifyBlack(const std::vector<Point> move, const std::optional<char
 // }
 void System::resetGame(){
   observers.clear();
-  gameReady = false, whiteTurn = true;
+  gameReady = false;
+  validate->setTurn(true);
   whiteComp=false, blackComp=false;
   validate -> setPlayers(nullptr, nullptr);
   
@@ -106,8 +107,8 @@ void System::resetGame(){
 
 // }
 void System::notify(){// get notified by validator to check game status, if game ends, must set gameReady back to false
-  if(validate->isCheckmate(whiteTurn)){
-    if(whiteTurn){
+  if(validate->isCheckmate(validate->getTurn())){
+    if(validate->getTurn()){
       ++blackScore;
       std::cout << "Checkmate! Black wins!" << std::endl;
     }
@@ -121,7 +122,7 @@ void System::notify(){// get notified by validator to check game status, if game
     return;
   }
   if(extraFeature){
-    if(validate->isStalemate(whiteTurn) || validate->isFiftyMoveDraw() ||
+    if(validate->isStalemate(validate->getTurn()) || validate->isFiftyMoveDraw() ||
       validate->isThreefoldRepetition() || validate->insufficientMaterial()){
       whiteScore += 0.5;
       blackScore += 0.5;
@@ -133,7 +134,7 @@ void System::notify(){// get notified by validator to check game status, if game
     }
   }
   else{
-    if(validate->isStalemate(whiteTurn)){
+    if(validate->isStalemate(validate->getTurn())){
       whiteScore += 0.5;
       blackScore += 0.5;
       std::cout << "Stalemate!" << std::endl;
@@ -145,8 +146,8 @@ void System::notify(){// get notified by validator to check game status, if game
   }
   if(validate->getState().move.size()!=2) return;
 
-  if(validate->inCheck(whiteTurn)){
-    if(whiteTurn)  std::cout << "White is in check." << std::endl;
+  if(validate->inCheck(validate->getTurn())){
+    if(validate->getTurn())  std::cout << "White is in check." << std::endl;
     else  std::cout << "Black is in check." << std::endl;
 
   }
@@ -162,7 +163,7 @@ void System::gameStart(){ //start the game, make gameReady = true
 
 } 
 void System::resign(){ //set gameReady=false
-  if(whiteTurn) {
+  if(validate->getTurn()) {
     ++blackScore; //white resigned
     std::cout << "Black wins!"<<std::endl;
   }
@@ -177,8 +178,8 @@ void System::resign(){ //set gameReady=false
 } 
 
 void System::equal(std::string &colour){ // set up the colour
-  if(colour == "white") whiteTurn = true;
-  if(colour == "black") whiteTurn = false;
+  if(colour == "white")  validate->setTurn(true);
+  if(colour == "black") validate->setTurn(false);
 }
 void System::finishSetup(){
   //Validate the final board in setup mode

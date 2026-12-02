@@ -57,6 +57,7 @@ class Validate : public Subject, public Observer {
   moveNode state;
   ChessPosition::RuleState rules;
   int halfMoveCount = 0;
+  bool whiteTurn=true;
   std::map<std::string, int> positionHistory;
   std::string positionKey() const;
 
@@ -84,6 +85,8 @@ public:
   std::vector<LegalMove> legalMoves(bool white) const;
   void resetRuleState(bool standardGame = true);
   void resetGame();
+  bool getTurn() const {return whiteTurn;};
+  void setTurn(bool turn){whiteTurn=turn;};
 };
 
 #endif
