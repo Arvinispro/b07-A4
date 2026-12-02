@@ -262,8 +262,8 @@ LegalMove chooseComputerMove(const Validate &validate, bool white, int level, st
     const auto moves = position.legalMoves(white);
     if (moves.empty()) throw std::logic_error{"No legal moves"};
     if (level == 1) return randomMove(moves, random);
-    if (level == 5) return bestSearchMove(position, white, moves, random);
-    if (level == 4) return bestMctsMove(position, white, moves, random);
+    if (level == 4) return bestSearchMove(position, white, moves, random);
+    if (level == 5) return bestMctsMove(position, white, moves, random);
 
     std::vector<LegalMove> mates;
     std::vector<LegalMove> choices;
