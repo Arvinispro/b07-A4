@@ -32,7 +32,7 @@ class System: public Subject, public Observer{
     void resign(); //set gameReady=false
     void equal(std::string &colour); // set up the colour
     void finishSetup(); //Validate the final board in setup mode
-    void gameSummary();
+    // void gameSummary();
 
     double getWhiteScore(){return whiteScore;};
     double getBlackScore(){return blackScore;};
