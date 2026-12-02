@@ -136,7 +136,7 @@ bool Validate::isFiftyMoveDraw() const {
 bool Validate::insufficientMaterial() const {
   int wknightCount = 0, wbishopOnBlackCount = 0, wbishopOnWhiteCount = 0;
   int bknightCount = 0, bbishopOnBlackCount = 0, bbishopOnWhiteCount = 0;
-
+  auto game = board -> getGame();
   for(int i=0; i < 8; ++i){
     for(int j=0; j<8; ++j){
       if(game[i][j] == 'p' || game[i][j]=='P') return false;

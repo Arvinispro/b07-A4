@@ -124,3 +124,7 @@ void Board::resetGame(){
 };
 
 }
+
+auto &Board::getGame(){
+  return game;
+}

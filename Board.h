@@ -35,6 +35,7 @@ public:
   const std::vector<std::vector<char>> &position() const;
   void applyUnchecked(Point from, Point to, char promotion = 'z');
   void resetGame();
+  auto &getGame();
 };
 
 #endif
