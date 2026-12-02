@@ -126,7 +126,10 @@ void System::notify(){// get notified by validator to check game status, if game
     std::cout << "Stalemate!" << std::endl;
     // gameSummary();
     game = resetGame();
+    return;
   }
+  if(validate->getState().move.size()!=2) return;
+  
   if(validate->inCheck(whiteTurn)){
     if(whiteTurn)  std::cout << "White is in check." << std::endl;
     else  std::cout << "Black is in check." << std::endl;

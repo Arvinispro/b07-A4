@@ -117,7 +117,7 @@ int main(){ // input check
     // Terminate the program if enter 'quit' or reach EOF.
     if ( cin.fail() || command == "quit" || cin.eof()){
       cout << "Final Score:" << endl << "White: " << sys.getWhiteScore() << endl << "Black: "<<sys.getBlackScore()<<endl;
-      break;
+      return 0;
     } //delete everything
 
     if(command == "game"){
@@ -125,7 +125,10 @@ int main(){ // input check
       while (cin >> player && !cin.eof()) {
         // After a bad pair, accept either a fresh game command or just two players.
         if (player == "game") continue;
-        if (player == "quit") return 0;
+        if (player == "quit") {
+          cout << "Final Score:" << endl << "White: " << sys.getWhiteScore() << endl << "Black: "<<sys.getBlackScore()<<endl;
+          return 0;
+        }
         optional<int> white = readPlayerLevel(player);
         optional<int> black;
         if (white && cin >> player && !cin.eof()) black = readPlayerLevel(player);
