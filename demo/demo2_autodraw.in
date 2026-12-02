@@ -1,0 +1,188 @@
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ K e1
++ N d4
++ k e8
++ r c6
+done
+game human human
+move d4 c6
+game human human
+move g1 f3
+move g8 f6
+move f3 g1
+move f6 g8
+move g1 f3
+move g8 f6
+move f3 g1
+move f6 g8
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ K e1
++ R a1
++ k e8
++ r h8
+done
+game human human
+move a1 a7
+move h8 h7
+move e1 e2
+move h7 h4
+move a7 g7
+move e8 d8
+move e2 f1
+move d8 c8
+move g7 g1
+move c8 b8
+move f1 f2
+move h4 h7
+move f2 f3
+move b8 c7
+move g1 g2
+move c7 b7
+move f3 e4
+move h7 h3
+move e4 d5
+move h3 h2
+move g2 e2
+move b7 c8
+move e2 e1
+move c8 c7
+move e1 e6
+move c7 c8
+move d5 c6
+move c8 d8
+move e6 f6
+move d8 c8
+move f6 f1
+move h2 h1
+move c6 b5
+move c8 b7
+move f1 d1
+move b7 a8
+move d1 c1
+move a8 b7
+move c1 c3
+move h1 h2
+move c3 c8
+move h2 h8
+move c8 c5
+move h8 h3
+move c5 c6
+move h3 f3
+move c6 g6
+move b7 b8
+move b5 a4
+move f3 f7
+move a4 b3
+move f7 f5
+move g6 g2
+move f5 f4
+move g2 c2
+move f4 f6
+move c2 c5
+move f6 f8
+move c5 e5
+move f8 f5
+move e5 d5
+move f5 g5
+move d5 d1
+move g5 g1
+move d1 e1
+move g1 g8
+move e1 h1
+move g8 g2
+move b3 a4
+move b8 b7
+move h1 a1
+move g2 h2
+move a4 b4
+move h2 g2
+move b4 c3
+move g2 a2
+move a1 g1
+move b7 b8
+move c3 b4
+move a2 h2
+move g1 g5
+move h2 f2
+move b4 a3
+move f2 b2
+move g5 g3
+move b2 c2
+move g3 g6
+move b8 c7
+move g6 d6
+move c2 g2
+move d6 d1
+move c7 b7
+move a3 b4
+move g2 g7
+move d1 a1
+move g7 g1
+move a1 f1
+move b7 a7
+move f1 f3
+move g1 h1
