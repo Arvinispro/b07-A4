@@ -1364,27 +1364,39 @@ Each block opens `setup` on the standard board and ends with `game human human`,
 | 19 to 24 | Blank lines and tabs | Blank lines are skipped and tabs separate tokens: the move is played |
 | 25 to 29 | `quit` in the middle of a game: later lines are never read | The program stops at `quit`: `move e7 e5` and `resign` are never read |
 
-## Test 8: Level 5 bot (strength and speed)
+## Test 8: Level 5 bot (Monte Carlo tree search)
 
-These files are for the level 5 bot, which is not written yet, so `computer [5]` is rejected by the current program. They live in `test/level5/`, not in `test/`, because `run.sh` only reads the files directly in the folder it is given: they play hundreds of games and would make every `run.sh` run slow. Bot moves are random, so scores change from run to run and there are no `.out` files. The checker script decides pass or fail from the scores and the run time.
-
-Run it with:
+These files are for the level 5 bot, which is not written yet, so `computer [5]` is rejected by the current program. They live in `test/level5/`, not in `test/`, because `run.sh` only reads the files directly in the folder it is given, and these tests play hundreds of games. Bot moves are random, so scores change from run to run and most files have no `.out`. The script `check_level5.sh` decides pass or fail from the scores, the output and the run time.
 
 ```
-test/level5/check_level5.sh ./chess              # strength and speed
+test/level5/check_level5.sh ./chess              # strength, speed, legal, cases, leak
 test/level5/check_level5.sh ./chess strength
 test/level5/check_level5.sh ./chess speed 1.5    # fail above 1.5 seconds per bot move
+test/level5/check_level5.sh ./chess cases
+RUNS=10 test/level5/check_level5.sh ./chess cases   # repeat each case 10 times (default 5)
+test/level5/check_level5.sh ./chess info         # score against level 4, never fails
 ```
 
-| Test | What it tries | Files | Pass condition |
-|---|---|---|---|
-| 8.1 | Strength: 50 games in total, 16 against level 1, 16 against level 2 and 18 against level 3 (half with level 5 as White, half as Black) | `strength_l1_white.in`, `strength_l1_black.in`, `strength_l2_white.in`, `strength_l2_black.in`, `strength_l3_white.in`, `strength_l3_black.in` | For each opponent level, level 5 scores strictly more points than that opponent over the games against it (win = 1, draw = 0.5 each) |
-| 8.2 | Speed: 10 games of level 5 against level 5 | `speed.in` | The average time per bot move is at most the limit (default 2 seconds, set by the third argument) |
+| Test | Mode | What it tries | Files | Pass condition |
+|---|---|---|---|---|
+| 8.1 | strength | 50 games in total: 16 against level 1, 16 against level 2 and 18 against level 3 (half with level 5 as White, half as Black) | `strength_l1_white.in`, `strength_l1_black.in`, and the same for `l2`, `l3` | Against each opponent level, level 5 scores strictly more points than that opponent (win = 1, draw = 0.5 each) |
+| 8.2 | speed | 10 games of level 5 against level 5 | `speed.in` | Average time per bot move is at most the limit (default 2 seconds; the limit is my default, not a requirement) |
+| 8.3 | legal | 8 whole games: level 5 against level 1 (both colours) and level 5 against level 5 | `legal.in` | Exit status 0, no error message, and no board printed twice in a row (a rejected bot move prints the same board again) |
+| 8.4 | cases | Mate in one: the 14 positions of Tests 6.1 and 6.2 with `computer [5]` (White bot and the mirrored Black bot) | `cases/mate1_w01` to `mate1_b14` | The game ends in the right win in every run (100%). A failure on the mirrored file only is a sign of a perspective bug in backpropagation |
+| 8.5 | cases | Mate in two: the 10 positions of Tests 6.3 and 6.4 (bot move, scripted reply, bot move) | `cases/mate2_w01` to `mate2_b10` | The win appears in at least 60% of runs |
+| 8.6 | cases | Exactly one legal move (8 positions, both colours) | `cases/forced_01` to `forced_08` | The output equals the `.out` file in every run. The output cannot vary because only one move exists, so these cases have exact expected outputs |
+| 8.7 | cases | Special moves: positions where every mating move is a castle (2 kingside, 2 queenside), an en passant capture (2) or a promotion (2) | `cases/special_castle*`, `special_ep*`, `special_promo*` | The win appears in every run |
+| 8.8 | cases | Stalemate traps with K+Q vs k: 3 positions where a mate in one exists next to a stalemating move, 3 where a stalemating move exists and no mate in one | `cases/trap_mate*`, `trap_nodraw*` | `trap_mate`: the win in every run. `trap_nodraw`: no `Draw` line in every run |
+| 8.9 | cases | Tactics: a hanging black queen that White can capture for free (4), and a White queen attacked by a pawn that a scripted reply captures if the bot leaves it there (4) | `cases/free_*`, `cases/save_*` | `free`: the last board has no black queen in at least 90% of runs. `save`: the last board still has the white queen in at least 90% of runs |
+| 8.10 | cases | Endgame conversion: K+Q vs k and K+R vs k (2 positions each), level 5 against a random level 1 bot, 300 `move` lines | `cases/endgame_kq1` to `endgame_kr2` | The win appears in at least 80% of 3 runs (so in all 3) before the fifty-move rule draws |
+| 8.11 | leak | `valgrind --leak-check=full` on two short games (the tree must be freed after each move) | `leak.in` | No leak and no memory error. Skipped when valgrind is not installed (it usually is not on macOS) |
+| 8.12 | info | 20 games with level 5 as White and 20 as Black against the level 4 bot | `info_vs_l4_white.in`, `info_vs_l4_black.in` | None. It prints the scores. Plain MCTS often loses to alpha-beta, so this shows how far level 5 is behind or ahead |
 
 How the files work:
-- **Games:** each game is `game computer [5] computer [k]` (or the colours swapped), 300 bare `move` lines (150 per side) and `resign`. A game that ends by mate or a draw rule needs fewer moves, and the leftover `move` lines print `command not found`, which costs no time. The `resign` only matters for a game that is still running after 300 moves, and the checker reports how many games ended that way.
-- **Why separate colour files:** the program prints cumulative scores, so with one file per colour the last `White:`/`Black:` line gives level 5's total directly.
-- **Fool's mate at the end of each strength file:** `game human human`, then `f2 f3`, `e7 e5`, `g2 g4`, `d8 h4`. It prints a last `Summary` that includes every earlier result (a game ended by `resign` prints nothing) and adds exactly 1 point to Black, which the checker subtracts.
-- **Sanity check on the scores:** the two files of one opponent must add up to its number of games (16, 16 and 18 points). If they don't, for example because `computer [5]` was rejected, the test fails with an error and does not report a result.
-- **Speed measure:** the checker runs `speed.in` once, counts the boards printed (one per game start and one per bot move), subtracts one per game, and divides the run time by the number of bot moves. The pass limit of 2 seconds per move is a default I chose, not a requirement; change it with the third argument.
-- **Worst case:** `speed.in` allows at most 3,000 bot moves (10 games of 300 `move` lines). A real run is shorter because games end earlier.
+- **Whole games (8.1, 8.2, 8.3, 8.12):** each game is `game computer [5] computer [k]` (or the colours swapped), 300 bare `move` lines (150 per side) and `resign`. A game that ends by mate or a draw rule needs fewer moves, and the leftover `move` lines print `command not found`, which costs no time. The `resign` only matters for a game that is still running after 300 moves.
+- **Fool's mate at the end of the strength and info files:** `game human human`, then `f2 f3`, `e7 e5`, `g2 g4`, `d8 h4`. A game ended by `resign` prints nothing, so this prints a last `Summary` that includes every earlier result. It adds exactly 1 point to Black, which the checker subtracts. The two files of one opponent must add up to its number of games, or the checker reports an error and no result (for example when `computer [5]` was rejected).
+- **Speed measure:** the checker runs `speed.in` once, counts the boards printed (one per game start and one per bot move), subtracts one per game, and divides the run time by the number of bot moves. At most 3,000 bot moves are played, and a real run is shorter because games end earlier.
+- **Case files (8.4 to 8.10):** a case is `NAME.in` plus `NAME.check`, which holds one line `KIND|ARGUMENT|MIN` (and an optional number of runs). `contains` and `absent` test whole output lines (for example `White won!`), `equals` compares the whole output with `NAME.out`, and `has` and `nothas` look for a piece letter on the last board printed. MIN is the percentage of runs that must meet the condition. A run also fails on a non-zero exit status or after 300 seconds, which catches a hang. Edit the `.check` file of a case to change its rate.
+- **Where the positions come from:** mate in one and two are the existing level 4 positions with `[4]` changed to `[5]`. All other positions were found by a random search with python-chess and checked before saving: for the special-move cases every mating move had to be the castle, the en passant capture or a promotion, so no other move can win; for the forced cases exactly one legal move exists; for the traps the position contains a stalemating move; for `free` the queen is undefended and the capture is the only way to take it and leaves no recapture; for `save` only the pawn attacks the queen and the scripted capture is legal. Setups must also pass `done` (no side in check), so no position starts in check. Expected outputs of the forced cases come from the independent model.
+- **Dry run:** with the level 4 bot standing in for level 5, every case category passed except 8.10. Level 4 mated in 3 of 6 runs of one endgame position and drew by the fifty-move rule in the others, which is the kind of failure that test is meant to catch.
+- **Not included:** unit tests of the tree internals (child visit counts, backpropagation, the most-visited choice) and a test that a larger iteration budget beats a smaller one. The second needs a budget setting in the bot, such as a command-line argument, which does not exist yet.

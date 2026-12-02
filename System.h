@@ -11,6 +11,7 @@ class System: public Subject, public Observer{
   Validate *validate; //subject
   std::vector<Point> move;
   std::optional<char> promote;
+  int whiteScore=0, blackScore=0;
 
   bool validateGame();
   auto resetGame();
