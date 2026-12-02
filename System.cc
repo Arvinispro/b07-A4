@@ -10,7 +10,7 @@
   2. Check the game state when a move is applied
   3. Initialize the game by constructing white, black, validate, and board*/
 
-System::System(Validate *val): Subject({}), validate{val}{
+System::System(Validate *val, const bool extraFeature): Subject({}), validate{val}, extraFeature{extraFeature}{
   //construct
   if(validate) validate->attach(this);
 }
@@ -120,15 +120,28 @@ void System::notify(){// get notified by validator to check game status, if game
     validate -> resetGame();
     return;
   }
-  if(validate->isStalemate(whiteTurn) || validate->isFiftyMoveDraw() ||
-     validate->isThreefoldRepetition() || validate->insufficientMaterial()){
-    whiteScore += 0.5;
-    blackScore += 0.5;
-    std::cout << "Stalemate!" << std::endl;
-    // gameSummary();
-    resetGame();
-    validate -> resetGame();
-    return;
+  if(extraFeature){
+    if(validate->isStalemate(whiteTurn) || validate->isFiftyMoveDraw() ||
+      validate->isThreefoldRepetition() || validate->insufficientMaterial()){
+      whiteScore += 0.5;
+      blackScore += 0.5;
+      std::cout << "Stalemate!" << std::endl;
+      // gameSummary();
+      resetGame();
+      validate -> resetGame();
+      return;
+    }
+  }
+  else{
+    if(validate->isStalemate(whiteTurn)){
+      whiteScore += 0.5;
+      blackScore += 0.5;
+      std::cout << "Stalemate!" << std::endl;
+      // gameSummary();
+      resetGame();
+      validate -> resetGame();
+      return;
+    }
   }
   if(validate->getState().move.size()!=2) return;
 

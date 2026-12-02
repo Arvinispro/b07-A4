@@ -12,12 +12,13 @@ class System: public Subject, public Observer{
   std::vector<Point> move;
   std::optional<char> promote;
   double whiteScore=0, blackScore=0;
+  bool extraFeature;
 
   bool validateGame();
   void resetGame();
   public:
   
-    System(Validate *validate);
+    System(Validate *validate, const bool extraFeature);
     ~System() override;
     moveNode getState() override; //might NOT be needed b/c system only notify white or black, but MUST be kept due to purely virtual
     void notify() override; // get notified by validator to check game status, if game ends, must set gameReady back to false
