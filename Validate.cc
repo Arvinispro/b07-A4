@@ -250,3 +250,8 @@ vector<Point> Validate::legalTargets(Point from) const {
 }
 
 vector<LegalMove> Validate::legalMoves(bool white) const { return position().legalMoves(white); }
+
+
+void Validate::resetGame(){
+  if(board) board -> resetGame();
+}

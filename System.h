@@ -14,7 +14,7 @@ class System: public Subject, public Observer{
   double whiteScore=0, blackScore=0;
 
   bool validateGame();
-  auto resetGame();
+  void resetGame();
   public:
   
     System(Validate *validate);
