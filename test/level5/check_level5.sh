@@ -26,6 +26,8 @@
 #
 # Bot moves are random, so scores change from run to run and there is no .out for whole games.
 # This folder is not run by run.sh (run.sh does not look in subfolders).
+# The program is started with $FLAGS (default -extras, needed for levels 4 and 5).
+# Use FLAGS= to run without it.
 
 set -uo pipefail
 
@@ -34,6 +36,7 @@ exe="${1:-}"
 mode="${2:-all}"
 limit="${3:-2}"
 RUNS="${RUNS:-5}"
+FLAGS="${FLAGS--extras}"   # levels 4 and 5 and the extra draw rules need -extras
 RUN_SECONDS="${RUN_SECONDS:-300}"
 # games per file (one file per colour) for each opponent level
 games_per_file_1=8
@@ -62,7 +65,7 @@ strength() {
         for colour in white black; do
             f="$dir/strength_l${k}_${colour}.in"
             out="$tmp/l${k}_${colour}.out"
-            "$exe" < "$f" > "$out" 2>&1
+            "$exe" $FLAGS < "$f" > "$out" 2>&1
             read -r w b < <(final_scores "$out")
             if [ -z "${w:-}" ]; then
                 echo "FAIL  level 5 vs level $k ($colour): no final score (did the program crash?)"
@@ -95,7 +98,7 @@ strength() {
 speed() {
     out="$tmp/speed.out"
     TIMEFORMAT=%R
-    secs=$( { time "$exe" < "$dir/speed.in" > "$out" 2>&1; } 2>&1 )
+    secs=$( { time "$exe" $FLAGS < "$dir/speed.in" > "$out" 2>&1; } 2>&1 )
     boards=$(grep -c '^  abcdefgh$' "$out")
     games=$(grep -c '^game computer' "$dir/speed.in")
     moves=$((boards - games))          # one board at each game start, one per bot move
@@ -116,9 +119,9 @@ speed() {
 # run one input with a time limit; sets rc and leaves the output in $2
 run_once() {
     if command -v perl > /dev/null 2>&1; then
-        perl -e 'alarm shift; exec @ARGV' "$RUN_SECONDS" "$exe" < "$1" > "$2" 2>&1
+        perl -e 'alarm shift; exec @ARGV' "$RUN_SECONDS" "$exe" $FLAGS < "$1" > "$2" 2>&1
     else
-        "$exe" < "$1" > "$2" 2>&1
+        "$exe" $FLAGS < "$1" > "$2" 2>&1
     fi
     rc=$?
 }
@@ -153,7 +156,7 @@ leak() {
         echo "SKIP  leak: valgrind is not installed"
         return
     fi
-    if valgrind --leak-check=full --error-exitcode=3 -q "$exe" < "$dir/leak.in" > /dev/null 2> "$tmp/leak.err"; then
+    if valgrind --leak-check=full --error-exitcode=3 -q "$exe" $FLAGS < "$dir/leak.in" > /dev/null 2> "$tmp/leak.err"; then
         echo "PASS  leak: no leak or memory error in 2 short games"
     else
         echo "FAIL  leak: valgrind reported a problem (see: valgrind --leak-check=full $exe < $dir/leak.in)"
