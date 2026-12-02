@@ -2,7 +2,7 @@
 
 ## Expected outputs (.out files)
 
-The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. Test 5 adds 9 more input files for castling, each with a reference output. Test 6 adds 8 input files for the level 4 bot, each with a reference output. Test 7 adds 6 input files with malformed commands, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine.
+The original suite contains 72 input files and 63 reference outputs. Test 4 adds 9 input files, each with a reference output. Test 5 adds 9 more input files for castling, each with a reference output. Test 6 adds 8 input files for the level 4 bot, each with a reference output. Test 7 adds 6 input files with malformed commands, each with a reference output. `run.sh` runs all 72 inputs. It compares combined standard output and error byte for byte when a reference exists and checks normal program exit for the other nine. Test 8 (level 5 strength and speed) is in `test/level5/` and is not run by `run.sh`.
 
 The reference outputs were originally generated with castling and en passant state reset in `System::gameStart()`. That fix is present in this version. The original fixture author also reported checking 1,788 move attempts against python-chess.
 
@@ -13,7 +13,9 @@ What the outputs contain (from the current print statements):
 - When a game ends by checkmate or stalemate the output is `White won!`, `Black won!` or `Draw`, then `Summary` and `White: x Black: y`, then the standard board. The board comes last because `System::notify` resets it before `Board::notify` draws.
 - `resign` prints nothing. `quit` and end of input print no final score.
 - A draw adds 0.5 to both scores. The scores print without a trailing `.0` (`1`, `0.5`, `1.5`), and the `Summary` line after a draw already includes that draw. The program needs `whiteScore` and `blackScore` (in `Util.h`) to be `double` and `+= 0.5` for each side in the two `Draw` branches of `System::notify` to match.
-- `done` is also rejected with `Stalemate` when either colour has no legal move and is not in check.
+- `done` does not check for stalemate: a board where a side has no legal move is accepted. `done` is only rejected with `Current setup is invalid`.
+- `setup` is ignored while a game is running. It prints nothing but the next prompt, and the lines that follow (`+ K e1`, `= white`, `done`) are read as ordinary commands: each word prints `command not found`.
+- The draw rules are checked after every `move` command, also a rejected one. A game that starts with the side to move stalemated therefore ends in `Draw` on the first `move` line, even though that move is rejected.
 
 The nine bot fixtures have no stored reference output. A bot picks its move at random (level 1) or at random among its preferred moves (levels 2 to 4), so the board printed after a bot move cannot be fixed in advance. The exception is Test 6, where every bot turn has one best move. Any file that makes a bot move has no `.out`:
 
@@ -265,7 +267,7 @@ The program reads input as whitespace-separated tokens, so these must behave lik
 | 80 to 83 | A new game, two moves, then `quit` while it is running |
 | 84 to 87 | Lines after `quit` that must never be read |
 
-Unspecified: lines 19 to 20 (whether the arguments of `move` and `resign` are consumed), 24 to 28 (`game` and `setup` while a game is running). The black move on line 28 may be rejected if `setup` resets the turn.
+Unspecified: lines 19 to 20 (whether the arguments of `move` and `resign` are consumed) and 24 (`game` while a game is running). `setup` on line 26 is ignored while a game runs, and `done` on line 27 prints `command not found`; the black move on line 28 is then played.
 
 ### Test 0.15: Board display
 
@@ -430,7 +432,7 @@ Rules shared by every test 2 file:
 | 2.10 | En passant | test2_10.in | 22 blocks, 861 lines | `test2_10.out` |
 | 2.11 | Promotion letters and promotion edge cases | test2_11.in | 929 lines | `test2_11.out` |
 | 2.12 | Mate and stalemate reached by special moves | test2_12.in | 12 blocks, 525 lines | `test2_12.out` |
-| 2.13 | Setups where a side has no (or only one) legal move | test2_13.in | 10 blocks, 437 lines | `test2_13.out` |
+| 2.13 | Setups where a side has no (or only one) legal move | test2_13.in | 15 blocks, 646 lines | `test2_13.out` |
 | 2.14 | Degenerate moves (same square, adjacent kings, pins) | test2_14.in | 284 lines | `test2_14.out` |
 | 2.15 | Other draw rules (material, threefold repetition, fifty-move) | test2_15.in | 1073 lines | `test2_15.out` |
 | 2.16 | Bots where the reply is forced | test2_16.in | 16 blocks, 665 lines | skipped: bot moves are random |
@@ -615,20 +617,29 @@ Every block is built with `setup`. A letter always follows the move on the same 
 
 ### Test 2.13: Setups where a side has no (or only one) legal move
 
-`done` is rejected with `Current setup is invalid` (kings, back-rank pawns or a king in check) or, if that passes, with `Stalemate` when EITHER colour has no legal move and is not in check, whoever is to move. After a rejected `done` the program stays in setup mode, so each such block repairs the board and issues `done` again.
+`done` is rejected only with `Current setup is invalid` (kings, back-rank pawns or a king in check). A board where either colour has no legal move is accepted, and the draw is announced on the first `move` line, even a rejected one, or after the first accepted move if that move stalemates the other side.
 
-| Lines | Block | What it tests | Rejected `done` |
+Blocks 1 to 5 each come as two sessions with the same board:
+- **a (accepted as it stands):** the stalemated board, `done`, `game human human`, one `move`.
+- **b (repaired before `done`):** the same board, then the repair edits in setup mode, `done`, the game and its moves. This keeps the repair coverage from the old `Stalemate` rejection.
+
+| Lines | Block | What it tests | Result |
 |---|---|---|---|
-| 1 to 44 | 1 | White stalemated (K h1 vs black K g3 + Q f2), then repaired and played | line 38: `Stalemate` |
-| 45 to 88 | 2 | The mirror with black stalemated (`= black`) | line 82: `Stalemate` |
-| 89 to 135 | 3 | White stalemated by a pinned knight and a blocked pawn | line 130: `Stalemate` |
-| 136 to 179 | 4 | The non-moving side (black) stalemated while white has many moves | line 173: `Stalemate` |
-| 180 to 228 | 5 | A king in check and the other side stalemated: invalid first, then `Stalemate`, then accepted | line 219: `Current setup is invalid`; line 222: `Stalemate` |
-| 229 to 271 | 6 | The side to move has exactly one legal move (`h1 h2`); played, game continues | none |
-| 272 to 311 | 7 | The first move stalemates black (`f1 f7`) | none; `Draw` |
-| 312 to 351 | 8 | Mate in one (`a1 a8`) | none; White wins |
-| 352 to 394 | 9 | Only legal moves are the four a7 promotions (`move a7 a8 N`) | none |
-| 395 to 437 | 10 | Black mate in one (`e4 f2`, smothered, `= black`) | none; Black wins |
+| 1 to 41 | 1a | White stalemated (K h1 vs black K g3 + Q f2), accepted as it stands | `Draw` on the first `move` (line 40) |
+| 42 to 84 | 1b | The same board repaired (`- f2`, `+ q b5`) before `done`, then played | none |
+| 85 to 125 | 2a | The mirror with black stalemated (`= black`) | `Draw` on the first `move` (line 124) |
+| 126 to 168 | 2b | The mirror repaired before `done` | none |
+| 169 to 213 | 3a | White stalemated by a pinned knight and a blocked pawn | `Draw` on the first `move` (line 212) |
+| 214 to 259 | 3b | `- h3` before `done`, so the pawn can move | none |
+| 260 to 300 | 4a | The non-moving side (black) stalemated while White (to move) has moves: `f7 e7` is accepted | `Draw` on that accepted move (line 299) |
+| 301 to 343 | 4b | The queen move that gives the other side a move, before `done` | none |
+| 344 to 389 | 5a | A king in check and the other side stalemated: the first `done` is rejected (`Current setup is invalid`), the check is removed, then `done` is accepted | `Draw` on the first `move` (line 388) |
+| 390 to 437 | 5b | The same, and the stalemate is also repaired before the second `done` | none |
+| 438 to 480 | 6 | The side to move has exactly one legal move (`h1 h2`); played, game continues | none |
+| 481 to 520 | 7 | The first move stalemates black (`f1 f7`) | `Draw` |
+| 521 to 560 | 8 | Mate in one (`a1 a8`) | White wins |
+| 561 to 603 | 9 | Only legal moves are the four a7 promotions (`move a7 a8 N`) | none |
+| 604 to 646 | 10 | Black mate in one (`e4 f2`, smothered, `= black`) | Black wins |
 
 ### Test 2.14: Degenerate moves
 
@@ -850,7 +861,7 @@ The expected output of 4.1 to 4.7 comes from an independent model of the program
 
 | Test | What it tries to break | File | Lines | Result on the current program |
 |---|---|---|---|---|
-| 4.1 | A stale en passant square reaching `done` | test4_1.in | 103 | fails |
+| 4.1 | A stale en passant square after a stalemate setup | test4_1.in | 196 | passes |
 | 4.2 | State carried from one game or setup to the next | test4_2.in | 282 | passes |
 | 4.3 | Random session | test4_3.in | 610 | passes |
 | 4.4 | Random session | test4_4.in | 494 | passes |
@@ -858,21 +869,19 @@ The expected output of 4.1 to 4.7 comes from an independent model of the program
 | 4.6 | Random session | test4_6.in | 626 | passes |
 | 4.7 | Promotion letter on pawn moves that can never be legal | test4_7.in | 114 | passes |
 | 4.8 | A missing promotion letter | test4_8.in | 11 | documents current behaviour |
-| 4.9 | `setup` while a game is running | test4_9.in | 62 | documents current behaviour |
+| 4.9 | `setup` while a game is running | test4_9.in | 62 | `setup` is ignored |
 
-### Test 4.1: A stale en passant square reaching `done`
+### Test 4.1: A stale en passant square after a stalemate setup
 
-`done` rejects a board where a side has no legal move ("Stalemate"). The check uses the en passant square left over from the previous game, so a pawn that could only move by en passant counts as having a move. The same board is then accepted or rejected depending on what was played before.
+Each of the two boards has a side to move with no legal move. The stale en passant square (e3 or d6, left by the game before) would give that side a capture, so it must not carry into the new game. Each board is played twice.
 
 | Lines | What it tests |
 |---|---|
 | 1 to 3 | A game with only `e2 e4`, then `resign`. The en passant square e3 is left behind. |
-| 4 to 44 | A setup where Black (to move) has no legal move: king h8 boxed in by a queen on g6, pawn d4 blocked by a pawn on d3, with a white pawn on e4 beside it. `done` must print `Stalemate`. |
-| 45 to 51 | `- d3` frees the pawn, `done` is accepted, and a game is played: `d4 e3` (en passant, rejected), `d4 d3`, `a1 b1`, `resign` |
-| 52 to 96 | The mirror for White: a game `e2 e4`, `d7 d5`, `resign` leaves d6 behind; White (to move) has king h1 boxed in by a queen on g3 and pawn e5 blocked by e6, with a black pawn on d5. `done` must print `Stalemate`. |
-| 97 to 103 | `- e6`, `done`, then `e5 d6` (rejected), `e5 e6`, `a8 b8`, `resign` |
-
-Current program: both `done` commands are accepted. The game then starts, the first move is rejected, and `Draw` is printed.
+| 4 to 47 | Board 1 as it stands: Black (to move) has king h8 boxed in by a queen on g6, pawn d4 blocked by a pawn on d3, with a white pawn on e4 beside it. `done` is accepted and the first `move` (`d4 e3`, no en passant) is rejected with `Draw` (line 46). |
+| 48 to 97 | The same prelude, then board 1 with `- d3` before `done`. Game: `d4 e3` (en passant, rejected), `d4 d3`, `a1 b1`, `resign`. |
+| 98 to 145 | A game `e2 e4`, `d7 d5`, `resign` leaves d6 behind. Board 2 as it stands: White (to move) has king h1 boxed in by a queen on g3 and pawn e5 blocked by e6, with a black pawn on d5. `done` is accepted, and `e5 d6` is rejected with `Draw` (line 144). |
+| 146 to 196 | The same prelude, then board 2 with `- e6` before `done`. Game: `e5 d6` (rejected), `e5 e6`, `a8 b8`, `resign`. |
 
 ### Test 4.2: State carried from one game or setup to the next
 
@@ -917,7 +926,7 @@ The `.out` is the current behaviour. If you change how a missing letter is handl
 
 ### Test 4.9: `setup` while a game is running
 
-The program allows `setup` during a game and continues from the edited board. Whether this should be allowed is unspecified, so the `.out` is the current behaviour.
+`setup` is ignored while a game is running: it prints no `select` prompt, and the commands that were meant for setup (`- e7`, `+ P d4`, `= white`, `done`) are read as ordinary commands. Each of their words prints `command not found`, the board is never edited, and the `move` lines that follow are played on the unedited board. No game in this file ends in mate or a draw, so every block ends by `resign`. The table lists what each block was written to do; none of those edits happens now.
 
 | Lines | What it tests |
 |---|---|
@@ -1289,7 +1298,7 @@ Each block is `game human human`, an incomplete `move`, the next command, then a
 | Lines | Input | What happens now |
 |---|---|---|
 | 1 to 5 | Bare `move`, then `resign` (starts with r) | `resign` runs; `e2`, `e4` are `command not found` |
-| 6 to 11 | Bare `move`, then `setup` (starts with s) | `setup` runs (during the game), `done`, then `move e2 e4` is played |
+| 6 to 11 | Bare `move`, then `setup` (starts with s) | `setup` is ignored during the game, `done` prints `command not found`, then `move e2 e4` is played |
 | 12 to 16 | Bare `move`, then `move e2 e4` (starts with m) | `move e2 e4` is played; the bare `e2`, `e4` are `command not found` |
 | 17 to 21 | Bare `move`, then `game human human` (starts with g) | `game human human` is swallowed by the `from:` prompt; the bare `e2 e4` is played |
 | 22 to 26 | Bare `move`, then `hello` (an unknown word) | `hello` is swallowed; the bare `e2 e4` is played |
@@ -1354,3 +1363,28 @@ Each block opens `setup` on the standard board and ends with `game human human`,
 | 14 to 18 | Unknown words between commands | `hello` and `world` are each `command not found`; the game is unaffected |
 | 19 to 24 | Blank lines and tabs | Blank lines are skipped and tabs separate tokens: the move is played |
 | 25 to 29 | `quit` in the middle of a game: later lines are never read | The program stops at `quit`: `move e7 e5` and `resign` are never read |
+
+## Test 8: Level 5 bot (strength and speed)
+
+These files are for the level 5 bot, which is not written yet, so `computer [5]` is rejected by the current program. They live in `test/level5/`, not in `test/`, because `run.sh` only reads the files directly in the folder it is given: they play hundreds of games and would make every `run.sh` run slow. Bot moves are random, so scores change from run to run and there are no `.out` files. The checker script decides pass or fail from the scores and the run time.
+
+Run it with:
+
+```
+test/level5/check_level5.sh ./chess              # strength and speed
+test/level5/check_level5.sh ./chess strength
+test/level5/check_level5.sh ./chess speed 1.5    # fail above 1.5 seconds per bot move
+```
+
+| Test | What it tries | Files | Pass condition |
+|---|---|---|---|
+| 8.1 | Strength: 50 games in total, 16 against level 1, 16 against level 2 and 18 against level 3 (half with level 5 as White, half as Black) | `strength_l1_white.in`, `strength_l1_black.in`, `strength_l2_white.in`, `strength_l2_black.in`, `strength_l3_white.in`, `strength_l3_black.in` | For each opponent level, level 5 scores strictly more points than that opponent over the games against it (win = 1, draw = 0.5 each) |
+| 8.2 | Speed: 10 games of level 5 against level 5 | `speed.in` | The average time per bot move is at most the limit (default 2 seconds, set by the third argument) |
+
+How the files work:
+- **Games:** each game is `game computer [5] computer [k]` (or the colours swapped), 300 bare `move` lines (150 per side) and `resign`. A game that ends by mate or a draw rule needs fewer moves, and the leftover `move` lines print `command not found`, which costs no time. The `resign` only matters for a game that is still running after 300 moves, and the checker reports how many games ended that way.
+- **Why separate colour files:** the program prints cumulative scores, so with one file per colour the last `White:`/`Black:` line gives level 5's total directly.
+- **Fool's mate at the end of each strength file:** `game human human`, then `f2 f3`, `e7 e5`, `g2 g4`, `d8 h4`. It prints a last `Summary` that includes every earlier result (a game ended by `resign` prints nothing) and adds exactly 1 point to Black, which the checker subtracts.
+- **Sanity check on the scores:** the two files of one opponent must add up to its number of games (16, 16 and 18 points). If they don't, for example because `computer [5]` was rejected, the test fails with an error and does not report a result.
+- **Speed measure:** the checker runs `speed.in` once, counts the boards printed (one per game start and one per bot move), subtracts one per game, and divides the run time by the number of bot moves. The pass limit of 2 seconds per move is a default I chose, not a requirement; change it with the third argument.
+- **Worst case:** `speed.in` allows at most 3,000 bot moves (10 games of 300 `move` lines). A real run is shorter because games end earlier.

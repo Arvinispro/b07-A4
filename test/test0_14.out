@@ -94,7 +94,8 @@ game, move, setup, resign:
 
   abcdefgh
 game, move, setup, resign: 
-select +, -, = or done: 
+game, move, setup, resign: 
+command not found
 game, move, setup, resign: 
 8 r_bqkbnr
 7 pppp_ppp

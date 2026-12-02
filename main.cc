@@ -144,6 +144,7 @@ int main(){ // input check
     }
 
     else if (command == "setup"){
+      if(gameReady) continue; //can't access setup while game is running
       while(true){
         cout << "select +, -, = or done: " << endl;
         cin >> command;
