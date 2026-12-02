@@ -19,7 +19,7 @@ resign
 game human human
 move e2 e4
 resign
-game computer [5] human
+game computer [6] human
 setup
 move e2 e4
 resign

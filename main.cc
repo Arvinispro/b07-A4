@@ -83,10 +83,10 @@ optional<int> readPlayerLevel(const string &player, bool extraFeature) {
   if (!(cin >> level)) return nullopt;
   if(extraFeature){
     if (level.size() == 3 && level.front() == '[' && level.back() == ']' &&
-        level[1] >= '1' && level[1] <= '4') {
+        level[1] >= '1' && level[1] <= '5') {
       return level[1] - '0';
     }
-    cerr << "please input 'computer [level]', level can be 1, 2, 3, or 4" << endl;
+    cerr << "please input 'computer [level]', level can be 1, 2, 3, 4, or 5" << endl;
     return nullopt;
   }
   else{
@@ -136,7 +136,7 @@ int main(int argc, char *argv[]){ // input check
     } //delete everything
 
     if(command == "game"){
-      if (gameReady) continue;
+      if (sys.getGameReady()) continue;
       while (cin >> player && !cin.eof()) {
         // After a bad pair, accept either a fresh game command or just two players.
         if (player == "game") continue;
@@ -165,7 +165,7 @@ int main(int argc, char *argv[]){ // input check
     }
 
     else if (command == "setup"){
-      if(gameReady) continue; //can't access setup while game is running
+      if(sys.getGameReady()) continue; //can't access setup while game is running
       while(true){
         cout << "select +, -, = or done: " << endl;
         cin >> command;
@@ -234,15 +234,15 @@ int main(int argc, char *argv[]){ // input check
     }
     
     else if (command == "resign"){
-      if(!gameReady) continue;
+      if(!sys.getGameReady()) continue;
       sys.resign();
     }
     
     else if (command == "move"){ //will keep going until a move is valid
-      if(!gameReady) continue;
+      if(!sys.getGameReady()) continue;
 
-      if (whiteTurn ? whiteComp : blackComp) {
-        if (whiteTurn) sys.notifyWhite({});
+      if (validate.getTurn() ? whiteComp : blackComp) {
+        if (validate.getTurn()) sys.notifyWhite({});
         else sys.notifyBlack({});
         ignoreBotCoordinates = true;
         continue;
@@ -266,10 +266,10 @@ int main(int argc, char *argv[]){ // input check
       if (promotes) {
         promote = promotion(dummy);
         if (!promote) continue;
-        if (whiteTurn) sys.notifyWhite(move, promote);
+        if (validate.getTurn()) sys.notifyWhite(move, promote);
         else sys.notifyBlack(move, promote);
       } else {
-        if (whiteTurn) sys.notifyWhite(move);
+        if (validate.getTurn()) sys.notifyWhite(move);
         else sys.notifyBlack(move);
       }
     }

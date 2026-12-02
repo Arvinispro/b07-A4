@@ -13,6 +13,7 @@ class System: public Subject, public Observer{
   std::optional<char> promote;
   double whiteScore=0, blackScore=0;
   bool extraFeature;
+  bool gameReady=false;
 
   bool validateGame();
   void resetGame();
@@ -36,6 +37,7 @@ class System: public Subject, public Observer{
 
     double getWhiteScore(){return whiteScore;};
     double getBlackScore(){return blackScore;};
+    bool getGameReady(){return gameReady;};
 
 
 };
